@@ -1,0 +1,80 @@
+import type { ClassificacaoLLM, ExplicacaoLLM, ExtracaoLLM } from "@/lib/schemas";
+import { normalizarTexto } from "@/lib/pipeline/extract";
+import type { ClienteLLM, EntradaExplicar } from "./tipos";
+
+/**
+ * Substituto DETERMINÍSTICO do LLM (sem rede). Serve para:
+ *  - testes e CI (o pipeline roda sem chave de API);
+ *  - eval no modo --offline (mede OCR + redação + regras, com um extrator por regex como linha de base).
+ * NÃO é usado em produção, a menos que LLM_PROVIDER=heuristico.
+ */
+
+function classificar(texto: string): ClassificacaoLLM {
+  const t = normalizarTexto(texto);
+  const letras = t.replace(/[^a-z]/g, "").length;
+  if (letras < 40) return { tipo: "ilegivel", motivo: "Texto muito curto ou ilegível." };
+  const penal = /notificacao\s+(?:da|de)\s+(?:imposicao\s+(?:da|de)\s+)?penalidade/.test(t);
+  const autu = /notificacao\s+(?:da|de)\s+autuacao|auto\s+de\s+infracao/.test(t);
+  if (penal) return { tipo: "notificacao_penalidade", motivo: "Título de notificação de penalidade." };
+  if (autu) return { tipo: "notificacao_autuacao", motivo: "Título de notificação de autuação." };
+  return { tipo: "outro", motivo: "Não há título de notificação de trânsito." };
+}
+
+const vazio = { valor: null, confianca: 0, trecho_origem: null };
+
+function capturar(texto: string, re: RegExp, conf = 0.8) {
+  const m = re.exec(texto);
+  if (!m) return { ...vazio };
+  return { valor: m[1].trim(), confianca: conf, trecho_origem: m[0].trim().slice(0, 160) };
+}
+
+const DATA = String.raw`(\d{1,2}\s*[/.\-]\s*\d{1,2}\s*[/.\-]\s*\d{2,4})`;
+
+function extrair(texto: string): ExtracaoLLM {
+  const c = classificar(texto);
+  const tipo = c.tipo === "notificacao_penalidade" ? "penalidade" : c.tipo === "notificacao_autuacao" ? "autuacao" : null;
+  return {
+    orgao_autuador: capturar(texto, /(?:[óo]rg[ãa]o\s+autuador|autuador)\s*[:\-]?\s*([^\n]{3,80})/i),
+    data_infracao: capturar(texto, new RegExp(String.raw`data\s+(?:da\s+)?infra[çc][ãa]o\s*[:\-]?\s*${DATA}`, "i")),
+    data_emissao: capturar(texto, new RegExp(String.raw`(?:data\s+(?:de\s+|da\s+)?(?:emiss[ãa]o|expedi[çc][ãa]o)|emitid[ao]\s+em)\s*[:\-]?\s*${DATA}`, "i")),
+    codigo_infracao: capturar(texto, /c[óo]d(?:igo|\.)?\s*(?:da\s+)?(?:infra[çc][ãa]o|enquadramento)?\s*[:\-]?\s*(\d{3,4}\s*-\s*\d{1,2})/i),
+    descricao: capturar(texto, /descri[çc][ãa]o(?:\s+da\s+infra[çc][ãa]o)?\s*[:\-]?\s*([^\n]{5,200})/i, 0.75),
+    valor: capturar(texto, /valor(?:\s+da\s+multa)?\s*[:\-]?\s*(R\$\s*[\d.]+,\d{2})/i),
+    local: capturar(texto, /(?:^|\n)[^\S\n]*\W{0,3}local(?:\s+da\s+infra[çc][ãa]o)?\s*[:\-]?\s*([^\n]{5,150})/i, 0.75),
+    prazo_defesa: capturar(
+      texto,
+      new RegExp(
+        String.raw`(?:prazo|data\s+limite|apresenta[çc][ãa]o\s+de\s+defesa|vencimento|defesa\s+pr[ée]via\s+at[ée]|recurso\s+at[ée])[^\n\d]{0,60}${DATA}`,
+        "i",
+      ),
+    ),
+    tipo_documento: tipo
+      ? { valor: tipo, confianca: 0.9, trecho_origem: /[^\n]*notifica[çc][ãa]o\s+d[ae]\s+[^\n]*/i.exec(texto)?.[0]?.trim() ?? null }
+      : { ...vazio },
+  };
+}
+
+function explicar(e: EntradaExplicar): ExplicacaoLLM {
+  // Sem LLM: devolve os próprios textos verificados, cada um citando seu id.
+  const porId = new Map(e.trechos.map((t) => [t.id, t]));
+  const pegar = (ids: string[]) => ids.filter((id) => porId.has(id)).map((id) => ({ texto: porId.get(id)!.texto, base_ids: [id] }));
+  const tipo = e.caso.tipo_documento;
+  return {
+    o_que_e: pegar(tipo === "penalidade" ? ["ctb-282-penalidade-depois-da-defesa", "ctb-258-valores"] : ["ctb-280-auto-infracao", "ctb-282-penalidade-depois-da-defesa"]),
+    opcoes: pegar(
+      tipo === "penalidade"
+        ? ["ctb-282-recurso-prazo-minimo", "ctb-286-recurso-sem-pagar", "ctb-284-pagamento-80", "ctb-284-pagar-nao-impede-contestar"]
+        : ["ctb-281a-defesa-previa-prazo-minimo", "ctb-257-indicacao-condutor"],
+    ),
+    quando_buscar_ajuda: pegar(["orient-procurar-orgao", "orient-profissional"]),
+  };
+}
+
+export function criarClienteHeuristico(): ClienteLLM {
+  return {
+    nome: "heuristico",
+    classificar: async (t) => classificar(t),
+    extrair: async (t) => extrair(t),
+    explicar: async (e) => explicar(e),
+  };
+}

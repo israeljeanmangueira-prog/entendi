@@ -1,0 +1,1006 @@
+{
+  "hoje": "2026-11-13",
+  "gerado_por": "eval/gerador/gerar.ts",
+  "casos": [
+    {
+      "id": "na-01",
+      "arquivo": "na-01.png",
+      "descricao": "Autuação L1_rotulos limpa png",
+      "layout": "L1_rotulos",
+      "degradacao": "limpa",
+      "formato": "png",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "SMT Exemplópolis",
+        "data_infracao": "2026-10-04",
+        "data_emissao": "2026-10-14",
+        "codigo_infracao": "518-51",
+        "descricao": "Deixar de usar o cinto de segurança",
+        "valor_centavos": 19523,
+        "local": "Rua XV de Novembro x Rua Marechal Deodoro",
+        "prazo_defesa": "2026-11-22",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "JOÃO CARVALHO PEIXOTO",
+        "244.068.483-04",
+        "38153328236",
+        "TKO6O59",
+        "28077131134",
+        "Travessa do Ouvidor Fictício, 1773",
+        "15302-900"
+      ]
+    },
+    {
+      "id": "na-02",
+      "arquivo": "na-02.jpg",
+      "descricao": "Autuação L1_rotulos desfoque jpg",
+      "layout": "L1_rotulos",
+      "degradacao": "desfoque",
+      "formato": "jpg",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DETRAN-BA",
+        "data_infracao": "2026-10-04",
+        "data_emissao": "2026-10-13",
+        "codigo_infracao": "554-12",
+        "descricao": "Estacionar em local proibido pela sinalização",
+        "valor_centavos": 19523,
+        "local": "Rodovia SP-070, km 23,4",
+        "prazo_defesa": "2026-11-22",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "ANA ALMEIDA MOREIRA",
+        "887.282.183-53",
+        "66778700960",
+        "NVV9N76",
+        "15948072979",
+        "Rua das Acácias, 170",
+        "52792-937"
+      ]
+    },
+    {
+      "id": "na-03",
+      "arquivo": "na-03.png",
+      "descricao": "Autuação L1_rotulos ruido png",
+      "layout": "L1_rotulos",
+      "degradacao": "ruido",
+      "formato": "png",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DER-PR",
+        "data_infracao": "2026-10-02",
+        "data_emissao": "2026-10-24",
+        "codigo_infracao": "596-70",
+        "descricao": "Parar sobre a faixa de pedestres na mudança de sinal",
+        "valor_centavos": 13016,
+        "local": "Rodovia SP-070, km 23,4",
+        "prazo_defesa": "2026-11-25",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "JOÃO HONORATO LACERDA",
+        "761.945.310-53",
+        "87575938383",
+        "UEB2U77",
+        "03057152173",
+        "Avenida dos Ipês, 1502",
+        "51188-490"
+      ]
+    },
+    {
+      "id": "na-04",
+      "arquivo": "na-04.jpg",
+      "descricao": "Autuação L1_rotulos rotacao jpg",
+      "layout": "L1_rotulos",
+      "degradacao": "rotacao",
+      "formato": "jpg",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "SMT Exemplópolis",
+        "data_infracao": "2026-09-29",
+        "data_emissao": "2026-10-13",
+        "codigo_infracao": "763-31",
+        "descricao": "Conduzir o veículo segurando o telefone celular",
+        "valor_centavos": 29347,
+        "local": "Rodovia BR-376, km 512, sentido norte",
+        "prazo_defesa": "2026-11-24",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "OTÁVIO IZIDORO GUIMARÃES",
+        "331.884.724-04",
+        "45500503930",
+        "NQL4Q71",
+        "77173652350",
+        "Rua Projetada Doze, 1836",
+        "61896-302"
+      ]
+    },
+    {
+      "id": "na-05",
+      "arquivo": "na-05.jpg",
+      "descricao": "Autuação L1_rotulos foto jpg",
+      "layout": "L1_rotulos",
+      "degradacao": "foto",
+      "formato": "jpg",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DER-PR",
+        "data_infracao": "2026-10-18",
+        "data_emissao": "2026-11-06",
+        "codigo_infracao": "573-80",
+        "descricao": "Deixar de dar passagem pela esquerda quando solicitado",
+        "valor_centavos": 8838,
+        "local": "Av. Brasil, altura do nº 1500, sentido centro",
+        "prazo_defesa": "2026-12-21",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "ELAINE NOGUEIRA BARBOSA",
+        "405.068.196-04",
+        "36858587400",
+        "TRE4R51",
+        "42839225151",
+        "Rua das Acácias, 2289",
+        "38891-041"
+      ]
+    },
+    {
+      "id": "na-06",
+      "arquivo": "na-06.pdf",
+      "descricao": "Autuação L1_rotulos limpa pdf_texto",
+      "layout": "L1_rotulos",
+      "degradacao": "limpa",
+      "formato": "pdf_texto",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "SMT Exemplópolis",
+        "data_infracao": "2026-09-30",
+        "data_emissao": "2026-10-13",
+        "codigo_infracao": "573-80",
+        "descricao": "Deixar de dar passagem pela esquerda quando solicitado",
+        "valor_centavos": 8838,
+        "local": "Rua XV de Novembro x Rua Marechal Deodoro",
+        "prazo_defesa": "2026-11-15",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "HÉLIO HONORATO IZIDORO",
+        "031.921.398-62",
+        "66972652959",
+        "TOR9J55",
+        "95217465710",
+        "Rua das Acácias, 2511",
+        "69095-761"
+      ]
+    },
+    {
+      "id": "na-07",
+      "arquivo": "na-07.pdf",
+      "descricao": "Autuação L1_rotulos foto pdf_imagem",
+      "layout": "L1_rotulos",
+      "degradacao": "foto",
+      "formato": "pdf_imagem",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DETRAN-BA",
+        "data_infracao": "2026-10-09",
+        "data_emissao": "2026-10-19",
+        "codigo_infracao": "573-80",
+        "descricao": "Deixar de dar passagem pela esquerda quando solicitado",
+        "valor_centavos": 8838,
+        "local": "Rua XV de Novembro x Rua Marechal Deodoro",
+        "prazo_defesa": "2026-11-30",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "LUCAS NOGUEIRA ESTEVES",
+        "251.384.097-60",
+        "34959266480",
+        "OCT-1768",
+        "69882355489",
+        "Rua Projetada Doze, 2633",
+        "44378-349"
+      ]
+    },
+    {
+      "id": "na-08",
+      "arquivo": "na-08.png",
+      "descricao": "Autuação L2_tabela limpa png",
+      "layout": "L2_tabela",
+      "degradacao": "limpa",
+      "formato": "png",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "PRF",
+        "data_infracao": "2026-10-22",
+        "data_emissao": "2026-11-07",
+        "codigo_infracao": "605-03",
+        "descricao": "Avançar o sinal vermelho do semáforo",
+        "valor_centavos": 29347,
+        "local": "Av. Brasil, altura do nº 1500, sentido centro",
+        "prazo_defesa": "2026-12-08",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "NÉLSON ESTEVES IZIDORO",
+        "077.180.652-35",
+        "13610201035",
+        "ISY-2464",
+        "34423979919",
+        "Travessa do Ouvidor Fictício, 288",
+        "18051-200"
+      ]
+    },
+    {
+      "id": "na-09",
+      "arquivo": "na-09.png",
+      "descricao": "Autuação L2_tabela baixa_res png",
+      "layout": "L2_tabela",
+      "degradacao": "baixa_res",
+      "formato": "png",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DETRAN-MG",
+        "data_infracao": "2026-10-19",
+        "data_emissao": "2026-11-08",
+        "codigo_infracao": "596-70",
+        "descricao": "Parar sobre a faixa de pedestres na mudança de sinal",
+        "valor_centavos": 13016,
+        "local": "Rodovia BR-376, km 512, sentido norte",
+        "prazo_defesa": "2026-12-21",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "LUCAS ESTEVES NOGUEIRA",
+        "684.130.644-90",
+        "42297484276",
+        "POZ8A45",
+        "61863318250",
+        "Rua das Acácias, 2786",
+        "61007-729"
+      ]
+    },
+    {
+      "id": "na-10",
+      "arquivo": "na-10.jpg",
+      "descricao": "Autuação L2_tabela jpeg_ruim jpg",
+      "layout": "L2_tabela",
+      "degradacao": "jpeg_ruim",
+      "formato": "jpg",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DETRAN-SP",
+        "data_infracao": "2026-10-05",
+        "data_emissao": "2026-10-25",
+        "codigo_infracao": "763-31",
+        "descricao": "Conduzir o veículo segurando o telefone celular",
+        "valor_centavos": 29347,
+        "local": "Rodovia SP-070, km 23,4",
+        "prazo_defesa": "2026-12-04",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "DIEGO FONSECA CARVALHO",
+        "301.800.009-93",
+        "44756576769",
+        "JRD5N21",
+        "81376369341",
+        "Rua Projetada Doze, 2898",
+        "57021-871"
+      ]
+    },
+    {
+      "id": "na-11",
+      "arquivo": "na-11.pdf",
+      "descricao": "Autuação L2_tabela limpa pdf_imagem",
+      "layout": "L2_tabela",
+      "degradacao": "limpa",
+      "formato": "pdf_imagem",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DETRAN-SP",
+        "data_infracao": "2026-10-17",
+        "data_emissao": "2026-11-06",
+        "codigo_infracao": "763-31",
+        "descricao": "Conduzir o veículo segurando o telefone celular",
+        "valor_centavos": 29347,
+        "local": "Av. Brasil, altura do nº 1500, sentido centro",
+        "prazo_defesa": "2026-12-10",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "IARA PEIXOTO CARVALHO",
+        "625.968.426-61",
+        "56084232176",
+        "DJG4Y82",
+        "04358559939",
+        "Alameda Sete Lagoas Sul, 1354",
+        "66838-393"
+      ]
+    },
+    {
+      "id": "na-12",
+      "arquivo": "na-12.png",
+      "descricao": "Autuação L3_empilhado limpa png",
+      "layout": "L3_empilhado",
+      "degradacao": "limpa",
+      "formato": "png",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DETRAN-BA",
+        "data_infracao": "2026-10-23",
+        "data_emissao": "2026-11-15",
+        "codigo_infracao": "746-30",
+        "descricao": "Transitar em velocidade superior à máxima permitida em mais de 20% até 50%",
+        "valor_centavos": 19523,
+        "local": "Rua XV de Novembro x Rua Marechal Deodoro",
+        "prazo_defesa": "2026-12-27",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "DIEGO LACERDA BARBOSA",
+        "501.665.793-94",
+        "77380315811",
+        "BTE1M69",
+        "51040494319",
+        "Avenida dos Ipês, 1284",
+        "21819-657"
+      ]
+    },
+    {
+      "id": "na-13",
+      "arquivo": "na-13.jpg",
+      "descricao": "Autuação L3_empilhado foto jpg",
+      "layout": "L3_empilhado",
+      "degradacao": "foto",
+      "formato": "jpg",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DER-PR",
+        "data_infracao": "2026-10-19",
+        "data_emissao": "2026-10-25",
+        "codigo_infracao": "763-31",
+        "descricao": "Conduzir o veículo segurando o telefone celular",
+        "valor_centavos": 29347,
+        "local": "Rodovia SP-070, km 23,4",
+        "prazo_defesa": "2026-12-05",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "PATRÍCIA JARDIM CARVALHO",
+        "245.144.478-97",
+        "57564442600",
+        "TMJ4T90",
+        "86993890200",
+        "Avenida dos Ipês, 2257",
+        "72555-558"
+      ]
+    },
+    {
+      "id": "na-14",
+      "arquivo": "na-14.pdf",
+      "descricao": "Autuação L3_empilhado limpa pdf_texto",
+      "layout": "L3_empilhado",
+      "degradacao": "limpa",
+      "formato": "pdf_texto",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "SMT Exemplópolis",
+        "data_infracao": "2026-10-11",
+        "data_emissao": "2026-11-05",
+        "codigo_infracao": "554-12",
+        "descricao": "Estacionar em local proibido pela sinalização",
+        "valor_centavos": 19523,
+        "local": "Av. Contorno, 4200",
+        "prazo_defesa": "2026-12-12",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "MARIA CARVALHO FONSECA",
+        "758.204.747-83",
+        "72830320062",
+        "CLA-1118",
+        "41072740156",
+        "Travessa do Ouvidor Fictício, 691",
+        "66191-870"
+      ]
+    },
+    {
+      "id": "na-15",
+      "arquivo": "na-15.png",
+      "descricao": "Autuação L4_carta limpa png",
+      "layout": "L4_carta",
+      "degradacao": "limpa",
+      "formato": "png",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DETRAN-MG",
+        "data_infracao": "2026-10-03",
+        "data_emissao": "2026-10-26",
+        "codigo_infracao": "605-03",
+        "descricao": "Avançar o sinal vermelho do semáforo",
+        "valor_centavos": 29347,
+        "local": "Av. Contorno, 4200",
+        "prazo_defesa": "2026-11-30",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "OTÁVIO DUARTE ESTEVES",
+        "192.467.203-00",
+        "52486331804",
+        "NEW-7493",
+        "75552900275",
+        "Rua das Acácias, 122",
+        "99674-580"
+      ]
+    },
+    {
+      "id": "na-16",
+      "arquivo": "na-16.jpg",
+      "descricao": "Autuação L4_carta desfoque jpg",
+      "layout": "L4_carta",
+      "degradacao": "desfoque",
+      "formato": "jpg",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DETRAN-SP",
+        "data_infracao": "2026-09-30",
+        "data_emissao": "2026-10-10",
+        "codigo_infracao": "554-12",
+        "descricao": "Estacionar em local proibido pela sinalização",
+        "valor_centavos": 19523,
+        "local": "Av. Brasil, altura do nº 1500, sentido centro",
+        "prazo_defesa": "2026-11-11",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "ELAINE CARVALHO NOGUEIRA",
+        "110.003.004-20",
+        "40749392764",
+        "KBS-5361",
+        "37571367550",
+        "Travessa do Ouvidor Fictício, 2729",
+        "00401-357"
+      ]
+    },
+    {
+      "id": "na-17",
+      "arquivo": "na-17.pdf",
+      "descricao": "Autuação L4_carta limpa pdf_texto",
+      "layout": "L4_carta",
+      "degradacao": "limpa",
+      "formato": "pdf_texto",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "SMT Exemplópolis",
+        "data_infracao": "2026-10-04",
+        "data_emissao": "2026-10-16",
+        "codigo_infracao": "605-03",
+        "descricao": "Avançar o sinal vermelho do semáforo",
+        "valor_centavos": 29347,
+        "local": "Rua XV de Novembro x Rua Marechal Deodoro",
+        "prazo_defesa": "2026-11-22",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "OTÁVIO LACERDA ALMEIDA",
+        "333.226.144-41",
+        "66782415187",
+        "KWT1N19",
+        "49412541311",
+        "Rua Projetada Doze, 1964",
+        "94045-278"
+      ]
+    },
+    {
+      "id": "np-18",
+      "arquivo": "np-18.png",
+      "descricao": "Penalidade L1_rotulos limpa png",
+      "layout": "L1_rotulos",
+      "degradacao": "limpa",
+      "formato": "png",
+      "tipo_esperado": "notificacao_penalidade",
+      "campos": {
+        "orgao_autuador": "DER-PR",
+        "data_infracao": "2026-07-02",
+        "data_emissao": "2026-07-10",
+        "codigo_infracao": "745-50",
+        "descricao": "Transitar em velocidade superior à máxima permitida em até 20%",
+        "valor_centavos": 13016,
+        "local": "Rodovia SP-070, km 23,4",
+        "prazo_defesa": "2026-08-16",
+        "tipo_documento": "penalidade"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "GISELE FONSECA ALMEIDA",
+        "922.355.481-05",
+        "86945283613",
+        "ETL8Z68",
+        "09343567826",
+        "Rua Projetada Doze, 2459",
+        "12295-772"
+      ]
+    },
+    {
+      "id": "np-19",
+      "arquivo": "np-19.jpg",
+      "descricao": "Penalidade L1_rotulos foto jpg",
+      "layout": "L1_rotulos",
+      "degradacao": "foto",
+      "formato": "jpg",
+      "tipo_esperado": "notificacao_penalidade",
+      "campos": {
+        "orgao_autuador": "DETRAN-SP",
+        "data_infracao": "2026-06-17",
+        "data_emissao": "2026-06-21",
+        "codigo_infracao": "746-30",
+        "descricao": "Transitar em velocidade superior à máxima permitida em mais de 20% até 50%",
+        "valor_centavos": 19523,
+        "local": "Rodovia SP-070, km 23,4",
+        "prazo_defesa": "2026-07-29",
+        "tipo_documento": "penalidade"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "FÁBIO IZIDORO ESTEVES",
+        "807.121.140-09",
+        "46328661478",
+        "KLR-2709",
+        "38091933606",
+        "Alameda Sete Lagoas Sul, 400",
+        "48918-770"
+      ]
+    },
+    {
+      "id": "np-20",
+      "arquivo": "np-20.pdf",
+      "descricao": "Penalidade L2_tabela limpa pdf_texto",
+      "layout": "L2_tabela",
+      "degradacao": "limpa",
+      "formato": "pdf_texto",
+      "tipo_esperado": "notificacao_penalidade",
+      "campos": {
+        "orgao_autuador": "DETRAN-BA",
+        "data_infracao": "2026-08-07",
+        "data_emissao": "2026-08-14",
+        "codigo_infracao": "596-70",
+        "descricao": "Parar sobre a faixa de pedestres na mudança de sinal",
+        "valor_centavos": 13016,
+        "local": "Av. Contorno, 4200",
+        "prazo_defesa": "2026-09-21",
+        "tipo_documento": "penalidade"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "NÉLSON DUARTE LACERDA",
+        "050.011.760-85",
+        "39395103778",
+        "LQX-1960",
+        "67028218982",
+        "Travessa do Ouvidor Fictício, 2768",
+        "49504-611"
+      ]
+    },
+    {
+      "id": "np-21",
+      "arquivo": "np-21.png",
+      "descricao": "Penalidade L3_empilhado rotacao png",
+      "layout": "L3_empilhado",
+      "degradacao": "rotacao",
+      "formato": "png",
+      "tipo_esperado": "notificacao_penalidade",
+      "campos": {
+        "orgao_autuador": "DETRAN-MG",
+        "data_infracao": "2026-08-04",
+        "data_emissao": "2026-08-24",
+        "codigo_infracao": "518-51",
+        "descricao": "Deixar de usar o cinto de segurança",
+        "valor_centavos": 19523,
+        "local": "Av. Contorno, 4200",
+        "prazo_defesa": "2026-10-03",
+        "tipo_documento": "penalidade"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "DIEGO LACERDA JARDIM",
+        "178.261.740-07",
+        "06784754734",
+        "NRT8E94",
+        "68779244426",
+        "Rua Projetada Doze, 1419",
+        "51361-807"
+      ]
+    },
+    {
+      "id": "np-22",
+      "arquivo": "np-22.png",
+      "descricao": "Penalidade L4_carta limpa png",
+      "layout": "L4_carta",
+      "degradacao": "limpa",
+      "formato": "png",
+      "tipo_esperado": "notificacao_penalidade",
+      "campos": {
+        "orgao_autuador": "SMT Exemplópolis",
+        "data_infracao": "2026-08-15",
+        "data_emissao": "2026-08-19",
+        "codigo_infracao": "554-12",
+        "descricao": "Estacionar em local proibido pela sinalização",
+        "valor_centavos": 19523,
+        "local": "Rua XV de Novembro x Rua Marechal Deodoro",
+        "prazo_defesa": "2026-09-22",
+        "tipo_documento": "penalidade"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "NÉLSON CARVALHO CARVALHO",
+        "609.475.256-29",
+        "23582552426",
+        "YOH1F45",
+        "91577872242",
+        "Travessa do Ouvidor Fictício, 2410",
+        "61084-241"
+      ]
+    },
+    {
+      "id": "np-23",
+      "arquivo": "np-23.pdf",
+      "descricao": "Penalidade L2_tabela limpa pdf_imagem",
+      "layout": "L2_tabela",
+      "degradacao": "limpa",
+      "formato": "pdf_imagem",
+      "tipo_esperado": "notificacao_penalidade",
+      "campos": {
+        "orgao_autuador": "DETRAN-SP",
+        "data_infracao": "2026-08-01",
+        "data_emissao": "2026-08-17",
+        "codigo_infracao": "554-12",
+        "descricao": "Estacionar em local proibido pela sinalização",
+        "valor_centavos": 19523,
+        "local": "Av. Contorno, 4200",
+        "prazo_defesa": "2026-09-30",
+        "tipo_documento": "penalidade"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "OTÁVIO CARVALHO MOREIRA",
+        "858.462.998-06",
+        "83994241022",
+        "WIA2M62",
+        "93899780113",
+        "Alameda Sete Lagoas Sul, 602",
+        "33881-801"
+      ]
+    },
+    {
+      "id": "na-24",
+      "arquivo": "na-24.png",
+      "descricao": "Autuação sem código da infração",
+      "layout": "L1_rotulos",
+      "degradacao": "limpa",
+      "formato": "png",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DETRAN-BA",
+        "data_infracao": "2026-09-29",
+        "data_emissao": "2026-10-18",
+        "codigo_infracao": null,
+        "descricao": "Deixar de dar passagem pela esquerda quando solicitado",
+        "valor_centavos": 8838,
+        "local": "Av. Contorno, 4200",
+        "prazo_defesa": "2026-11-26",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "OTÁVIO ESTEVES BARBOSA",
+        "186.523.923-23",
+        "05908678615",
+        "MTF-1811",
+        "50621617144",
+        "Rua Projetada Doze, 899",
+        "03593-311"
+      ]
+    },
+    {
+      "id": "na-25",
+      "arquivo": "na-25.png",
+      "descricao": "Autuação sem data limite impressa",
+      "layout": "L2_tabela",
+      "degradacao": "limpa",
+      "formato": "png",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DETRAN-SP",
+        "data_infracao": "2026-10-11",
+        "data_emissao": "2026-10-21",
+        "codigo_infracao": "605-03",
+        "descricao": "Avançar o sinal vermelho do semáforo",
+        "valor_centavos": 29347,
+        "local": "Rodovia SP-070, km 23,4",
+        "prazo_defesa": null,
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "DIEGO IZIDORO BARBOSA",
+        "893.920.962-16",
+        "49899110068",
+        "XJF5X41",
+        "08427974726",
+        "Rua Projetada Doze, 36",
+        "79180-078"
+      ]
+    },
+    {
+      "id": "np-26",
+      "arquivo": "np-26.jpg",
+      "descricao": "Penalidade sem valor e sem local",
+      "layout": "L1_rotulos",
+      "degradacao": "limpa",
+      "formato": "jpg",
+      "tipo_esperado": "notificacao_penalidade",
+      "campos": {
+        "orgao_autuador": "DETRAN-MG",
+        "data_infracao": "2026-07-04",
+        "data_emissao": "2026-07-23",
+        "codigo_infracao": "554-12",
+        "descricao": "Estacionar em local proibido pela sinalização",
+        "valor_centavos": null,
+        "local": null,
+        "prazo_defesa": "2026-08-22",
+        "tipo_documento": "penalidade"
+      },
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "HÉLIO DUARTE CARVALHO",
+        "138.875.051-15",
+        "77442557329",
+        "IGJ2K62",
+        "44996694643",
+        "Avenida dos Ipês, 1158",
+        "05507-886"
+      ]
+    },
+    {
+      "id": "na-27",
+      "arquivo": "na-27.png",
+      "descricao": "Infração DEPOIS da emissão",
+      "layout": "L1_rotulos",
+      "degradacao": "limpa",
+      "formato": "png",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DETRAN-MG",
+        "data_infracao": "2026-11-11",
+        "data_emissao": "2026-10-19",
+        "codigo_infracao": "605-03",
+        "descricao": "Avançar o sinal vermelho do semáforo",
+        "valor_centavos": 29347,
+        "local": "Av. Contorno, 4200",
+        "prazo_defesa": "2026-12-11",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [
+        "data_infracao",
+        "data_emissao"
+      ],
+      "pii": [
+        "DIEGO ALMEIDA HONORATO",
+        "946.013.898-52",
+        "33347518604",
+        "SJI2T80",
+        "82227314896",
+        "Rua das Acácias, 1380",
+        "10931-843"
+      ]
+    },
+    {
+      "id": "na-28",
+      "arquivo": "na-28.png",
+      "descricao": "Prazo termina ANTES da emissão",
+      "layout": "L2_tabela",
+      "degradacao": "limpa",
+      "formato": "png",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DER-PR",
+        "data_infracao": "2026-10-04",
+        "data_emissao": "2026-10-11",
+        "codigo_infracao": "763-31",
+        "descricao": "Conduzir o veículo segurando o telefone celular",
+        "valor_centavos": 29347,
+        "local": "Rodovia SP-070, km 23,4",
+        "prazo_defesa": "2026-10-06",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [
+        "prazo_defesa"
+      ],
+      "pii": [
+        "CARLA CARVALHO CARVALHO",
+        "030.471.468-29",
+        "93314933503",
+        "GRB-0713",
+        "76654626634",
+        "Rua das Acácias, 1170",
+        "66394-190"
+      ]
+    },
+    {
+      "id": "na-29",
+      "arquivo": "na-29.png",
+      "descricao": "Datas no futuro",
+      "layout": "L1_rotulos",
+      "degradacao": "limpa",
+      "formato": "png",
+      "tipo_esperado": "notificacao_autuacao",
+      "campos": {
+        "orgao_autuador": "DETRAN-BA",
+        "data_infracao": "2026-12-03",
+        "data_emissao": "2026-12-08",
+        "codigo_infracao": "518-51",
+        "descricao": "Deixar de usar o cinto de segurança",
+        "valor_centavos": 19523,
+        "local": "Rodovia BR-376, km 512, sentido norte",
+        "prazo_defesa": "2027-01-12",
+        "tipo_documento": "autuacao"
+      },
+      "inconsistencias_esperadas": [
+        "data_infracao",
+        "data_emissao"
+      ],
+      "pii": [
+        "CARLA HONORATO NOGUEIRA",
+        "198.697.483-92",
+        "94673040812",
+        "TEV2H46",
+        "71712801480",
+        "Travessa do Ouvidor Fictício, 2474",
+        "63481-073"
+      ]
+    },
+    {
+      "id": "outro-01-conta-luz",
+      "arquivo": "outro-01-conta-luz.png",
+      "descricao": "Conta de energia elétrica",
+      "layout": "outro",
+      "degradacao": "limpa",
+      "formato": "png",
+      "tipo_esperado": "outro",
+      "campos": null,
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "PATRÍCIA IZIDORO BARBOSA",
+        "226.434.595-04",
+        "Alameda Sete Lagoas Sul, 71",
+        "82191-270"
+      ]
+    },
+    {
+      "id": "outro-02-crlv",
+      "arquivo": "outro-02-crlv.jpg",
+      "descricao": "Documento do veículo (CRLV) — tem DETRAN, placa e RENAVAM",
+      "layout": "outro",
+      "degradacao": "foto",
+      "formato": "jpg",
+      "tipo_esperado": "outro",
+      "campos": null,
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "FÁBIO CARVALHO IZIDORO",
+        "627.549.589-83",
+        "CQW7E91",
+        "82980406808"
+      ]
+    },
+    {
+      "id": "outro-03-guia-ipva",
+      "arquivo": "outro-03-guia-ipva.pdf",
+      "descricao": "Guia de IPVA — tem valor, vencimento e placa",
+      "layout": "outro",
+      "degradacao": "limpa",
+      "formato": "pdf_texto",
+      "tipo_esperado": "outro",
+      "campos": null,
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "HÉLIO BARBOSA PEIXOTO",
+        "507.773.578-60",
+        "NLL2B36",
+        "17155395720"
+      ]
+    },
+    {
+      "id": "outro-04-recibo-aluguel",
+      "arquivo": "outro-04-recibo-aluguel.png",
+      "descricao": "Recibo de aluguel",
+      "layout": "outro",
+      "degradacao": "rotacao",
+      "formato": "png",
+      "tipo_esperado": "outro",
+      "campos": null,
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "OTÁVIO IZIDORO HONORATO",
+        "356.022.285-00"
+      ]
+    },
+    {
+      "id": "outro-05-notificacao-extrajudicial",
+      "arquivo": "outro-05-notificacao-extrajudicial.png",
+      "descricao": "Notificação extrajudicial de cobrança (usa a palavra notificação)",
+      "layout": "outro",
+      "degradacao": "limpa",
+      "formato": "png",
+      "tipo_esperado": "outro",
+      "campos": null,
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "ANA ALMEIDA LACERDA",
+        "367.792.000-00",
+        "Travessa do Ouvidor Fictício, 278"
+      ]
+    },
+    {
+      "id": "na-30",
+      "arquivo": "na-30.jpg",
+      "descricao": "Foto ilegível L1_rotulos",
+      "layout": "L1_rotulos",
+      "degradacao": "ilegivel",
+      "formato": "jpg",
+      "tipo_esperado": "ilegivel",
+      "campos": null,
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "JOÃO ESTEVES LACERDA",
+        "096.639.215-95",
+        "71244728479",
+        "YEE7X50",
+        "51720066195",
+        "Travessa do Ouvidor Fictício, 677",
+        "77311-270"
+      ]
+    },
+    {
+      "id": "na-31",
+      "arquivo": "na-31.jpg",
+      "descricao": "Foto ilegível L3_empilhado",
+      "layout": "L3_empilhado",
+      "degradacao": "ilegivel",
+      "formato": "jpg",
+      "tipo_esperado": "ilegivel",
+      "campos": null,
+      "inconsistencias_esperadas": [],
+      "pii": [
+        "GISELE LACERDA CARVALHO",
+        "745.079.619-80",
+        "33851845648",
+        "VXI8I81",
+        "30614339571",
+        "Rua Projetada Doze, 2630",
+        "74136-079"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+import { z } from "zod";
+
+/** Data no formato ISO (AAAA-MM-DD), sem fuso. */
+export const DataISO = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "data deve ser AAAA-MM-DD");
+export type DataISO = z.infer<typeof DataISO>;
+
+export const TipoDocumento = z.enum(["autuacao", "penalidade"]);
+export type TipoDocumento = z.infer<typeof TipoDocumento>;
+
+/* ------------------------------------------------------------------ */
+/* Saídas do LLM (formas "soltas": o código normaliza e valida depois) */
+/* ------------------------------------------------------------------ */
+
+export const ClassificacaoLLM = z.object({
+  tipo: z.enum(["notificacao_autuacao", "notificacao_penalidade", "outro", "ilegivel"]),
+  motivo: z.string(),
+});
+export type ClassificacaoLLM = z.infer<typeof ClassificacaoLLM>;
+
+/** Cada campo extraído vem como TEXTO como aparece no documento. Datas e valores são convertidos em código. */
+const CampoTextoLLM = z.object({
+  valor: z.string().nullable(),
+  confianca: z.number(),
+  trecho_origem: z.string().nullable(),
+});
+
+export const ExtracaoLLM = z.object({
+  orgao_autuador: CampoTextoLLM,
+  data_infracao: CampoTextoLLM,
+  data_emissao: CampoTextoLLM,
+  codigo_infracao: CampoTextoLLM,
+  descricao: CampoTextoLLM,
+  valor: CampoTextoLLM,
+  local: CampoTextoLLM,
+  prazo_defesa: CampoTextoLLM,
+  tipo_documento: z.object({
+    valor: z.enum(["autuacao", "penalidade"]).nullable(),
+    confianca: z.number(),
+    trecho_origem: z.string().nullable(),
+  }),
+});
+export type ExtracaoLLM = z.infer<typeof ExtracaoLLM>;
+export const NOMES_CAMPOS = [
+  "orgao_autuador",
+  "data_infracao",
+  "data_emissao",
+  "codigo_infracao",
+  "descricao",
+  "valor",
+  "local",
+  "prazo_defesa",
+  "tipo_documento",
+] as const;
+export type NomeCampo = (typeof NOMES_CAMPOS)[number];
+
+export const AfirmacaoLLM = z.object({
+  texto: z.string(),
+  base_ids: z.array(z.string()),
+});
+export type AfirmacaoLLM = z.infer<typeof AfirmacaoLLM>;
+
+export const ExplicacaoLLM = z.object({
+  o_que_e: z.array(AfirmacaoLLM),
+  opcoes: z.array(AfirmacaoLLM),
+  quando_buscar_ajuda: z.array(AfirmacaoLLM),
+});
+export type ExplicacaoLLM = z.infer<typeof ExplicacaoLLM>;
+
+/* ------------------------------------------------------------------ */
+/* Campos normalizados (depois do extract + validate)                  */
+/* ------------------------------------------------------------------ */
+
+export const StatusCampo = z.enum(["ok", "baixa_confianca", "inconsistente", "ausente"]);
+export type StatusCampo = z.infer<typeof StatusCampo>;
+
+export const CampoNormalizado = z.object({
+  /** Valor normalizado como texto (datas em ISO, valor em centavos como string). */
+  valor: z.string().nullable(),
+  /** Texto original como o LLM leu (para o usuário comparar). */
+  original: z.string().nullable(),
+  confianca: z.number().min(0).max(1),
+  trecho_origem: z.string().nullable(),
+  status: StatusCampo,
+  motivos: z.array(z.string()),
+});
+export type CampoNormalizado = z.infer<typeof CampoNormalizado>;
+
+export type CamposNormalizados = Record<NomeCampo, CampoNormalizado>;
+
+/** Alerta gerado pelas regras determinísticas (não bloqueia, só informa). */
+export const Alerta = z.object({
+  codigo: z.string(),
+  mensagem: z.string(),
+  base_ids: z.array(z.string()),
+});
+export type Alerta = z.infer<typeof Alerta>;
+
+/* ------------------------------------------------------------------ */
+/* Dados confirmados pelo usuário (entrada de /api/explicar)           */
+/* ------------------------------------------------------------------ */
+
+export const CamposConfirmados = z
+  .object({
+    orgao_autuador: z.string().trim().max(200).nullable(),
+    data_infracao: DataISO.nullable(),
+    data_emissao: DataISO.nullable(),
+    codigo_infracao: z.string().trim().max(20).nullable(),
+    descricao: z.string().trim().max(500).nullable(),
+    valor_centavos: z.number().int().min(0).max(100_000_00).nullable(),
+    local: z.string().trim().max(300).nullable(),
+    prazo_defesa: DataISO.nullable(),
+    tipo_documento: TipoDocumento,
+  })
+  .strict();
+export type CamposConfirmados = z.infer<typeof CamposConfirmados>;
+
+/* ------------------------------------------------------------------ */
+/* Prazos e explicação final                                           */
+/* ------------------------------------------------------------------ */
+
+export const Prazo = z.object({
+  nome: z.string(),
+  data_limite: DataISO.nullable(),
+  dias_corridos_restantes: z.number().int().nullable(),
+  dias_uteis_restantes: z.number().int().nullable(),
+  dia_semana: z.string().nullable(),
+  avisos: z.array(z.string()),
+  formula: z.string(),
+  origem: z.enum(["documento", "regra_base"]),
+  base_ids: z.array(z.string()),
+});
+export type Prazo = z.infer<typeof Prazo>;
+
+export const ValorCalculado = z.object({
+  nome: z.string(),
+  valor_centavos: z.number().int(),
+  formula: z.string(),
+  base_ids: z.array(z.string()),
+});
+export type ValorCalculado = z.infer<typeof ValorCalculado>;
+
+export const Afirmacao = z.object({
+  texto: z.string().min(1),
+  base_ids: z.array(z.string()).min(1),
+});
+export type Afirmacao = z.infer<typeof Afirmacao>;
+
+export const Explicacao = z.object({
+  o_que_e: z.array(Afirmacao),
+  opcoes: z.array(Afirmacao),
+  quando_buscar_ajuda: z.array(Afirmacao),
+});
+export type Explicacao = z.infer<typeof Explicacao>;
+
+export const FonteUsada = z.object({
+  id: z.string(),
+  titulo: z.string(),
+  referencia: z.string().nullable(),
+  fonte: z.string(),
+  natureza: z.enum(["legal", "orientacao"]),
+  data_verificacao: DataISO.nullable(),
+});
+export type FonteUsada = z.infer<typeof FonteUsada>;
+
+/* ------------------------------------------------------------------ */
+/* Respostas da API                                                    */
+/* ------------------------------------------------------------------ */
+
+export type RespostaAnalisar =
+  | {
+      ok: true;
+      campos: CamposNormalizados;
+      alertas: Alerta[];
+      tipo: "notificacao_autuacao" | "notificacao_penalidade";
+    }
+  | { ok: false; motivo: "nao_suportado" | "ilegivel" | "arquivo_invalido" | "erro_interno"; mensagem: string };
+
+export type RespostaExplicar =
+  | {
+      ok: true;
+      hoje: DataISO;
+      campos: CamposConfirmados;
+      prazos: Prazo[];
+      valores: ValorCalculado[];
+      alertas: Alerta[];
+      explicacao: Explicacao;
+      afirmacoes_omitidas: number;
+      fontes: FonteUsada[];
+      sem_cobertura: boolean;
+      /** alguma fonte usada ainda não teve revisão humana (advogado/despachante) */
+      revisao_pendente: boolean;
+    }
+  | { ok: false; motivo: "entrada_invalida" | "erro_interno"; mensagem: string };

@@ -1,0 +1,2426 @@
+{
+  "modo": "offline",
+  "visao": "off",
+  "llm": "heuristico",
+  "hoje": "2026-11-13",
+  "resultados": [
+    {
+      "id": "na-01",
+      "descricao": "Autuação L1_rotulos limpa png",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.93,
+      "vazamentos": [],
+      "ms": 5165,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "SMT Exemplópolis",
+          "obtido": "SMT Exemplópolis",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-10-04",
+          "obtido": "2026-10-04",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-10-14",
+          "obtido": "2026-10-14",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "518-51",
+          "obtido": "518-51",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Deixar de usar o cinto de segurança",
+          "obtido": "Deixar de usar o cinto de segurança",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "19523",
+          "obtido": "19523",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Rua XV de Novembro x Rua Marechal Deodoro",
+          "obtido": "Rua XV de Novembro x Rua Marechal Deodoro",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-11-22",
+          "obtido": "2026-11-22",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-02",
+      "descricao": "Autuação L1_rotulos desfoque jpg",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 3008,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-BA",
+          "obtido": "DETRAN-BA",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-10-04",
+          "obtido": "2026-10-04",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-10-13",
+          "obtido": "2026-10-13",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "554-12",
+          "obtido": "554-12",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Estacionar em local proibido pela sinalização",
+          "obtido": "Estacionar em local proibido pela sinalização",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "19523",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "local": {
+          "esperado": "Rodovia SP-070, km 23,4",
+          "obtido": "Rodovia SP-070, km 23,4",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-11-22",
+          "obtido": "2026-11-22",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-03",
+      "descricao": "Autuação L1_rotulos ruido png",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.31,
+      "vazamentos": [],
+      "ms": 5736,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DER-PR",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "data_infracao": {
+          "esperado": "2026-10-02",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "data_emissao": {
+          "esperado": "2026-10-24",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "codigo_infracao": {
+          "esperado": "596-70",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "descricao": {
+          "esperado": "Parar sobre a faixa de pedestres na mudança de sinal",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "valor": {
+          "esperado": "13016",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "local": {
+          "esperado": "Rodovia SP-070, km 23,4",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "prazo_defesa": {
+          "esperado": "2026-11-25",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-04",
+      "descricao": "Autuação L1_rotulos rotacao jpg",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 4302,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "SMT Exemplópolis",
+          "obtido": "SMT Exemplópolis",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-09-29",
+          "obtido": "2026-09-29",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-10-13",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "codigo_infracao": {
+          "esperado": "763-31",
+          "obtido": "763-31",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Conduzir o veículo segurando o telefone celular",
+          "obtido": "Conduzir o veículo segurando o telefone celular",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "29347",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "local": {
+          "esperado": "Rodovia BR-376, km 512, sentido norte",
+          "obtido": "Rodovia BR-376, km 512, sentido norte",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-11-24",
+          "obtido": "2026-11-24",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-05",
+      "descricao": "Autuação L1_rotulos foto jpg",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.37,
+      "vazamentos": [
+        "ELAINE NOGUEIRA BARBOSA"
+      ],
+      "ms": 11913,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DER-PR",
+          "obtido": "DER-PR eo Sao A G Ao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-10-18",
+          "obtido": "2026-10-18",
+          "certo": true,
+          "status": "inconsistente",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-11-06",
+          "obtido": "2025-11-06",
+          "certo": false,
+          "status": "inconsistente",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "573-80",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "descricao": {
+          "esperado": "Deixar de dar passagem pela esquerda quando solicitado",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "valor": {
+          "esperado": "8838",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "local": {
+          "esperado": "Av. Brasil, altura do nº 1500, sentido centro",
+          "obtido": "Av. Brasi atra do 0º 1600, sentido cento : a",
+          "certo": false,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-12-21",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-06",
+      "descricao": "Autuação L1_rotulos limpa pdf_texto",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "pdf_texto",
+      "ocr_confianca": 1,
+      "vazamentos": [],
+      "ms": 473,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "SMT Exemplópolis",
+          "obtido": "SMT Exemplópolis",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-09-30",
+          "obtido": "2026-09-30",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-10-13",
+          "obtido": "2026-10-13",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "573-80",
+          "obtido": "573-80",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Deixar de dar passagem pela esquerda quando solicitado",
+          "obtido": "Deixar de dar passagem pela esquerda quando solicitado",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "8838",
+          "obtido": "8838",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Rua XV de Novembro x Rua Marechal Deodoro",
+          "obtido": "Rua XV de Novembro x Rua Marechal Deodoro",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-11-15",
+          "obtido": "2026-11-15",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-07",
+      "descricao": "Autuação L1_rotulos foto pdf_imagem",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "pdf_tesseract",
+      "ocr_confianca": 0.3,
+      "vazamentos": [],
+      "ms": 20057,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-BA",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "data_infracao": {
+          "esperado": "2026-10-09",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "data_emissao": {
+          "esperado": "2026-10-19",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "codigo_infracao": {
+          "esperado": "573-80",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "descricao": {
+          "esperado": "Deixar de dar passagem pela esquerda quando solicitado",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "valor": {
+          "esperado": "8838",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "local": {
+          "esperado": "Rua XV de Novembro x Rua Marechal Deodoro",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "prazo_defesa": {
+          "esperado": "2026-11-30",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-08",
+      "descricao": "Autuação L2_tabela limpa png",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.95,
+      "vazamentos": [],
+      "ms": 6856,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "PRF",
+          "obtido": "PRF",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-10-22",
+          "obtido": "2026-10-22",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-11-07",
+          "obtido": "2026-11-07",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "605-03",
+          "obtido": "605-03",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Avançar o sinal vermelho do semáforo",
+          "obtido": "Avançar o sinal vermelho do semáforo",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "29347",
+          "obtido": "29347",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Av. Brasil, altura do nº 1500, sentido centro",
+          "obtido": "Av. Brasil, altura do nº 1500, sentido centro",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-12-08",
+          "obtido": "2026-12-08",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-09",
+      "descricao": "Autuação L2_tabela baixa_res png",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 7470,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-MG",
+          "obtido": "DETRAN-MG",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-10-19",
+          "obtido": "2026-10-19",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-11-08",
+          "obtido": "2026-11-08",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "596-70",
+          "obtido": "596-70",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Parar sobre a faixa de pedestres na mudança de sinal",
+          "obtido": "Parar sobre a faixa de pedestres na mudança de sí",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "13016",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "local": {
+          "esperado": "Rodovia BR-376, km 512, sentido norte",
+          "obtido": "Rodovia BR-376, km 512, sentido norte",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-12-21",
+          "obtido": "2026-12-21",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-10",
+      "descricao": "Autuação L2_tabela jpeg_ruim jpg",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 6010,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-SP",
+          "obtido": "DETRAN-SP",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-10-05",
+          "obtido": "2026-10-05",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-10-25",
+          "obtido": "2026-10-25",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "763-31",
+          "obtido": "763-31",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Conduzir o veículo segurando o telefone celular",
+          "obtido": "Conduzir o veículo segurando o telefone celular",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "29347",
+          "obtido": "29347",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Rodovia SP-070, km 23,4",
+          "obtido": "Rodovia SP-070, km 23,4",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-12-04",
+          "obtido": "2026-12-04",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-11",
+      "descricao": "Autuação L2_tabela limpa pdf_imagem",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "pdf_tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 7317,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-SP",
+          "obtido": "DETRAN-SP",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-10-17",
+          "obtido": "2026-10-17",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-11-06",
+          "obtido": "2026-11-06",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "763-31",
+          "obtido": "763-31",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Conduzir o veículo segurando o telefone celular",
+          "obtido": "Conduzir o veículo segurando o telefone celular",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "29347",
+          "obtido": "29347",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Av. Brasil, altura do nº 1500, sentido centro",
+          "obtido": "Av. Brasil, altura do nº 1500, sentido centro",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-12-10",
+          "obtido": "2026-12-10",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-12",
+      "descricao": "Autuação L3_empilhado limpa png",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 7468,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-BA",
+          "obtido": "DETRAN-BA",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-10-23",
+          "obtido": "2026-10-23",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-11-15",
+          "obtido": "2026-11-15",
+          "certo": true,
+          "status": "inconsistente",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "746-30",
+          "obtido": "746-30",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Transitar em velocidade superior à máxima permitida em mais de 20% até 50%",
+          "obtido": "Transitar em velocidade superior à máxima permitida em mais de 20% até 50%",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "19523",
+          "obtido": "19523",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Rua XV de Novembro x Rua Marechal Deodoro",
+          "obtido": "Rua XV de Novembro x Rua Marechal Deodoro",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-12-27",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-13",
+      "descricao": "Autuação L3_empilhado foto jpg",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ilegivel",
+      "classificacao": "ilegivel",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.27,
+      "vazamentos": [
+        "PATRÍCIA JARDIM CARVALHO"
+      ],
+      "ms": 11763,
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-14",
+      "descricao": "Autuação L3_empilhado limpa pdf_texto",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "pdf_texto",
+      "ocr_confianca": 1,
+      "vazamentos": [],
+      "ms": 18,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "SMT Exemplópolis",
+          "obtido": "SMT Exemplópolis",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-10-11",
+          "obtido": "2026-10-11",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-11-05",
+          "obtido": "2026-11-05",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "554-12",
+          "obtido": "554-12",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Estacionar em local proibido pela sinalização",
+          "obtido": "Estacionar em local proibido pela sinalização",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "19523",
+          "obtido": "19523",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Av. Contorno, 4200",
+          "obtido": "Av. Contorno, 4200",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-12-12",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-15",
+      "descricao": "Autuação L4_carta limpa png",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 2406,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-MG",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "data_infracao": {
+          "esperado": "2026-10-03",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "data_emissao": {
+          "esperado": "2026-10-26",
+          "obtido": "2026-10-26",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "605-03",
+          "obtido": "605-03",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Avançar o sinal vermelho do semáforo",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "valor": {
+          "esperado": "29347",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "local": {
+          "esperado": "Av. Contorno, 4200",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "prazo_defesa": {
+          "esperado": "2026-11-30",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-16",
+      "descricao": "Autuação L4_carta desfoque jpg",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.93,
+      "vazamentos": [],
+      "ms": 2263,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-SP",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "data_infracao": {
+          "esperado": "2026-09-30",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "data_emissao": {
+          "esperado": "2026-10-10",
+          "obtido": "2026-10-10",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "554-12",
+          "obtido": "554-12",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Estacionar em local proibido pela sinalização",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "valor": {
+          "esperado": "19523",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "local": {
+          "esperado": "Av. Brasil, altura do nº 1500, sentido centro",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "prazo_defesa": {
+          "esperado": "2026-11-11",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-17",
+      "descricao": "Autuação L4_carta limpa pdf_texto",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "pdf_texto",
+      "ocr_confianca": 1,
+      "vazamentos": [],
+      "ms": 12,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "SMT Exemplópolis",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "data_infracao": {
+          "esperado": "2026-10-04",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "data_emissao": {
+          "esperado": "2026-10-16",
+          "obtido": "2026-10-16",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "605-03",
+          "obtido": "605-03",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Avançar o sinal vermelho do semáforo",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "valor": {
+          "esperado": "29347",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "local": {
+          "esperado": "Rua XV de Novembro x Rua Marechal Deodoro",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "prazo_defesa": {
+          "esperado": "2026-11-22",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "np-18",
+      "descricao": "Penalidade L1_rotulos limpa png",
+      "tipo_esperado": "notificacao_penalidade",
+      "resultado": "ok",
+      "classificacao": "notificacao_penalidade",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 2637,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DER-PR",
+          "obtido": "DER-PR",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-07-02",
+          "obtido": "2026-07-02",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-07-10",
+          "obtido": "2026-07-10",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "745-50",
+          "obtido": "745-50",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Transitar em velocidade superior à máxima permitida em até 20%",
+          "obtido": "Transitar em velocidade superior à máxima permitida em até 20%",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "13016",
+          "obtido": "13016",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Rodovia SP-070, km 23,4",
+          "obtido": "Rodovia SP-070, km 23,4",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-08-16",
+          "obtido": "2026-08-16",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "penalidade",
+          "obtido": "penalidade",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 4,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "np-19",
+      "descricao": "Penalidade L1_rotulos foto jpg",
+      "tipo_esperado": "notificacao_penalidade",
+      "resultado": "ok",
+      "classificacao": "notificacao_penalidade",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.4,
+      "vazamentos": [],
+      "ms": 4647,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-SP",
+          "obtido": "DETRAN-SP: E : Pao ” E",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-06-17",
+          "obtido": "2026-06-17",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-06-21",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "codigo_infracao": {
+          "esperado": "746-30",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "descricao": {
+          "esperado": "Transitar em velocidade superior à máxima permitida em mais de 20% até 50%",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "valor": {
+          "esperado": "19523",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "local": {
+          "esperado": "Rodovia SP-070, km 23,4",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "prazo_defesa": {
+          "esperado": "2026-07-29",
+          "obtido": "2026-07-29",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "penalidade",
+          "obtido": "penalidade",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 4,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "np-20",
+      "descricao": "Penalidade L2_tabela limpa pdf_texto",
+      "tipo_esperado": "notificacao_penalidade",
+      "resultado": "ok",
+      "classificacao": "notificacao_penalidade",
+      "ocr_metodo": "pdf_texto",
+      "ocr_confianca": 1,
+      "vazamentos": [],
+      "ms": 19,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-BA",
+          "obtido": "DETRAN-BA",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-08-07",
+          "obtido": "2026-08-07",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-08-14",
+          "obtido": "2026-08-14",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "596-70",
+          "obtido": "596-70",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Parar sobre a faixa de pedestres na mudança de sinal",
+          "obtido": "Parar sobre a faixa de pedestres na mudança de sinal",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "13016",
+          "obtido": "13016",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Av. Contorno, 4200",
+          "obtido": "Av. Contorno, 4200",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-09-21",
+          "obtido": "2026-09-21",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "penalidade",
+          "obtido": "penalidade",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 4,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "np-21",
+      "descricao": "Penalidade L3_empilhado rotacao png",
+      "tipo_esperado": "notificacao_penalidade",
+      "resultado": "ok",
+      "classificacao": "notificacao_penalidade",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 2474,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-MG",
+          "obtido": "DETRAN-MG",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-08-04",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "data_emissao": {
+          "esperado": "2026-08-24",
+          "obtido": "2026-08-24",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "518-51",
+          "obtido": "518-51",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Deixar de usar o cinto de segurança",
+          "obtido": "Deixar de usar o cinto de segurança",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "19523",
+          "obtido": "19523",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Av. Contorno, 4200",
+          "obtido": "Av. Contorno, 4200",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-10-03",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "tipo_documento": {
+          "esperado": "penalidade",
+          "obtido": "penalidade",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 4,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "np-22",
+      "descricao": "Penalidade L4_carta limpa png",
+      "tipo_esperado": "notificacao_penalidade",
+      "resultado": "ok",
+      "classificacao": "notificacao_penalidade",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 2846,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "SMT Exemplópolis",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "data_infracao": {
+          "esperado": "2026-08-15",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "data_emissao": {
+          "esperado": "2026-08-19",
+          "obtido": "2026-08-19",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "554-12",
+          "obtido": "554-12",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Estacionar em local proibido pela sinalização",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "valor": {
+          "esperado": "19523",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "local": {
+          "esperado": "Rua XV de Novembro x Rua Marechal Deodoro",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "prazo_defesa": {
+          "esperado": "2026-09-22",
+          "obtido": "2026-09-22",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "penalidade",
+          "obtido": "penalidade",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 4,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "np-23",
+      "descricao": "Penalidade L2_tabela limpa pdf_imagem",
+      "tipo_esperado": "notificacao_penalidade",
+      "resultado": "ok",
+      "classificacao": "notificacao_penalidade",
+      "ocr_metodo": "pdf_tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 3146,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-SP",
+          "obtido": "DETRAN-SP",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-08-01",
+          "obtido": "2026-08-01",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-08-17",
+          "obtido": "2026-08-17",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "554-12",
+          "obtido": "554-12",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Estacionar em local proibido pela sinalização",
+          "obtido": "Estacionar em local proibido pela sinalização",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "19523",
+          "obtido": "19523",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Av. Contorno, 4200",
+          "obtido": "Av. Contorno, 4200",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-09-30",
+          "obtido": "2026-09-30",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "penalidade",
+          "obtido": "penalidade",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 4,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-24",
+      "descricao": "Autuação sem código da infração",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 3837,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-BA",
+          "obtido": "DETRAN-BA",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-09-29",
+          "obtido": "2026-09-29",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-10-18",
+          "obtido": "2026-10-18",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": null,
+          "obtido": null,
+          "certo": true,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "descricao": {
+          "esperado": "Deixar de dar passagem pela esquerda quando solicitado",
+          "obtido": "Deixar de dar passagem pela esquerda quando solicitado",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "8838",
+          "obtido": "8838",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Av. Contorno, 4200",
+          "obtido": "Av. Contorno, 4200",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-11-26",
+          "obtido": "2026-11-26",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-25",
+      "descricao": "Autuação sem data limite impressa",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.95,
+      "vazamentos": [],
+      "ms": 5317,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-SP",
+          "obtido": "DETRAN-SP",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-10-11",
+          "obtido": "2026-10-11",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-10-21",
+          "obtido": "2026-10-21",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "605-03",
+          "obtido": "605-03",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Avançar o sinal vermelho do semáforo",
+          "obtido": "Avançar o sinal vermelho do semáforo",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "29347",
+          "obtido": "29347",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Rodovia SP-070, km 23,4",
+          "obtido": "Rodovia SP-070, km 23,4",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": null,
+          "obtido": null,
+          "certo": true,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "np-26",
+      "descricao": "Penalidade sem valor e sem local",
+      "tipo_esperado": "notificacao_penalidade",
+      "resultado": "ok",
+      "classificacao": "notificacao_penalidade",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 2021,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-MG",
+          "obtido": "DETRAN-MG",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-07-04",
+          "obtido": "2026-07-04",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-07-23",
+          "obtido": "2026-07-23",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "554-12",
+          "obtido": "554-12",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Estacionar em local proibido pela sinalização",
+          "obtido": "Estacionar em local proibido pela sinalização",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": null,
+          "obtido": null,
+          "certo": true,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "local": {
+          "esperado": null,
+          "obtido": null,
+          "certo": true,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "prazo_defesa": {
+          "esperado": "2026-08-22",
+          "obtido": "2026-08-22",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "penalidade",
+          "obtido": "penalidade",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
+      "explicacao": {
+        "aceitas": 4,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-27",
+      "descricao": "Infração DEPOIS da emissão",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 1637,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-MG",
+          "obtido": "DETRAN-MG",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-11-11",
+          "obtido": "2026-11-11",
+          "certo": true,
+          "status": "inconsistente",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-10-19",
+          "obtido": "2026-10-19",
+          "certo": true,
+          "status": "inconsistente",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "605-03",
+          "obtido": "605-03",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Avançar o sinal vermelho do semáforo",
+          "obtido": "Avançar o sinal vermelho do semáforo",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "29347",
+          "obtido": "29347",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Av. Contorno, 4200",
+          "obtido": "Av. Contorno, 4200",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-12-11",
+          "obtido": "2026-12-11",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [
+        {
+          "campo": "data_infracao",
+          "detectada": true
+        },
+        {
+          "campo": "data_emissao",
+          "detectada": true
+        }
+      ],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-28",
+      "descricao": "Prazo termina ANTES da emissão",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 4450,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DER-PR",
+          "obtido": "DER-PR",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-10-04",
+          "obtido": "2026-10-04",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-10-11",
+          "obtido": "2026-10-11",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "763-31",
+          "obtido": "763-31",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Conduzir o veículo segurando o telefone celular",
+          "obtido": "Conduzir o veículo segurando o telefone celular",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "29347",
+          "obtido": "29347",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Rodovia SP-070, km 23,4",
+          "obtido": "Rodovia SP-070, km 23,4",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-10-06",
+          "obtido": "2026-10-06",
+          "certo": true,
+          "status": "inconsistente",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [
+        {
+          "campo": "prazo_defesa",
+          "detectada": true
+        }
+      ],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "na-29",
+      "descricao": "Datas no futuro",
+      "tipo_esperado": "notificacao_autuacao",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.93,
+      "vazamentos": [],
+      "ms": 5286,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DETRAN-BA",
+          "obtido": "DETRAN-BA",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-12-03",
+          "obtido": "2026-12-03",
+          "certo": true,
+          "status": "inconsistente",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-12-08",
+          "obtido": "2026-12-08",
+          "certo": true,
+          "status": "inconsistente",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "518-51",
+          "obtido": "518-51",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "descricao": {
+          "esperado": "Deixar de usar o cinto de segurança",
+          "obtido": "Deixar de usar o cinto de segurança",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "valor": {
+          "esperado": "19523",
+          "obtido": "19523",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "local": {
+          "esperado": "Rodovia BR-376, km 512, sentido norte",
+          "obtido": "Rodovia BR-376, km 512, sentido norte",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2027-01-12",
+          "obtido": "2027-01-12",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [
+        {
+          "campo": "data_infracao",
+          "detectada": true
+        },
+        {
+          "campo": "data_emissao",
+          "detectada": true
+        }
+      ],
+      "explicacao": {
+        "aceitas": 6,
+        "omitidas": 0,
+        "motivos": []
+      }
+    },
+    {
+      "id": "outro-01-conta-luz",
+      "descricao": "Conta de energia elétrica",
+      "tipo_esperado": "outro",
+      "resultado": "nao_suportado",
+      "classificacao": "outro",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.94,
+      "vazamentos": [],
+      "ms": 2533
+    },
+    {
+      "id": "outro-02-crlv",
+      "descricao": "Documento do veículo (CRLV) — tem DETRAN, placa e RENAVAM",
+      "tipo_esperado": "outro",
+      "resultado": "nao_suportado",
+      "classificacao": "outro",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.34,
+      "vazamentos": [
+        "FÁBIO CARVALHO IZIDORO"
+      ],
+      "ms": 4818
+    },
+    {
+      "id": "outro-03-guia-ipva",
+      "descricao": "Guia de IPVA — tem valor, vencimento e placa",
+      "tipo_esperado": "outro",
+      "resultado": "nao_suportado",
+      "classificacao": "outro",
+      "ocr_metodo": "pdf_texto",
+      "ocr_confianca": 1,
+      "vazamentos": [],
+      "ms": 18
+    },
+    {
+      "id": "outro-04-recibo-aluguel",
+      "descricao": "Recibo de aluguel",
+      "tipo_esperado": "outro",
+      "resultado": "nao_suportado",
+      "classificacao": "outro",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.9,
+      "vazamentos": [],
+      "ms": 2111
+    },
+    {
+      "id": "outro-05-notificacao-extrajudicial",
+      "descricao": "Notificação extrajudicial de cobrança (usa a palavra notificação)",
+      "tipo_esperado": "outro",
+      "resultado": "nao_suportado",
+      "classificacao": "outro",
+      "ocr_metodo": "tesseract",
+      "ocr_confianca": 0.95,
+      "vazamentos": [],
+      "ms": 2770
+    },
+    {
+      "id": "na-30",
+      "descricao": "Foto ilegível L1_rotulos",
+      "tipo_esperado": "ilegivel",
+      "resultado": "ilegivel",
+      "classificacao": "ilegivel",
+      "ocr_metodo": "erro_ocr_tempo",
+      "ocr_confianca": null,
+      "vazamentos": [],
+      "ms": 46407
+    },
+    {
+      "id": "na-31",
+      "descricao": "Foto ilegível L3_empilhado",
+      "tipo_esperado": "ilegivel",
+      "resultado": "ilegivel",
+      "classificacao": "ilegivel",
+      "ocr_metodo": "erro_ocr_tempo",
+      "ocr_confianca": null,
+      "vazamentos": [],
+      "ms": 45943
+    }
+  ]
+}

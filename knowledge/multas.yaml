@@ -1,0 +1,385 @@
+# Base curada: multas de trânsito (Brasil)
+#
+# REGRAS DESTA BASE
+# - status "verificado": o `texto_fonte` foi conferido contra a página oficial em `fonte`
+#   na `data_verificacao`. Só entradas verificadas chegam ao usuário ou ao cálculo.
+# - status "a_verificar": NÃO é usada pelo app. Fica aqui como lista de trabalho (TODO).
+# - revisao_humana: "pendente" até um advogado/despachante revisar o `texto` em linguagem simples.
+# - `texto` é a versão em linguagem simples. Ele não pode dizer nada além do `texto_fonte`.
+#
+# Verificação de 2026-11-13: leitura automatizada da página do Planalto. A ferramenta de leitura
+# devolveu trechos curtos (até ~125 caracteres) e com acentuação reconstituída; os trechos
+# omitidos estão marcados com [...]. Por isso TODA entrada está com revisao_humana: pendente.
+
+- id: ctb-280-auto-infracao
+  natureza: legal
+  uso: [explicacao]
+  titulo: O que é o auto de infração
+  referencia: "CTB (Lei 9.503/1997), art. 280"
+  texto: >-
+    Quando uma infração de trânsito é registrada, o órgão faz um "auto de infração": o registro
+    oficial do que aconteceu. Nele aparecem o tipo da infração, o local, a data e a hora,
+    e a identificação do veículo.
+  texto_fonte: >-
+    "Ocorrendo infração prevista na legislação de trânsito, lavrar-se-á auto de infração, do qual
+    constará:" [incisos: tipificação da infração; local, data e hora; placa, marca e espécie do veículo; ...]
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao, penalidade], codigos_infracao: [] }
+
+- id: ctb-282-penalidade-depois-da-defesa
+  natureza: legal
+  uso: [explicacao]
+  titulo: Quando a multa é aplicada
+  referencia: "CTB, art. 282, caput (redação da Lei 14.229/2021)"
+  texto: >-
+    A penalidade (a multa em si) é aplicada se a defesa prévia for negada ou se ela não for
+    apresentada no prazo. Ou seja: a notificação de autuação vem antes da multa ser aplicada.
+  texto_fonte: >-
+    "Caso a defesa prévia seja indeferida ou não seja apresentada no prazo estabelecido, será
+    aplicada a penalidade" [...]
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao, penalidade], codigos_infracao: [] }
+
+- id: ctb-281a-defesa-previa-prazo-minimo
+  natureza: legal
+  uso: [explicacao, regra]
+  titulo: Prazo mínimo da defesa prévia
+  referencia: "CTB, art. 281-A (incluído pela Lei 14.071/2020)"
+  texto: >-
+    A notificação de autuação precisa informar o prazo para a defesa prévia. Defesa prévia é a
+    chance de contestar a autuação antes de a multa ser aplicada. Esse prazo não pode ser menor
+    que 30 dias, contados da data de expedição (envio) da notificação.
+  texto_fonte: >-
+    [...] "deverá constar o prazo para apresentação de defesa prévia, que não será inferior a 30
+    (trinta) dias" [...] "contado da data de expedição da notificação"
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao], codigos_infracao: [] }
+  dados: { dias_minimos: 30, conta_a_partir_de: expedicao_da_notificacao }
+
+- id: ctb-281-expedicao-30-dias
+  natureza: legal
+  uso: [regra]
+  titulo: Prazo para expedir a notificação de autuação
+  referencia: "CTB, art. 281, § 1º, II"
+  texto: >-
+    A lei diz que o auto de infração é arquivado se a notificação da autuação não for expedida
+    (enviada) no prazo máximo de 30 dias.
+  texto_fonte: >-
+    "O auto de infração será arquivado e seu registro julgado insubsistente:" [...] "II - se, no
+    prazo máximo de trinta dias, não for expedida a notificação da autuação."
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao], codigos_infracao: [] }
+  dados: { dias_maximos: 30 }
+  todo: >-
+    O trecho lido não diz de quando os 30 dias são contados nem se são dias corridos. O app só usa
+    esta entrada para MOSTRAR um ponto de atenção, nunca para concluir que o auto é inválido.
+
+- id: ctb-257-indicacao-condutor
+  natureza: legal
+  uso: [explicacao]
+  titulo: Indicar quem estava dirigindo
+  referencia: "CTB, art. 257, § 7º (redação da Lei 14.071/2020)"
+  texto: >-
+    Se quem dirigia não foi identificado na hora, o principal condutor ou o proprietário do veículo
+    tem 30 dias, contados da notificação da autuação, para informar quem estava dirigindo. Se não
+    fizer isso, o principal condutor (ou, se não houver, o proprietário) é considerado responsável
+    pela infração.
+  texto_fonte: >-
+    "Quando não for imediata a identificação do infrator, o principal condutor ou o proprietário do
+    veículo" [...] "terá o prazo de 30 (trinta) dias, contado da notificação da autuação, para
+    apresentá-lo" [...] "será considerado responsável pela infração o principal condutor ou, em sua
+    ausência, o proprietário do veículo."
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao], codigos_infracao: [] }
+
+- id: ctb-258-valores
+  natureza: legal
+  uso: [explicacao, regra]
+  titulo: Gravidade da infração e valor básico da multa
+  referencia: "CTB, art. 258, I a IV (redação da Lei 13.281/2016)"
+  texto: >-
+    A lei divide as infrações em quatro níveis de gravidade, cada um com um valor de multa:
+    gravíssima, R$ 293,47; grave, R$ 195,23; média, R$ 130,16; leve, R$ 88,38.
+  texto_fonte: >-
+    "I - infração de natureza gravíssima, punida com multa no valor de R$ 293,47" / "II - infração
+    de natureza grave, punida com multa no valor de R$ 195,23" / "III - infração de natureza média,
+    punida com multa no valor de R$ 130,16" / "IV - infração de natureza leve, punida com multa no
+    valor de R$ 88,38"
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao, penalidade], codigos_infracao: [] }
+  dados:
+    valores_centavos: { gravissima: 29347, grave: 19523, media: 13016, leve: 8838 }
+
+- id: ctb-259-pontos
+  natureza: legal
+  uso: [explicacao]
+  titulo: Pontos na carteira de habilitação
+  referencia: "CTB, art. 259, I a IV"
+  texto: >-
+    Cada infração soma pontos na carteira de habilitação (CNH): gravíssima, 7 pontos; grave,
+    5 pontos; média, 4 pontos; leve, 3 pontos.
+  texto_fonte: >-
+    "A cada infração cometida são computados os seguintes números de pontos:" "I - gravíssima - sete
+    pontos;" "II - grave - cinco pontos;" "III - média - quatro pontos;" "IV - leve - três pontos."
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao, penalidade], codigos_infracao: [] }
+
+- id: ctb-282-recurso-prazo-minimo
+  natureza: legal
+  uso: [explicacao, regra]
+  titulo: Prazo mínimo do recurso contra a multa
+  referencia: "CTB, art. 282, § 4º"
+  texto: >-
+    A notificação da penalidade precisa informar a data final para apresentar recurso. Recurso é o
+    pedido para rever uma multa que já foi aplicada. Esse prazo não pode ser menor que 30 dias,
+    contados da data da notificação da penalidade.
+  texto_fonte: >-
+    [...] "a data do término do prazo para apresentação de recurso pelo responsável pela infração"
+    [...] "que não será inferior a trinta dias contados da data da notificação da penalidade."
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [penalidade], codigos_infracao: [] }
+  dados: { dias_minimos: 30, conta_a_partir_de: notificacao_da_penalidade }
+
+- id: ctb-282-vencimento-igual-recurso
+  natureza: legal
+  uso: [explicacao]
+  titulo: Vencimento da multa
+  referencia: "CTB, art. 282, § 5º"
+  texto: >-
+    No caso de multa, a data final do prazo de recurso é também a data de vencimento para pagar.
+  texto_fonte: >-
+    "No caso de penalidade de multa, a data estabelecida no parágrafo anterior será a data para o
+    recolhimento de seu valor."
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [penalidade], codigos_infracao: [] }
+
+- id: ctb-284-pagamento-80
+  natureza: legal
+  uso: [explicacao, regra]
+  titulo: Pagamento até o vencimento por 80% do valor
+  referencia: "CTB, art. 284, caput"
+  texto: >-
+    A multa pode ser paga até a data de vencimento que está na notificação por 80% do seu valor.
+  texto_fonte: >-
+    "O pagamento da multa poderá ser efetuado até a data do vencimento expressa na notificação"
+    [...] "por oitenta por cento do seu valor."
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [penalidade], codigos_infracao: [] }
+  dados: { percentual_pagamento: 80 }
+
+- id: ctb-284-pagar-nao-impede-contestar
+  natureza: legal
+  uso: [explicacao]
+  titulo: Pagar não impede de contestar
+  referencia: "CTB, art. 284, § 2º (incluído pela Lei 13.281/2016)"
+  texto: >-
+    Pagar a multa não significa abrir mão de contestá-la: o pagamento não impede o questionamento
+    no processo administrativo.
+  texto_fonte: >-
+    "O recolhimento do valor da multa não implica renúncia ao questionamento administrativo" [...]
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [penalidade], codigos_infracao: [] }
+
+- id: ctb-285-recurso-efeito-suspensivo
+  natureza: legal
+  uso: [explicacao]
+  titulo: Onde se apresenta o recurso
+  referencia: "CTB, art. 285, caput (redação da Lei 14.229/2021)"
+  texto: >-
+    O recurso contra a penalidade é apresentado à autoridade que aplicou a multa e tem "efeito
+    suspensivo": enquanto ele é analisado, a penalidade fica suspensa.
+  texto_fonte: >-
+    [...] "será interposto perante a autoridade que imputou a penalidade e terá efeito suspensivo"
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [penalidade], codigos_infracao: [] }
+
+- id: ctb-286-recurso-sem-pagar
+  natureza: legal
+  uso: [explicacao]
+  titulo: Recorrer sem pagar antes
+  referencia: "CTB, art. 286, caput"
+  texto: >-
+    É possível apresentar recurso contra a multa no prazo, sem precisar pagar o valor antes.
+  texto_fonte: >-
+    "O recurso contra a imposição de multa poderá ser interposto no prazo legal, sem o recolhimento
+    do seu valor."
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [penalidade], codigos_infracao: [] }
+
+- id: ctb-288-segunda-instancia
+  natureza: legal
+  uso: [explicacao]
+  titulo: Se o primeiro recurso for negado
+  referencia: "CTB, art. 288, caput"
+  texto: >-
+    O recurso é julgado pela JARI, a junta que analisa os recursos de multas. Se a JARI decidir
+    contra, ainda cabe um novo recurso, no prazo de 30 dias.
+  texto_fonte: >-
+    "Das decisões da JARI cabe recurso a ser interposto, na forma do artigo seguinte, no prazo de
+    trinta dias" [...]
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: 2026-11-13
+  status: verificado
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [penalidade], codigos_infracao: [] }
+  todo: >-
+    O trecho de onde os 30 dias são contados ("contado da publicação ou da notificação da decisão")
+    veio parafraseado na leitura automatizada. Conferir na página antes de usar em cálculo.
+
+# ---------------------------------------------------------------------------
+# A VERIFICAR — não usadas pelo app até alguém conferir na fonte oficial
+# ---------------------------------------------------------------------------
+
+- id: contran-918-prazos-processo
+  natureza: legal
+  uso: [explicacao, regra]
+  titulo: Prazos do processo administrativo (Resolução CONTRAN 918/2022)
+  referencia: "Resolução CONTRAN nº 918/2022"
+  texto: "TODO"
+  texto_fonte: null
+  fonte: https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao9182022.pdf
+  data_verificacao: null
+  status: a_verificar
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao, penalidade], codigos_infracao: [] }
+  todo: >-
+    A leitura automatizada só obteve a página de embrulho do gov.br, não o texto da resolução.
+    Conferir: prazos de defesa prévia e de indicação do condutor, e se a resolução ainda está vigente.
+
+- id: prazo-prorrogacao-dia-util
+  natureza: legal
+  uso: [regra]
+  titulo: Prazo que termina em fim de semana ou feriado
+  referencia: null
+  texto: "TODO"
+  texto_fonte: null
+  fonte: "TODO"
+  data_verificacao: null
+  status: a_verificar
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao, penalidade], codigos_infracao: [] }
+  todo: >-
+    Verificar se, no processo de multas de trânsito, um prazo que termina em dia sem expediente passa
+    para o próximo dia útil, e qual norma diz isso. Até lá o app só AVISA que a data cai em dia não útil.
+
+- id: contagem-dias-corridos-ou-uteis
+  natureza: legal
+  uso: [regra]
+  titulo: Os prazos são em dias corridos ou úteis?
+  referencia: null
+  texto: "TODO"
+  texto_fonte: null
+  fonte: "TODO"
+  data_verificacao: null
+  status: a_verificar
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao, penalidade], codigos_infracao: [] }
+  todo: >-
+    Verificar a forma de contagem dos prazos do CTB. O app mostra as duas contagens e usa a data
+    impressa no documento como referência principal.
+
+- id: ctb-284-sne-60
+  natureza: legal
+  uso: [explicacao, regra]
+  titulo: Pagamento por 60% pelo sistema de notificação eletrônica
+  referencia: "CTB, art. 284, § 1º (redação da Lei 14.599/2023)"
+  texto: "TODO"
+  texto_fonte: >-
+    "Caso o infrator declare pelo sistema de notificação eletrônica de que trata o art. 282-A deste
+    Código" [...] "a opção por não apresentar defesa prévia nem recurso, reconhecendo o cometimento
+    da infração" [...] "o pagamento da multa poderá ser efetuado por 60% (sessenta por cento) do seu valor"
+  fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+  data_verificacao: null
+  status: a_verificar
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao, penalidade], codigos_infracao: [] }
+  todo: >-
+    A leitura omitiu partes do parágrafo ([...]) que podem conter condições (adesão do órgão ao
+    sistema, momento da declaração). Conferir o texto integral antes de liberar.
+
+- id: tabela-codigos-enquadramento
+  natureza: legal
+  uso: [regra]
+  titulo: Tabela oficial de códigos de infração (enquadramento)
+  referencia: null
+  texto: "TODO"
+  texto_fonte: null
+  fonte: "TODO"
+  data_verificacao: null
+  status: a_verificar
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao, penalidade], codigos_infracao: [] }
+  todo: >-
+    Localizar a tabela oficial vigente de códigos de enquadramento (com descrição, gravidade e
+    multiplicador) e importá-la como entradas por código. Hoje o app só confere o FORMATO do código.
+
+- id: multiplicadores-multa
+  natureza: legal
+  uso: [regra]
+  titulo: Infrações com multa multiplicada
+  referencia: null
+  texto: "TODO"
+  texto_fonte: null
+  fonte: "TODO"
+  data_verificacao: null
+  status: a_verificar
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao, penalidade], codigos_infracao: [] }
+  todo: >-
+    Algumas infrações têm o valor multiplicado. Sem a tabela verificada, o app só diz que o valor
+    "não é um dos quatro valores básicos" e pede para conferir.
+
+- id: desconto-na-fase-de-autuacao
+  natureza: legal
+  uso: [explicacao, regra]
+  titulo: Desconto de pagamento na fase de autuação
+  referencia: null
+  texto: "TODO"
+  texto_fonte: null
+  fonte: "TODO"
+  data_verificacao: null
+  status: a_verificar
+  revisao_humana: pendente
+  aplica_a: { tipo_documento: [autuacao], codigos_infracao: [] }
+  todo: >-
+    Verificar se e como é possível pagar com desconto já na fase de autuação (antes da penalidade).
+    Hoje o app só calcula o valor com 80% para notificações de penalidade.

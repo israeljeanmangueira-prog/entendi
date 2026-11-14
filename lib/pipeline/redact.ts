@@ -1,0 +1,157 @@
+import { cnhValida, cnpjValido, cpfValido, renavamValido } from "./validadores";
+
+/**
+ * Mascaramento de PII ANTES de qualquer envio a API externa.
+ *
+ * Estratégia (em camadas, da mais específica para a mais ampla):
+ *  1. Linhas com rótulo de dado pessoal (Nome, Proprietário, Endereço, CPF...): mascara o VALOR do rótulo.
+ *     Se o rótulo está sozinho na linha (layout "rótulo em cima, valor embaixo"), mascara a próxima linha.
+ *  2. Padrões: CPF/CNPJ formatados, e-mail, telefone, CEP, placa.
+ *  3. Qualquer sequência de 9 a 14 dígitos (CPF/CNH/RENAVAM/CNPJ sem formatação, mesmo com DV inválido
+ *     por erro de OCR). Os validadores de DV são usados para ROTULAR o tipo, não para decidir se mascara.
+ *
+ * Limitação conhecida: nomes e endereços SEM rótulo não são detectados.
+ */
+
+export type TipoPII =
+  | "CPF"
+  | "CNPJ"
+  | "CNH"
+  | "RENAVAM"
+  | "NUMERO"
+  | "PLACA"
+  | "CEP"
+  | "EMAIL"
+  | "TELEFONE"
+  | "NOME"
+  | "ENDERECO"
+  | "DADO_PESSOAL";
+
+export interface ResultadoRedacao {
+  texto: string;
+  contagem: Partial<Record<TipoPII, number>>;
+}
+
+const ROTULOS: { re: RegExp; tipo: TipoPII }[] = [
+  {
+    re: /^([^A-Za-zÀ-ú]{0,8}(?:nome(?:\s+do\s+(?:propriet[aá]rio|condutor|infrator|destinat[aá]rio))?|propriet[aá]rio(?:\s*\/\s*arrendat[aá]rio)?|arrendat[aá]rio|condutor(?:\s+infrator)?|infrator|destinat[aá]rio|respons[aá]vel|interessado|contribuinte|notificad[oa]|titular|sacado|pagador|ao\(?\s*a?\)?\s*sr\.?\(?a?\)?)(?:\s*[:\-–]|\s+(?!d[aoe]s?\s)(?=\S)|\s*$))(.*)$/i,
+    tipo: "NOME",
+  },
+  {
+    re: /^([^A-Za-zÀ-ú]{0,8}(?:endere[cç]o(?:\s+(?:do\s+)?(?:propriet[aá]rio|destinat[aá]rio|para\s+correspond[eê]ncia))?|logradouro|bairro|complemento|resid[eê]ncia|domic[ií]lio)(?:\s*[:\-–]|\s+(?!d[aoe]s?\s)(?=\S)|\s*$))(.*)$/i,
+    tipo: "ENDERECO",
+  },
+  {
+    re: /^([^A-Za-zÀ-ú]{0,8}(?:cpf(?:\s*\/\s*cnpj)?|cnpj|cnh|n[ºo°.]?\s*(?:da\s+)?cnh|registro\s+(?:da\s+)?cnh|habilita[cç][aã]o|renavam|placa|chassi|rg|identidade|e-?mail|telefone|celular|cep)(?:\s*[:\-–]|\s+(?!d[aoe]s?\s)(?=\S)|\s*$))(.*)$/i,
+    tipo: "DADO_PESSOAL",
+  },
+];
+
+function tag(t: TipoPII) {
+  return `[${t}]`;
+}
+
+export function redigir(texto: string): ResultadoRedacao {
+  const contagem: Partial<Record<TipoPII, number>> = {};
+  const inc = (t: TipoPII) => (contagem[t] = (contagem[t] ?? 0) + 1);
+
+  // 1) rótulos, linha a linha
+  const linhas = texto.split(/\r?\n/);
+  for (let i = 0; i < linhas.length; i++) {
+    for (const { re, tipo } of ROTULOS) {
+      const m = re.exec(linhas[i]);
+      if (!m) continue;
+      const valor = m[2].trim();
+      if (valor.length > 0) {
+        linhas[i] = `${m[1]} ${tag(tipo)}`;
+        inc(tipo);
+      } else {
+        // valor na linha de baixo
+        let j = i + 1;
+        while (j < linhas.length && linhas[j].trim() === "") j++;
+        if (j < linhas.length && !ROTULOS.some((r) => r.re.test(linhas[j]))) {
+          linhas[j] = tag(tipo);
+          inc(tipo);
+        }
+      }
+      break;
+    }
+  }
+  let t = linhas.join("\n");
+
+  // 1b) rótulo no MEIO da linha seguido de ":" ou ";" (OCR costuma pôr lixo antes do rótulo).
+  //     Lista restrita de rótulos inequívocos; "condutor"/"proprietário" ficam de fora porque
+  //     aparecem em frases como "indicação do condutor: 21/12/2026".
+  t = t.replace(
+    /(^|[^A-Za-zÀ-ú])((?:nome|endere[cç]o|logradouro|bairro|cpf[\w/.]{0,6}|cnpj|cnh|renavam|placa|cep|contribuinte|notificad[oa]|titular)\s*[:;])([^\n]*)/gi,
+    (m, antes: string, rotulo: string, resto: string) => {
+      if (!resto.trim() || /^\s*\[[A-Z_]+\]\s*$/.test(resto)) return m;
+      const tipo: TipoPII = /^nome|contribuinte|notificad|titular/i.test(rotulo) ? "NOME" : /^(endere|logradouro|bairro)/i.test(rotulo) ? "ENDERECO" : "DADO_PESSOAL";
+      inc(tipo);
+      return `${antes}${rotulo} ${tag(tipo)}`;
+    },
+  );
+
+  // 1c) nome e endereço em texto corrido (cartas, recibos)
+  t = t.replace(
+    /(\b(?:prezad[oa](?:\(a\))?|senhor(?:\(a\))?|sr\.?\(?a?\)?\.?|sra\.|recebi\s+de|de\s+propriedade\s+de|em\s+nome\s+de))(\s+)([^,;\n]{3,80})/gi,
+    (_m, gatilho: string, esp: string) => {
+      inc("NOME");
+      return `${gatilho}${esp}${tag("NOME")}`;
+    },
+  );
+  t = t.replace(
+    /(\bresidente(?:\s+e\s+domiciliad[oa])?\s+(?:em|na|no|à))(\s+)([\s\S]{3,140}?)(?=,\s*(?:cpf|cep|portador|inscrit)|\.\s|\n\n|$)/gi,
+    (_m, gatilho: string, esp: string) => {
+      inc("ENDERECO");
+      return `${gatilho}${esp}${tag("ENDERECO")}`;
+    },
+  );
+
+  const subst = (re: RegExp, f: (m: string) => TipoPII | null) => {
+    t = t.replace(re, (m) => {
+      const tipo = f(m);
+      if (!tipo) return m;
+      inc(tipo);
+      return tag(tipo);
+    });
+  };
+
+  // 2) padrões formatados
+  subst(/[\w.+-]+@[\w-]+\.[\w.-]+/g, () => "EMAIL");
+  subst(/\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/g, (m) => (cnpjValido(m) || /[./]/.test(m) ? "CNPJ" : null));
+  subst(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g, () => "CPF"); // formatado: mascara mesmo com DV inválido
+  // CPF lido com separadores trocados pelo OCR ("251 384.097:60", "807.121:140:0")
+  subst(/\b\d{3}[.,:;\s]\d{3}[.,:;\s]\d{2,3}[.,:;\s-]\d{1,2}\b/g, (m) => (/^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/.test(m) ? null : "CPF"));
+  subst(/(?:\(\d{2}\)\s?|\b\d{2}\s)9?\d{4}-\d{4}\b/g, () => "TELEFONE");
+  subst(/\b\d{5}-\d{3}\b/g, () => "CEP");
+  subst(/\b[A-Z]{3}[\s-]?\d[A-Z0-9]\d{2}\b/g, () => "PLACA");
+
+  // 3) sequências longas de dígitos (com ou sem pontuação interna simples)
+  subst(/\b\d(?:[\d.\s-]{7,16})\d\b/g, (m) => {
+    const d = m.replace(/\D/g, "");
+    if (d.length < 9 || d.length > 14) return null;
+    // não confundir datas (01/02/2026) nem valores (já não casam aqui por causa da vírgula)
+    if (/^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/.test(m.trim())) return null;
+    if (/\s/.test(m) && d.length < 11) return null; // números separados por espaço (ex.: "2026 15 30") não são PII
+    if (d.length === 11) {
+      if (cpfValido(d)) return "CPF";
+      if (cnhValida(d)) return "CNH";
+      if (renavamValido(d)) return "RENAVAM";
+    }
+    if (d.length === 14 && cnpjValido(d)) return "CNPJ";
+    return "NUMERO";
+  });
+
+  return { texto: t, contagem };
+}
+
+/** Retorna os valores sensíveis (do gabarito) que ainda aparecem no texto. Usado no eval e nos testes. */
+export function vazamentos(texto: string, sensiveis: string[]): string[] {
+  const norm = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const alvo = norm(texto);
+  return sensiveis.filter((s) => {
+    const n = norm(s);
+    return n.length >= 4 && alvo.includes(n);
+  });
+}
