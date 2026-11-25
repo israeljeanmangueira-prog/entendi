@@ -1,33 +1,39 @@
 import { carregarBase, type Base } from "@/lib/knowledge/base";
-import { ErroLLM, type ClienteLLM } from "@/lib/llm";
+import { avisoDeFallback, ErroLLM, type ClienteLLM, type MotivoFallback } from "@/lib/llm";
+import { lerConfigGemini } from "@/lib/llm/config";
 import { logEvento } from "@/lib/log";
-import type { CamposConfirmados, CamposNormalizados, ClassificacaoLLM, RespostaAnalisar } from "@/lib/schemas";
-import { normalizarExtracao, LIMIAR_CONFIANCA } from "./extract";
+import type { CamposConfirmados, CamposNormalizados, ClassificacaoLLM, ExtracaoLLM, RespostaAnalisar } from "@/lib/schemas";
+import { normalizarExtracao, rebaixarPorQualidadeOCR, LIMIAR_CONFIANCA } from "./extract";
 import { ingerir } from "./ingest";
-import { ErroOCRTempo, extrairTexto, tarjarImagem, type ResultadoOCR } from "./ocr";
+import { ErroOCRTempo, extrairTexto, type ResultadoOCR } from "./ocr";
 import { redigir } from "./redact";
 import { alertasDeRegras, validarCampos } from "./validate";
 
 export interface OpcoesAnalise {
-  /** "off" (padrão): só texto mascarado sai do servidor. "redacted_image": envia também a imagem com tarjas. */
-  visionMode?: "off" | "redacted_image";
   base?: Base;
+  /** Classificar e extrair numa chamada só (padrão: GEMINI_CLASSIFICAR_E_EXTRAIR_JUNTOS). */
+  combinado?: boolean;
 }
 
 /** Diagnóstico para o eval. NUNCA vai para log nem para o cliente. */
 export interface Diagnostico {
-  ocr?: Pick<ResultadoOCR, "confianca" | "metodo">;
+  ocr?: Pick<ResultadoOCR, "confianca" | "metodo" | "variante">;
   textoOCR?: string;
   textoEnviado?: string;
-  imagemEnviada?: boolean;
   erroOCR?: "tempo" | "falha";
   classificacao?: ClassificacaoLLM;
+  /** se o substituto determinístico entrou no lugar do Gemini, e por quê */
+  fallback?: MotivoFallback | null;
   etapaFinal: string;
 }
 
 const LETRAS_MINIMAS = 40;
 const CONFIANCA_OCR_MINIMA = 0.3;
 
+/**
+ * Pipeline até a tela de confirmação: ingest → OCR local → redação de PII → classify → extract → validate.
+ * Só texto JÁ mascarado vai para o LLM. Nenhuma imagem sai do servidor. Nada é gravado.
+ */
 export async function analisarDocumento(
   bytes: Uint8Array,
   llm: ClienteLLM,
@@ -46,10 +52,9 @@ export async function analisarDocumento(
 
   // 2. OCR local
   diag.etapaFinal = "ocr";
-  const usarImagem = opcoes.visionMode === "redacted_image" && ing.tipo !== "pdf";
   let ocr: ResultadoOCR;
   try {
-    ocr = await extrairTexto(ing.tipo, ing.bytes, usarImagem);
+    ocr = await extrairTexto(ing.tipo, ing.bytes);
   } catch (e) {
     // tempo esgotado ou arquivo corrompido: trata como ilegível (sem registrar a mensagem do erro)
     logEvento("ocr", e instanceof ErroOCRTempo ? "tempo_esgotado" : "falha", { ms: Date.now() - t0 });
@@ -57,7 +62,7 @@ export async function analisarDocumento(
     diag.classificacao = { tipo: "ilegivel", motivo: "falha no OCR" };
     return { resposta: respostaIlegivel(), diag };
   }
-  diag.ocr = { confianca: ocr.confianca, metodo: ocr.metodo };
+  diag.ocr = { confianca: ocr.confianca, metodo: ocr.metodo, variante: ocr.variante };
   diag.textoOCR = ocr.texto;
   logEvento("ocr", "concluido", { ms: Date.now() - t0, confianca: Math.round(ocr.confianca * 100), linhas: ocr.linhas.length });
 
@@ -66,16 +71,9 @@ export async function analisarDocumento(
   const red = redigir(ocr.texto);
   const total = Object.values(red.contagem).reduce((a, b) => a + (b ?? 0), 0);
   logEvento("redact", "concluido", { mascarados: total });
-  let imagemTarjada: Uint8Array | undefined;
-  if (usarImagem && ocr.imagemProcessada) {
-    const originais = ocr.linhas.map((l) => l.texto);
-    const redigidas = redigir(originais.join("\n")).texto.split("\n");
-    imagemTarjada = await tarjarImagem(ocr.imagemProcessada, ocr.linhas, (i) => redigidas[i] !== originais[i]);
-  }
   diag.textoEnviado = red.texto;
-  diag.imagemEnviada = Boolean(imagemTarjada);
 
-  // 4. classify (pré-checagem determinística de legibilidade)
+  // 4. classify (pré-checagem determinística de legibilidade, sem gastar cota)
   diag.etapaFinal = "classify";
   const letras = red.texto.replace(/[^A-Za-zÀ-ú]/g, "").length;
   if (letras < LETRAS_MINIMAS || ocr.confianca < CONFIANCA_OCR_MINIMA) {
@@ -83,13 +81,22 @@ export async function analisarDocumento(
     logEvento("classify", "ilegivel_pre_checagem", { letras });
     return { resposta: respostaIlegivel(), diag };
   }
+  const combinado = opcoes.combinado ?? lerConfigGemini().GEMINI_CLASSIFICAR_E_EXTRAIR_JUNTOS;
   let cls: ClassificacaoLLM;
+  let extraido: ExtracaoLLM | null = null;
   try {
-    cls = await llm.classificar(red.texto);
+    if (combinado) {
+      const r = await llm.classificarEExtrair(red.texto);
+      cls = { tipo: r.tipo, motivo: r.motivo };
+      extraido = r.campos;
+    } else {
+      cls = await llm.classificar(red.texto);
+    }
   } catch (e) {
     return { resposta: erroLLM(e, "classify"), diag };
   }
   diag.classificacao = cls;
+  diag.fallback = llm.fallback?.() ?? null;
   if (cls.tipo === "ilegivel") return { resposta: respostaIlegivel(), diag };
   if (cls.tipo === "outro") {
     logEvento("classify", "nao_suportado");
@@ -108,8 +115,14 @@ export async function analisarDocumento(
   diag.etapaFinal = "extract";
   let campos: CamposNormalizados;
   try {
-    const ex = await llm.extrair(red.texto, imagemTarjada);
+    // na chamada combinada o modelo pode ter deixado "campos" vazio: aí pede só a extração
+    const ex = extraido ?? (await llm.extrair(red.texto));
     campos = normalizarExtracao(ex, red.texto);
+    campos = rebaixarPorQualidadeOCR(campos, {
+      confianca: ocr.confianca,
+      linhasMascaradas: red.texto.split("\n"),
+      confiancasLinhas: ocr.linhas.map((l) => l.confianca),
+    });
   } catch (e) {
     return { resposta: erroLLM(e, "extract"), diag };
   }
@@ -134,7 +147,11 @@ export async function analisarDocumento(
   const pendentes = Object.values(campos).filter((c) => c.status !== "ok").length;
   logEvento("validate", "concluido", { pendentes, alertas: alertas.length, ms: Date.now() - t0 });
   diag.etapaFinal = "ok";
-  return { resposta: { ok: true, campos, alertas, tipo: cls.tipo }, diag };
+  diag.fallback = llm.fallback?.() ?? null;
+  return {
+    resposta: { ok: true, campos, alertas, tipo: cls.tipo, aviso_llm: avisoDeFallback(diag.fallback) },
+    diag,
+  };
 }
 
 function provisorios(c: CamposNormalizados): CamposConfirmados {
@@ -160,6 +177,7 @@ function respostaIlegivel(): RespostaAnalisar {
   };
 }
 
+/** Só acontece se até o substituto determinístico falhar (o cliente de produção tem fallback). */
 function erroLLM(e: unknown, etapa: "classify" | "extract"): RespostaAnalisar {
   const cod = e instanceof ErroLLM ? e.codigo : "desconhecido";
   logEvento(etapa, `erro_llm_${cod}`);

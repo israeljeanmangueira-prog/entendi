@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { redigir, vazamentos } from "@/lib/pipeline/redact";
+import { pareceNomeProprio, redigir, vazamentos } from "@/lib/pipeline/redact";
 
 describe("redação de PII", () => {
   it("mascara CPF formatado (válido ou não) e CPF sem formatação válido", () => {
@@ -61,5 +61,38 @@ describe("redação: rótulos sem dois-pontos (layout em tabela)", () => {
     const r = redigir("Nome JOÃO DA SILVA\nEndereço Rua das Flores 10\nNome do órgão autuador DETRAN-XX");
     expect(r.texto).not.toMatch(/JOÃO|Flores/);
     expect(r.texto).toContain("Nome do órgão autuador DETRAN-XX");
+  });
+});
+
+describe("redação: nomes em caixa alta sem rótulo legível (escapam das regras com rótulo)", () => {
+  it("mascara nome quando o OCR estragou o rótulo", () => {
+    const r = redigir("DADOS DO PROPRIETÁRIO\nNomo| RAIMUNDA FERREIRA DOS SANTOS\nN0me; WELLINGTON SOUZA\nTHAÍS DE OLIVEIRA E CASTRO");
+    expect(r.texto).not.toMatch(/RAIMUNDA|WELLINGTON|THAÍS/);
+    expect(r.texto).toContain("DADOS DO PROPRIETÁRIO");
+  });
+  it("não mascara títulos, órgãos, endereços nem descrições de infração em caixa alta", () => {
+    for (const l of [
+      "NOTIFICAÇÃO DE AUTUAÇÃO POR INFRAÇÃO DE TRÂNSITO",
+      "DEPARTAMENTO ESTADUAL DE TRÂNSITO",
+      "POLÍCIA RODOVIÁRIA FEDERAL",
+      "TRANSITAR EM VELOCIDADE SUPERIOR À MÁXIMA PERMITIDA",
+      "AVENIDA BRASIL X RUA XV DE NOVEMBRO",
+      "DETRAN-SP",
+      "DADOS DO VEÍCULO E DO CONDUTOR",
+    ]) {
+      expect(pareceNomeProprio(l), l).toBe(false);
+      expect(redigir(l).texto).toBe(l);
+    }
+  });
+  it("reconhece nomes com conectores e acentos; rejeita minúsculas, números e uma palavra só", () => {
+    expect(pareceNomeProprio("MARIA DAS GRAÇAS DO NASCIMENTO")).toBe(true);
+    expect(pareceNomeProprio("JOSÉ D'ÁVILA")).toBe(true);
+    expect(pareceNomeProprio("Maria Souza")).toBe(false);
+    expect(pareceNomeProprio("LOTE 12 QUADRA 3")).toBe(false);
+    expect(pareceNomeProprio("ATENÇÃO")).toBe(false);
+  });
+  it("limitação conhecida: nome em minúsculas sem rótulo NÃO é mascarado", () => {
+    // documentado no README: a redação por regex nunca chega a 0% de vazamento
+    expect(redigir("Raimunda Ferreira dos Santos").texto).toContain("Raimunda");
   });
 });

@@ -98,6 +98,9 @@ describe("explicarCaso (ponta a ponta com LLM falso)", () => {
       extrair: async () => {
         throw new Error("não usado");
       },
+      classificarEExtrair: async () => {
+        throw new Error("não usado");
+      },
       explicar: async () => {
         chamadas++;
         return {

@@ -58,11 +58,12 @@ function explicar(e: EntradaExplicar): ExplicacaoLLM {
   // Sem LLM: devolve os próprios textos verificados, cada um citando seu id.
   const porId = new Map(e.trechos.map((t) => [t.id, t]));
   const pegar = (ids: string[]) => ids.filter((id) => porId.has(id)).map((id) => ({ texto: porId.get(id)!.texto, base_ids: [id] }));
-  const tipo = e.caso.tipo_documento;
+  // o caso chega como "notificação de penalidade" / "notificação de autuação" (ver explicarCaso)
+  const penalidade = /penalidade/i.test(e.caso.tipo_documento ?? "");
   return {
-    o_que_e: pegar(tipo === "penalidade" ? ["ctb-282-penalidade-depois-da-defesa", "ctb-258-valores"] : ["ctb-280-auto-infracao", "ctb-282-penalidade-depois-da-defesa"]),
+    o_que_e: pegar(penalidade ? ["ctb-282-penalidade-depois-da-defesa", "ctb-258-valores"] : ["ctb-280-auto-infracao", "ctb-282-penalidade-depois-da-defesa"]),
     opcoes: pegar(
-      tipo === "penalidade"
+      penalidade
         ? ["ctb-282-recurso-prazo-minimo", "ctb-286-recurso-sem-pagar", "ctb-284-pagamento-80", "ctb-284-pagar-nao-impede-contestar"]
         : ["ctb-281a-defesa-previa-prazo-minimo", "ctb-257-indicacao-condutor"],
     ),
@@ -75,6 +76,11 @@ export function criarClienteHeuristico(): ClienteLLM {
     nome: "heuristico",
     classificar: async (t) => classificar(t),
     extrair: async (t) => extrair(t),
+    classificarEExtrair: async (t) => {
+      const c = classificar(t);
+      const suportado = c.tipo === "notificacao_autuacao" || c.tipo === "notificacao_penalidade";
+      return { ...c, campos: suportado ? extrair(t) : null };
+    },
     explicar: async (e) => explicar(e),
   };
 }

@@ -48,3 +48,38 @@ SEÇÕES
 - o_que_e: o que é este documento e o que ele significa.
 - opcoes: o que a lei permite fazer neste momento (descrição neutra).
 - quando_buscar_ajuda: quando falar com o órgão autuador ou com um profissional.`;
+
+/** Mudou algum prompt ou schema? Incremente: invalida o cache em memória. */
+export const PROMPTS_VERSAO = "2026-11-25.1";
+
+export const SYSTEM_CLASSIFICAR_E_EXTRAIR = `${SYSTEM_CLASSIFICAR}
+
+ETAPA 2 — EXTRAÇÃO
+Se "tipo" for notificacao_autuacao ou notificacao_penalidade, preencha "campos" seguindo as regras abaixo.
+Se "tipo" for outro ou ilegivel, "campos" deve ser null.
+
+${SYSTEM_EXTRAIR}`;
+
+/**
+ * Texto do documento para o modelo. O texto JÁ está mascarado; aqui só limitamos o tamanho
+ * (notificações cabem com folga; o limite evita gastar cota com arquivos enormes).
+ */
+export function montarEntradaTexto(textoMascarado: string, maxChars: number): string {
+  const t = textoMascarado.length > maxChars ? `${textoMascarado.slice(0, maxChars)}\n[TEXTO CORTADO]` : textoMascarado;
+  return `TEXTO DO DOCUMENTO (OCR, dados pessoais mascarados):\n<<<\n${t}\n>>>`;
+}
+
+export function montarEntradaExplicar(e: {
+  caso: Record<string, string | null>;
+  trechos: { id: string; titulo: string; texto: string }[];
+  feedback?: string;
+}): string {
+  const trechos = e.trechos.map((t) => `[${t.id}] ${t.titulo}: ${t.texto}`).join("\n");
+  const caso = Object.entries(e.caso)
+    .filter(([, v]) => v !== null)
+    .map(([k, v]) => `- ${k}: ${v}`)
+    .join("\n");
+  let texto = `TRECHOS (única fonte permitida):\n${trechos}\n\nDADOS DO CASO:\n${caso}`;
+  if (e.feedback) texto += `\n\nA versão anterior teve problemas. Corrija:\n${e.feedback}`;
+  return texto;
+}

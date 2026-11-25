@@ -44,3 +44,6 @@ next-env.d.ts
 .tmp/
 .env*.local
 !.env.example
+
+# checkpoints do eval (retomada)
+/eval/resultados/checkpoint-*.json

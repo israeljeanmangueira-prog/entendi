@@ -1,8 +1,8 @@
 {
-  "modo": "offline",
-  "visao": "off",
+  "variante": "B",
   "llm": "heuristico",
   "hoje": "2026-11-13",
+  "combinado": true,
   "resultados": [
     {
       "id": "na-01",
@@ -11,9 +11,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.93,
       "vazamentos": [],
-      "ms": 5165,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 2216,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -83,7 +91,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -93,9 +102,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 3008,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 2059,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -165,7 +182,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -175,9 +193,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
-      "ocr_confianca": 0.31,
+      "ocr_variante": "binarizada",
+      "ocr_confianca": 0.45,
       "vazamentos": [],
-      "ms": 5736,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 40057,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -209,10 +235,10 @@
         },
         "descricao": {
           "esperado": "Parar sobre a faixa de pedestres na mudança de sinal",
-          "obtido": null,
-          "certo": false,
-          "status": "ausente",
-          "confianca": 0
+          "obtido": "Parár sobre a faixa de pedestres na mudança de sinal ESPADA co",
+          "certo": true,
+          "status": "baixa_confianca",
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "13016",
@@ -230,10 +256,10 @@
         },
         "prazo_defesa": {
           "esperado": "2026-11-25",
-          "obtido": null,
-          "certo": false,
-          "status": "ausente",
-          "confianca": 0
+          "obtido": "2026-11-25",
+          "certo": true,
+          "status": "baixa_confianca",
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
@@ -247,7 +273,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -257,9 +284,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 4302,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1810,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -329,7 +364,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -339,46 +375,52 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
-      "ocr_confianca": 0.37,
-      "vazamentos": [
-        "ELAINE NOGUEIRA BARBOSA"
-      ],
-      "ms": 11913,
+      "ocr_variante": "binarizada",
+      "ocr_confianca": 0.78,
+      "vazamentos": [],
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 3032,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
-          "obtido": "DER-PR eo Sao A G Ao",
-          "certo": true,
-          "status": "ok",
-          "confianca": 0.8
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
         },
         "data_infracao": {
           "esperado": "2026-10-18",
-          "obtido": "2026-10-18",
-          "certo": true,
+          "obtido": null,
+          "certo": false,
           "status": "inconsistente",
           "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-11-06",
-          "obtido": "2025-11-06",
-          "certo": false,
-          "status": "inconsistente",
+          "obtido": "2026-11-06",
+          "certo": true,
+          "status": "baixa_confianca",
           "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "573-80",
-          "obtido": null,
-          "certo": false,
-          "status": "ausente",
-          "confianca": 0
+          "obtido": "573-80",
+          "certo": true,
+          "status": "baixa_confianca",
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Deixar de dar passagem pela esquerda quando solicitado",
-          "obtido": null,
-          "certo": false,
-          "status": "ausente",
-          "confianca": 0
+          "obtido": "Deixar de dar passagem pela esquerda quando solicitado",
+          "certo": true,
+          "status": "baixa_confianca",
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "8838",
@@ -389,17 +431,17 @@
         },
         "local": {
           "esperado": "Av. Brasil, altura do nº 1500, sentido centro",
-          "obtido": "Av. Brasi atra do 0º 1600, sentido cento : a",
-          "certo": false,
-          "status": "ok",
+          "obtido": "da intração: Av. Brasi, altura do nº 1500. sentido centro",
+          "certo": true,
+          "status": "baixa_confianca",
           "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-12-21",
-          "obtido": null,
-          "certo": false,
-          "status": "ausente",
-          "confianca": 0
+          "obtido": "2026-12-21",
+          "certo": true,
+          "status": "baixa_confianca",
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
@@ -413,7 +455,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -423,9 +466,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "pdf_texto",
+      "ocr_variante": null,
       "ocr_confianca": 1,
       "vazamentos": [],
-      "ms": 473,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 77,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -495,7 +546,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -505,9 +557,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "pdf_tesseract",
-      "ocr_confianca": 0.3,
+      "ocr_variante": null,
+      "ocr_confianca": 0.77,
       "vazamentos": [],
-      "ms": 20057,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 5030,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -532,17 +592,17 @@
         },
         "codigo_infracao": {
           "esperado": "573-80",
-          "obtido": null,
-          "certo": false,
-          "status": "ausente",
-          "confianca": 0
+          "obtido": "573-80",
+          "certo": true,
+          "status": "baixa_confianca",
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Deixar de dar passagem pela esquerda quando solicitado",
-          "obtido": null,
+          "obtido": "peixar de da passagem pela esquerda quando solicitado",
           "certo": false,
-          "status": "ausente",
-          "confianca": 0
+          "status": "baixa_confianca",
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "8838",
@@ -553,10 +613,10 @@
         },
         "local": {
           "esperado": "Rua XV de Novembro x Rua Marechal Deodoro",
-          "obtido": null,
-          "certo": false,
-          "status": "ausente",
-          "confianca": 0
+          "obtido": "Rua Xv de Novembro * Rua Marechal Deodoro",
+          "certo": true,
+          "status": "baixa_confianca",
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-11-30",
@@ -577,7 +637,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -587,9 +648,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.95,
       "vazamentos": [],
-      "ms": 6856,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1604,
       "campos": {
         "orgao_autuador": {
           "esperado": "PRF",
@@ -659,7 +728,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -669,9 +739,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 7470,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1922,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -741,7 +819,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -751,9 +830,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 6010,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1470,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -823,7 +910,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -833,9 +921,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "pdf_tesseract",
+      "ocr_variante": null,
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 7317,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1641,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -905,7 +1001,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -915,9 +1012,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 7468,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 2031,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -987,25 +1092,99 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
       "id": "na-13",
       "descricao": "Autuação L3_empilhado foto jpg",
       "tipo_esperado": "notificacao_autuacao",
-      "resultado": "ilegivel",
-      "classificacao": "ilegivel",
+      "resultado": "ok",
+      "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
-      "ocr_confianca": 0.27,
-      "vazamentos": [
-        "PATRÍCIA JARDIM CARVALHO"
-      ],
-      "ms": 11763,
+      "ocr_variante": "binarizada",
+      "ocr_confianca": 0.77,
+      "vazamentos": [],
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 5615,
+      "campos": {
+        "orgao_autuador": {
+          "esperado": "DER-PR",
+          "obtido": "pER-PR",
+          "certo": false,
+          "status": "baixa_confianca",
+          "confianca": 0.8
+        },
+        "data_infracao": {
+          "esperado": "2026-10-19",
+          "obtido": "2026-10-19",
+          "certo": true,
+          "status": "baixa_confianca",
+          "confianca": 0.8
+        },
+        "data_emissao": {
+          "esperado": "2026-10-25",
+          "obtido": "2026-10-25",
+          "certo": true,
+          "status": "baixa_confianca",
+          "confianca": 0.8
+        },
+        "codigo_infracao": {
+          "esperado": "763-31",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "descricao": {
+          "esperado": "Conduzir o veículo segurando o telefone celular",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "valor": {
+          "esperado": "29347",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "local": {
+          "esperado": "Rodovia SP-070, km 23,4",
+          "obtido": "DA INF RAÇÃO",
+          "certo": false,
+          "status": "baixa_confianca",
+          "confianca": 0.75
+        },
+        "prazo_defesa": {
+          "esperado": "2026-12-05",
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
+        },
+        "tipo_documento": {
+          "esperado": "autuacao",
+          "obtido": "autuacao",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.9
+        }
+      },
+      "inconsistencias_detectadas": [],
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -1015,9 +1194,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "pdf_texto",
+      "ocr_variante": null,
       "ocr_confianca": 1,
       "vazamentos": [],
-      "ms": 18,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 10,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -1087,7 +1274,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -1097,9 +1285,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 2406,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1539,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -1169,7 +1365,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -1179,9 +1376,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.93,
       "vazamentos": [],
-      "ms": 2263,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1430,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -1251,7 +1456,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -1261,9 +1467,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "pdf_texto",
+      "ocr_variante": null,
       "ocr_confianca": 1,
       "vazamentos": [],
-      "ms": 12,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 7,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -1333,7 +1547,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -1343,9 +1558,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_penalidade",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 2637,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1823,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -1413,9 +1636,10 @@
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 4,
+        "aceitas": 8,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -1425,44 +1649,52 @@
       "resultado": "ok",
       "classificacao": "notificacao_penalidade",
       "ocr_metodo": "tesseract",
-      "ocr_confianca": 0.4,
+      "ocr_variante": "binarizada",
+      "ocr_confianca": 0.76,
       "vazamentos": [],
-      "ms": 4647,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 3801,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
-          "obtido": "DETRAN-SP: E : Pao ” E",
-          "certo": true,
-          "status": "ok",
-          "confianca": 0.8
+          "obtido": null,
+          "certo": false,
+          "status": "ausente",
+          "confianca": 0
         },
         "data_infracao": {
           "esperado": "2026-06-17",
           "obtido": "2026-06-17",
           "certo": true,
-          "status": "ok",
+          "status": "baixa_confianca",
           "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-06-21",
-          "obtido": null,
-          "certo": false,
-          "status": "ausente",
-          "confianca": 0
+          "obtido": "2026-06-21",
+          "certo": true,
+          "status": "baixa_confianca",
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "746-30",
-          "obtido": null,
-          "certo": false,
-          "status": "ausente",
-          "confianca": 0
+          "obtido": "746-30",
+          "certo": true,
+          "status": "baixa_confianca",
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Transitar em velocidade superior à máxima permitida em mais de 20% até 50%",
-          "obtido": null,
-          "certo": false,
-          "status": "ausente",
-          "confianca": 0
+          "obtido": "Transítar em velocidade guperiof à máxima permitida em mais de 20% até 50%",
+          "certo": true,
+          "status": "baixa_confianca",
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "19523",
@@ -1473,16 +1705,16 @@
         },
         "local": {
           "esperado": "Rodovia SP-070, km 23,4",
-          "obtido": null,
+          "obtido": "Rodovia sSp-070, km 234",
           "certo": false,
-          "status": "ausente",
-          "confianca": 0
+          "status": "baixa_confianca",
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-07-29",
           "obtido": "2026-07-29",
           "certo": true,
-          "status": "ok",
+          "status": "baixa_confianca",
           "confianca": 0.8
         },
         "tipo_documento": {
@@ -1495,9 +1727,10 @@
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 4,
+        "aceitas": 8,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -1507,9 +1740,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_penalidade",
       "ocr_metodo": "pdf_texto",
+      "ocr_variante": null,
       "ocr_confianca": 1,
       "vazamentos": [],
-      "ms": 19,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 7,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -1577,9 +1818,10 @@
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 4,
+        "aceitas": 8,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -1589,9 +1831,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_penalidade",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 2474,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1957,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -1659,9 +1909,10 @@
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 4,
+        "aceitas": 8,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -1671,9 +1922,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_penalidade",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 2846,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1887,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -1741,9 +2000,10 @@
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 4,
+        "aceitas": 8,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -1753,9 +2013,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_penalidade",
       "ocr_metodo": "pdf_tesseract",
+      "ocr_variante": null,
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 3146,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1851,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -1823,9 +2091,10 @@
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 4,
+        "aceitas": 8,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -1835,9 +2104,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 3837,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1902,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -1907,7 +2184,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -1917,9 +2195,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.95,
       "vazamentos": [],
-      "ms": 5317,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1552,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -1989,7 +2275,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -1999,9 +2286,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_penalidade",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 2021,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1262,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -2069,9 +2364,10 @@
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 4,
+        "aceitas": 8,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -2081,9 +2377,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 1637,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1709,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -2162,7 +2466,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -2172,9 +2477,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 4450,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1690,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -2249,7 +2562,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -2259,9 +2573,17 @@
       "resultado": "ok",
       "classificacao": "notificacao_autuacao",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.93,
       "vazamentos": [],
-      "ms": 5286,
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 1650,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -2340,7 +2662,8 @@
       "explicacao": {
         "aceitas": 6,
         "omitidas": 0,
-        "motivos": []
+        "motivos": [],
+        "via_templates": false
       }
     },
     {
@@ -2350,9 +2673,17 @@
       "resultado": "nao_suportado",
       "classificacao": "outro",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.94,
       "vazamentos": [],
-      "ms": 2533
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 924
     },
     {
       "id": "outro-02-crlv",
@@ -2361,11 +2692,17 @@
       "resultado": "nao_suportado",
       "classificacao": "outro",
       "ocr_metodo": "tesseract",
-      "ocr_confianca": 0.34,
-      "vazamentos": [
-        "FÁBIO CARVALHO IZIDORO"
-      ],
-      "ms": 4818
+      "ocr_variante": "binarizada",
+      "ocr_confianca": 0.72,
+      "vazamentos": [],
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 2058
     },
     {
       "id": "outro-03-guia-ipva",
@@ -2374,9 +2711,17 @@
       "resultado": "nao_suportado",
       "classificacao": "outro",
       "ocr_metodo": "pdf_texto",
+      "ocr_variante": null,
       "ocr_confianca": 1,
       "vazamentos": [],
-      "ms": 18
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 6
     },
     {
       "id": "outro-04-recibo-aluguel",
@@ -2385,9 +2730,17 @@
       "resultado": "nao_suportado",
       "classificacao": "outro",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.9,
       "vazamentos": [],
-      "ms": 2111
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 874
     },
     {
       "id": "outro-05-notificacao-extrajudicial",
@@ -2396,9 +2749,17 @@
       "resultado": "nao_suportado",
       "classificacao": "outro",
       "ocr_metodo": "tesseract",
+      "ocr_variante": "padrao",
       "ocr_confianca": 0.95,
       "vazamentos": [],
-      "ms": 2770
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 901
     },
     {
       "id": "na-30",
@@ -2407,9 +2768,17 @@
       "resultado": "ilegivel",
       "classificacao": "ilegivel",
       "ocr_metodo": "erro_ocr_tempo",
+      "ocr_variante": null,
       "ocr_confianca": null,
       "vazamentos": [],
-      "ms": 46407
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 45503
     },
     {
       "id": "na-31",
@@ -2418,9 +2787,17 @@
       "resultado": "ilegivel",
       "classificacao": "ilegivel",
       "ocr_metodo": "erro_ocr_tempo",
+      "ocr_variante": null,
       "ocr_confianca": null,
       "vazamentos": [],
-      "ms": 45943
+      "erros_llm": [],
+      "chamadas": {
+        "analisar": 0,
+        "explicar": 0,
+        "cache": 0,
+        "novas_tentativas": 0
+      },
+      "ms": 45720
     }
   ]
 }

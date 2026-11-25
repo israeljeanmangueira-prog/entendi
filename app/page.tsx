@@ -109,6 +109,7 @@ export default function Pagina() {
             <Confirmacao
               campos={estado.analise.campos}
               alertas={estado.analise.alertas}
+              avisoLlm={estado.analise.aviso_llm}
               onConfirmar={confirmar}
               onVoltar={reiniciar}
               ocupado={estado.ocupado}

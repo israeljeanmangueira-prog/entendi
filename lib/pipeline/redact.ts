@@ -108,6 +108,19 @@ export function redigir(texto: string): ResultadoRedacao {
     },
   );
 
+  // 1d) nomes em CAIXA ALTA sem rótulo legível (o OCR destruiu "Nome:" ou o layout não tem rótulo)
+  t = t
+    .split("\n")
+    .map((linha) => {
+      const m = /^(.{0,15}[:|;]\s*)?(.*)$/.exec(linha)!;
+      const prefixo = m[1] ?? "";
+      const resto = m[2];
+      if (!pareceNomeProprio(resto)) return linha;
+      inc("NOME");
+      return `${prefixo}${tag("NOME")}`;
+    })
+    .join("\n");
+
   const subst = (re: RegExp, f: (m: string) => TipoPII | null) => {
     t = t.replace(re, (m) => {
       const tipo = f(m);
@@ -144,6 +157,41 @@ export function redigir(texto: string): ResultadoRedacao {
   });
 
   return { texto: t, contagem };
+}
+
+/** Palavras que aparecem em títulos, órgãos e endereços: uma linha com qualquer uma delas não é nome de pessoa. */
+const VOCABULARIO_INSTITUCIONAL = new Set(
+  (
+    "NOTIFICACAO AUTUACAO PENALIDADE IMPOSICAO INFRACAO INFRACOES TRANSITO MULTA MULTAS AUTO DADOS PROPRIETARIO " +
+    "PROPRIETARIA CONDUTOR CONDUTORA VEICULO VEICULOS DEPARTAMENTO ESTADUAL ESTADO MUNICIPAL MUNICIPIO PREFEITURA " +
+    "SECRETARIA FAZENDA DETRAN DER DNIT PRF POLICIA RODOVIARIA FEDERAL SMT AGENCIA NACIONAL ORGAO AUTUADOR " +
+    "SUPERINTENDENCIA COORDENADORIA DIRETORIA GOVERNO MINISTERIO CERTIFICADO REGISTRO LICENCIAMENTO GUIA " +
+    "RECOLHIMENTO IPVA COMPANHIA ENERGIA ELETRICA CONTA RECIBO ALUGUEL EXTRAJUDICIAL CODIGO DESCRICAO LOCAL " +
+    "VALOR DATA PRAZO DEFESA PREVIA RECURSO VENCIMENTO PAGAMENTO BOLETO INDICACAO IDENTIFICACAO ENQUADRAMENTO " +
+    "RUA AVENIDA AV ALAMEDA TRAVESSA PRACA RODOVIA ESTRADA VIA VIADUTO PONTE KM BR SP RJ MG RS PR SC BA " +
+    "CENTRO BAIRRO JARDIM VILA PARQUE EXEMPLO EXEMPLOPOLIS FICTICIA FICTICIO MARCA MODELO EXERCICIO ESPECIE " +
+    "CATEGORIA CHASSI RENAVAM PLACA CNH CPF CNPJ CEP ATENCAO IMPORTANTE AVISO ORIENTACOES INSTRUCOES"
+  ).split(" "),
+);
+const CONECTORES_DE_NOME = new Set(["DA", "DE", "DO", "DAS", "DOS", "E"]);
+/** Preposições e artigos de frase: nomes de pessoa não têm, títulos e descrições de infração têm. */
+const PALAVRAS_DE_FRASE = new Set(["EM", "NO", "NA", "NOS", "NAS", "POR", "PARA", "COM", "SEM", "AO", "AOS", "OU", "PELO", "PELA", "AS", "OS", "SEU", "SUA", "QUE"]);
+
+/**
+ * Linha que parece nome de pessoa em caixa alta: 2 a 6 palavras só de letras, com conectores de nome
+ * (da/de/do/dos/das/e) e nenhuma palavra de título/órgão/endereço nem preposição de frase (em, por, à...).
+ * Pega "JOÃO CARVALHO PEIXOTO" e não pega "TRANSITAR EM VELOCIDADE SUPERIOR" nem "DETRAN-SP".
+ * Pode mascarar algum título incomum: preferimos errar para o lado da privacidade.
+ */
+export function pareceNomeProprio(linha: string): boolean {
+  const s = linha.trim();
+  if (!/^[A-ZÀ-Ý][A-ZÀ-Ý' ]+$/.test(s)) return false;
+  const palavras = s.split(/\s+/);
+  if (palavras.length < 2 || palavras.length > 6) return false;
+  const semAcento = (p: string) => p.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const principais = palavras.filter((p) => !CONECTORES_DE_NOME.has(p));
+  if (principais.length < 2 || principais.some((p) => p.length < 2)) return false;
+  return !principais.some((p) => PALAVRAS_DE_FRASE.has(p) || VOCABULARIO_INSTITUCIONAL.has(semAcento(p)));
 }
 
 /** Retorna os valores sensíveis (do gabarito) que ainda aparecem no texto. Usado no eval e nos testes. */

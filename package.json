@@ -8,15 +8,17 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "node scripts/vitest.mjs run",
     "eval:gerar": "tsx eval/gerador/gerar.ts",
-    "eval": "tsx eval/run.ts --offline",
-    "eval:live": "tsx --env-file-if-exists=.env.local eval/run.ts --live",
+    "eval": "tsx eval/run.ts",
     "check": "npm run lint && npm run typecheck && npm run test",
-    "base:revisar": "tsx scripts/revisar-base.ts"
+    "base:revisar": "tsx scripts/revisar-base.ts",
+    "test:watch": "node scripts/vitest.mjs",
+    "eval:a": "tsx --env-file-if-exists=.env.local eval/run.ts --a",
+    "eval:comparar": "tsx eval/run.ts --comparar"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.8.0",
+    "@google/genai": "3.6.1",
     "@napi-rs/canvas": "^1.1.1",
     "@tesseract.js-data/por": "^1.0.0",
     "next": "16.4.6",

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { formatarBR } from "@/lib/calendar/datas";
 import { formatarReais } from "@/lib/pipeline/validadores";
 import type { Afirmacao, FonteUsada, RespostaExplicar } from "@/lib/schemas";
-import { AlertaGolpe, Botao, Secao } from "./comum";
+import { AlertaGolpe, AvisoModoSimples, Botao, Secao } from "./comum";
 
 type Ok = Extract<RespostaExplicar, { ok: true }>;
 
@@ -124,6 +124,8 @@ export function Resultado({ r, onReiniciar }: { r: Ok; onReiniciar: () => void }
       <p role="status" className="mt-2 text-sm">
         {copiado === "ok" ? "Resumo copiado." : copiado === "erro" ? "Não foi possível copiar. Use a opção Imprimir." : ""}
       </p>
+
+      <AvisoModoSimples texto={r.aviso_llm} />
 
       <div className="mt-4">
         <AlertaGolpe />

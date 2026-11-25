@@ -40,6 +40,10 @@ export const ExtracaoLLM = z.object({
   }),
 });
 export type ExtracaoLLM = z.infer<typeof ExtracaoLLM>;
+
+/** Classificação e extração numa chamada só. `campos` é null para "outro" e "ilegivel". */
+export const ClassificarExtrairLLM = ClassificacaoLLM.extend({ campos: ExtracaoLLM.nullable() });
+export type ClassificarExtrairLLM = z.infer<typeof ClassificarExtrairLLM>;
 export const NOMES_CAMPOS = [
   "orgao_autuador",
   "data_infracao",
@@ -172,6 +176,8 @@ export type RespostaAnalisar =
       campos: CamposNormalizados;
       alertas: Alerta[];
       tipo: "notificacao_autuacao" | "notificacao_penalidade";
+      /** Aviso para a tela quando o modo de regras (sem Gemini) foi usado. */
+      aviso_llm: string | null;
     }
   | { ok: false; motivo: "nao_suportado" | "ilegivel" | "arquivo_invalido" | "erro_interno"; mensagem: string };
 
@@ -189,5 +195,7 @@ export type RespostaExplicar =
       sem_cobertura: boolean;
       /** alguma fonte usada ainda não teve revisão humana (advogado/despachante) */
       revisao_pendente: boolean;
+      /** Aviso para a tela quando o modo de regras (sem Gemini) foi usado. */
+      aviso_llm: string | null;
     }
   | { ok: false; motivo: "entrada_invalida" | "erro_interno"; mensagem: string };

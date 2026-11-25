@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import type { CamposNormalizados } from "@/lib/schemas";
 import { carregarBase } from "@/lib/knowledge/base";
-import { normalizarExtracao } from "@/lib/pipeline/extract";
+import { normalizarExtracao, rebaixarPorQualidadeOCR } from "@/lib/pipeline/extract";
 import { alertasDeRegras, validarCampos } from "@/lib/pipeline/validate";
 import {
   cnhValida,
@@ -134,5 +135,31 @@ describe("alertas de regras (só com base verificada)", () => {
   it("valor fora da tabela básica gera aviso de não verificado", () => {
     const a = alertasDeRegras({ ...conf, valor_centavos: 123456 }, base);
     expect(a.map((x) => x.codigo)).toContain("valor_fora_da_tabela_basica");
+  });
+});
+
+describe("qualidade do OCR rebaixa campos (evita erro silencioso)", () => {
+  const campo = (valor: string, trecho: string) => ({ valor, original: valor, confianca: 0.9, trecho_origem: trecho, status: "ok" as const, motivos: [] as string[] });
+  const montar = () =>
+    ({
+      descricao: campo("peixar de dar passagem", "Descrição: peixar de dar passagem"),
+      local: campo("Rua XV", "Local: Rua XV"),
+      tipo_documento: campo("autuacao", "NOTIFICAÇÃO DE AUTUAÇÃO"),
+    }) as unknown as CamposNormalizados;
+
+  it("campo vindo de linha mal lida vai para conferência; o resto fica ok", () => {
+    const c = rebaixarPorQualidadeOCR(montar(), {
+      confianca: 0.9,
+      linhasMascaradas: ["NOTIFICAÇÃO DE AUTUAÇÃO", "Descrição: peixar de dar passagem", "Local: Rua XV"],
+      confiancasLinhas: [0.95, 0.78, 0.96],
+    });
+    expect(c.descricao.status).toBe("baixa_confianca");
+    expect(c.local.status).toBe("ok");
+  });
+  it("foto ruim (média baixa): todos os campos vão para conferência, menos o tipo", () => {
+    const c = rebaixarPorQualidadeOCR(montar(), { confianca: 0.76, linhasMascaradas: [], confiancasLinhas: [] });
+    expect(c.descricao.status).toBe("baixa_confianca");
+    expect(c.local.status).toBe("baixa_confianca");
+    expect(c.tipo_documento.status).toBe("ok");
   });
 });

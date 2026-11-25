@@ -92,3 +92,41 @@ export function normalizarExtracao(ex: ExtracaoLLM, textoMascarado: string): Cam
   }
   return out;
 }
+
+/** Linha de OCR abaixo disso: o campo que veio dela vai para conferência. */
+export const CONFIANCA_OCR_LINHA_MINIMA = 0.85;
+/** Documento (média) abaixo disso: TODOS os campos vão para conferência (foto ruim engana até com confiança alta na linha). */
+export const CONFIANCA_OCR_DOCUMENTO_MINIMA = 0.8;
+
+/**
+ * Rebaixa campos cujo trecho de origem veio de texto mal lido pelo OCR.
+ * Sem isso, um erro de OCR ("peixar" no lugar de "Deixar") passa como "ok" e o usuário não é alertado.
+ * `linhasMascaradas[i]` corresponde a `confiancasLinhas[i]` (a redação preserva as quebras de linha).
+ */
+export function rebaixarPorQualidadeOCR(
+  campos: CamposNormalizados,
+  ocr: { confianca: number; linhasMascaradas: string[]; confiancasLinhas: number[] },
+): CamposNormalizados {
+  const alinhado = ocr.linhasMascaradas.length === ocr.confiancasLinhas.length;
+  const linhas = ocr.linhasMascaradas.map((l) => normalizarTexto(l));
+  for (const nome of Object.keys(campos) as (keyof CamposNormalizados)[]) {
+    const c = campos[nome];
+    if (c.status !== "ok" || nome === "tipo_documento") continue;
+    if (ocr.confianca < CONFIANCA_OCR_DOCUMENTO_MINIMA) {
+      c.status = "baixa_confianca";
+      c.motivos.push("A foto não está nítida. Confira este dado no papel.");
+      continue;
+    }
+    if (!alinhado || !c.trecho_origem) continue;
+    const t = normalizarTexto(c.trecho_origem);
+    let min = 1;
+    linhas.forEach((l, i) => {
+      if (l.length >= 3 && (l.includes(t) || t.includes(l))) min = Math.min(min, ocr.confiancasLinhas[i]);
+    });
+    if (min < CONFIANCA_OCR_LINHA_MINIMA) {
+      c.status = "baixa_confianca";
+      c.motivos.push("Esta parte do documento ficou difícil de ler. Confira no papel.");
+    }
+  }
+  return campos;
+}

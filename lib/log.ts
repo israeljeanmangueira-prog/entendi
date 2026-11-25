@@ -13,6 +13,7 @@ type Etapa =
   | "deadlines"
   | "explain"
   | "verify"
+  | "llm"
   | "api";
 
 type CampoPermitido = number | boolean | undefined;

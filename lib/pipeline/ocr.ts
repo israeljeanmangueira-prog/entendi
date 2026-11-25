@@ -4,7 +4,9 @@ import type { TipoArquivo } from "./ingest";
 
 /**
  * ocr_extract: obtém o texto LOCALMENTE (nenhum byte do documento sai do servidor nesta etapa).
- *  - imagem: pré-processamento com sharp + tesseract.js (modelo "por" instalado em node_modules)
+ *  - imagem: pré-processamento com sharp + tesseract.js (modelo "por" instalado em node_modules).
+ *    Se a confiança da 1ª leitura for baixa, tenta variantes (mediana + binarização, rotações de
+ *    180/90/270 graus) dentro de um orçamento de tempo e fica com a de maior confiança.
  *  - PDF com camada de texto: extração direta (unpdf)
  *  - PDF escaneado: renderiza as páginas e passa pelo tesseract
  */
@@ -21,9 +23,27 @@ export interface ResultadoOCR {
   confianca: number;
   metodo: "tesseract" | "pdf_texto" | "pdf_tesseract";
   linhas: LinhaOCR[];
-  /** imagem pré-processada (só para o modo "imagem mascarada"; descartada depois) */
-  imagemProcessada?: Uint8Array;
+  /** Variante de pré-processamento que venceu (ex.: "padrao", "binarizada", "rot180"). */
+  variante?: string;
 }
+
+export interface OpcoesPreprocessamento {
+  /** rotação extra, em graus, depois da orientação EXIF */
+  rotacao?: 0 | 90 | 180 | 270;
+  /** filtro de mediana (tira pontos de ruído) + limiar preto/branco */
+  binarizar?: boolean;
+}
+
+const VARIANTES: { nome: string; op: OpcoesPreprocessamento }[] = [
+  { nome: "binarizada", op: { binarizar: true } },
+  { nome: "rot180", op: { rotacao: 180 } },
+  { nome: "rot90", op: { rotacao: 90 } },
+  { nome: "rot270", op: { rotacao: 270 } },
+];
+/** Acima disso a 1ª leitura é aceita sem tentar variantes. */
+const CONFIANCA_BOA = 0.7;
+/** Tempo total para tentar variantes (a 1ª leitura não conta). */
+const ORCAMENTO_VARIANTES_MS = Number(process.env.ENTENDI_OCR_ORCAMENTO_MS ?? 60_000);
 
 const MAX_PAGINAS_PDF = 4;
 
@@ -63,14 +83,17 @@ function emFila<T>(f: () => Promise<T>): Promise<T> {
   return p;
 }
 
-export async function preprocessar(bytes: Uint8Array): Promise<Uint8Array> {
+export async function preprocessar(bytes: Uint8Array, op: OpcoesPreprocessamento = {}): Promise<Uint8Array> {
   const sharp = (await import("sharp")).default;
-  const img = sharp(Buffer.from(bytes), { failOn: "none" }).rotate(); // aplica orientação EXIF
+  // 1º: aplica a orientação EXIF (fotos de celular) e a rotação pedida
+  const girada = await sharp(Buffer.from(bytes), { failOn: "none" }).rotate().rotate(op.rotacao ?? 0).png().toBuffer();
+  const img = sharp(girada);
   const meta = await img.metadata();
   const largura = meta.width ?? 0;
   const alvo = largura < 1400 ? 2000 : Math.min(largura, 2600);
-  const out = await img.resize({ width: alvo, withoutEnlargement: false }).grayscale().normalize().png().toBuffer();
-  return new Uint8Array(out);
+  let p = img.resize({ width: alvo, withoutEnlargement: false }).grayscale().normalize();
+  if (op.binarizar) p = p.median(3).threshold(150);
+  return new Uint8Array(await p.png().toBuffer());
 }
 
 /** Tempo máximo de OCR por imagem. Imagens só com ruído podem travar o tesseract por minutos. */
@@ -98,8 +121,27 @@ async function reconhecerComTempo(proc: Uint8Array) {
   }
 }
 
-export async function ocrImagem(bytes: Uint8Array, manterImagem = false): Promise<ResultadoOCR> {
-  const proc = await preprocessar(bytes);
+export async function ocrImagem(bytes: Uint8Array): Promise<ResultadoOCR> {
+  let melhor = await ocrVariante(bytes, {}, "padrao");
+  if (melhor.confianca >= CONFIANCA_BOA) return melhor;
+  const t0 = Date.now();
+  for (const v of VARIANTES) {
+    if (Date.now() - t0 > ORCAMENTO_VARIANTES_MS) break;
+    let r: ResultadoOCR;
+    try {
+      r = await ocrVariante(bytes, v.op, v.nome);
+    } catch (e) {
+      if (e instanceof ErroOCRTempo) continue;
+      throw e;
+    }
+    if (r.confianca > melhor.confianca) melhor = r;
+    if (melhor.confianca >= CONFIANCA_BOA) break;
+  }
+  return melhor;
+}
+
+async function ocrVariante(bytes: Uint8Array, op: OpcoesPreprocessamento, nome: string): Promise<ResultadoOCR> {
+  const proc = await preprocessar(bytes, op);
   const { data } = await emFila(() => reconhecerComTempo(proc));
   const linhas: LinhaOCR[] = [];
   for (const b of data.blocks ?? []) {
@@ -116,7 +158,7 @@ export async function ocrImagem(bytes: Uint8Array, manterImagem = false): Promis
     confianca: (data.confidence ?? 0) / 100,
     metodo: "tesseract",
     linhas,
-    imagemProcessada: manterImagem ? proc : undefined,
+    variante: nome,
   };
 }
 
@@ -150,34 +192,7 @@ export async function ocrPdf(bytes: Uint8Array): Promise<ResultadoOCR> {
   };
 }
 
-export async function extrairTexto(tipo: TipoArquivo, bytes: Uint8Array, manterImagem = false): Promise<ResultadoOCR> {
-  return tipo === "pdf" ? ocrPdf(bytes) : ocrImagem(bytes, manterImagem);
+export async function extrairTexto(tipo: TipoArquivo, bytes: Uint8Array): Promise<ResultadoOCR> {
+  return tipo === "pdf" ? ocrPdf(bytes) : ocrImagem(bytes);
 }
 
-/**
- * Modo C (opcional, VISION_MODE=redacted_image): cobre com tarja preta as linhas que a redação alterou.
- * Se o OCR não "enxergou" um dado, a tarja não cobre e o dado vaza: por isso é desligado por padrão.
- */
-export async function tarjarImagem(
-  imagem: Uint8Array,
-  linhas: LinhaOCR[],
-  linhaFoiAlterada: (i: number) => boolean,
-): Promise<Uint8Array> {
-  const sharp = (await import("sharp")).default;
-  const rects = linhas
-    .map((l, i) => ({ l, i }))
-    .filter(({ l, i }) => l.bbox && linhaFoiAlterada(i))
-    .map(({ l }) => {
-      const b = l.bbox!;
-      const pad = 6;
-      const w = Math.max(1, b.x1 - b.x0 + 2 * pad);
-      const h = Math.max(1, b.y1 - b.y0 + 2 * pad);
-      return {
-        input: { create: { width: w, height: h, channels: 3 as const, background: "#000" } },
-        left: Math.max(0, b.x0 - pad),
-        top: Math.max(0, b.y0 - pad),
-      };
-    });
-  const out = await sharp(Buffer.from(imagem)).composite(rects).png().toBuffer();
-  return new Uint8Array(out);
-}

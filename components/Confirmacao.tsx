@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CamposConfirmados, type Alerta, type CamposNormalizados, type NomeCampo } from "@/lib/schemas";
-import { Botao } from "./comum";
+import { AvisoModoSimples, Botao } from "./comum";
 
 const ROTULOS: Record<NomeCampo, { rotulo: string; ajuda?: string }> = {
   tipo_documento: { rotulo: "Tipo de notificação" },
@@ -32,12 +32,14 @@ function valorInicial(nome: NomeCampo, c: CamposNormalizados): string {
 export function Confirmacao({
   campos,
   alertas,
+  avisoLlm,
   onConfirmar,
   onVoltar,
   ocupado,
 }: {
   campos: CamposNormalizados;
   alertas: Alerta[];
+  avisoLlm?: string | null;
   onConfirmar: (c: CamposConfirmados) => void;
   onVoltar: () => void;
   ocupado: boolean;
@@ -83,6 +85,7 @@ export function Confirmacao({
         Confira os dados que lemos no documento. <strong>Corrija o que estiver diferente do papel</strong> e deixe em branco o
         que não aparece nele. Os prazos só são calculados depois que você confirmar.
       </p>
+      <AvisoModoSimples texto={avisoLlm} />
       {pendentes.length > 0 && (
         <p className="mt-3 rounded-lg border-2 border-amber-600 bg-amber-50 p-3 text-amber-950">
           {pendentes.length === 1 ? "1 campo precisa" : `${pendentes.length} campos precisam`} de atenção. Eles estão marcados abaixo.

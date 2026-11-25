@@ -1,6 +1,6 @@
 import { formatarBR } from "@/lib/calendar/datas";
 import { carregarBase, recuperarParaExplicacao, type Base, type EntradaBase } from "@/lib/knowledge/base";
-import type { ClienteLLM } from "@/lib/llm";
+import { avisoDeFallback, type ClienteLLM, type MotivoFallback } from "@/lib/llm";
 import { criarClienteHeuristico } from "@/lib/llm/heuristico";
 import { logEvento } from "@/lib/log";
 import type { Afirmacao, CamposConfirmados, Explicacao, FonteUsada, RespostaExplicar } from "@/lib/schemas";
@@ -50,6 +50,7 @@ export async function explicarCaso(
 
   let explicacao: Explicacao;
   let rejeicoes: Rejeicao[] = [];
+  let fallback: MotivoFallback | null = null;
   try {
     const r1 = verificarExplicacao(await llm.explicar({ caso, trechos }), recuperadas, numerosDoCaso);
     explicacao = r1.explicacao;
@@ -65,7 +66,9 @@ export async function explicarCaso(
         rejeicoes = r2.rejeicoes;
       }
     }
+    fallback = llm.fallback?.() ?? null;
   } catch {
+    fallback = "indisponivel";
     logEvento("explain", "erro_llm_usando_textos_da_base");
     const h = criarClienteHeuristico();
     const r = verificarExplicacao(await h.explicar({ caso, trechos }), recuperadas, numerosDoCaso);
@@ -114,6 +117,7 @@ export async function explicarCaso(
       fontes,
       sem_cobertura: semCobertura,
       revisao_pendente: fontes.some((f) => base.porId.get(f.id)?.revisao_humana !== "aprovada"),
+      aviso_llm: avisoDeFallback(fallback),
     },
     rejeicoes,
   };

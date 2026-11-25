@@ -46,3 +46,14 @@ export function Secao({ titulo, id, children }: { titulo: string; id: string; ch
     </section>
   );
 }
+
+/** Aparece quando o Gemini não pôde ser usado (cota, falha) e o app usou o modo de regras. */
+export function AvisoModoSimples({ texto }: { texto: string | null | undefined }) {
+  if (!texto) return null;
+  return (
+    <p role="status" className="mt-3 rounded-lg border-2 border-sky-800 bg-sky-50 p-3 text-sky-950">
+      <span className="font-semibold">Modo simplificado: </span>
+      {texto}
+    </p>
+  );
+}
