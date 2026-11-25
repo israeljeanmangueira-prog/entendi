@@ -66,8 +66,14 @@ export const EsquemaConfig = z.object({
   DOC_TIME_BUDGET_MS: inteiro(30_000),
   MAX_UPLOAD_MB: inteiro(10),
   MAX_PAGES: inteiro(4),
-  /** Abaixo disso o OCR para cedo e pede outra foto. */
-  OCR_MIN_CONFIDENCE: fracao(0.3),
+  /**
+   * Confiança mínima da SONDAGEM rápida (OCR em OCR_PROBE_WIDTH px). Abaixo disso o app para cedo e pede
+   * outra foto. Calibrado nos 36 casos sintéticos (2026-11-25): ilegíveis 0,19; pior foto legível 0,58.
+   */
+  OCR_MIN_CONFIDENCE: fracao(0.35),
+  OCR_PROBE_WIDTH: inteiro(700),
+  /** Sondagem que passa disso é tratada como ilegível (ilegíveis levam ~3 s; legíveis até ~1,5 s). */
+  OCR_PROBE_TIMEOUT_MS: inteiro(8_000),
   OCR_STEP_TIMEOUT_MS: inteiro(45_000),
   OCR_VARIANTS_BUDGET_MS: inteiro(60_000),
   /** Avisa quando a verificação de uma entrada da base é mais antiga que isso. */

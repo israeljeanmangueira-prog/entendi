@@ -20,8 +20,12 @@ export function Envio({ onArquivo, ocupado }: { onArquivo: (f: File) => void; oc
         Envie uma foto ou o PDF da <strong>notificação de multa de trânsito</strong>. Vamos explicar o documento, mostrar
         os prazos e as opções, sempre com a fonte.
       </p>
-      <ul className="mt-3 list-disc pl-6 text-slate-800">
-        <li>Fotografe o papel inteiro, com boa luz e sem sombra.</li>
+      <h2 className="mt-4 text-lg font-bold text-slate-900">Para a foto sair legível</h2>
+      <ul className="mt-2 list-disc pl-6 text-slate-800">
+        <li>Coloque o papel aberto numa mesa, bem plano, sem dobras.</li>
+        <li>Use boa luz, de preferência luz do dia. Evite o flash e a sombra do celular ou da mão.</li>
+        <li>Segure o celular reto, paralelo ao papel, e mostre os quatro cantos da folha.</li>
+        <li>Espere a imagem ficar nítida antes de tirar a foto.</li>
         <li>Aceitamos JPG, PNG ou PDF de até 10 MB.</li>
       </ul>
 

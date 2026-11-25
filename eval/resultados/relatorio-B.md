@@ -11,8 +11,8 @@ Acurácia conta como erro quando o pipeline recusou o documento. **Erro silencio
 | Campo | Acurácia | Baixa confiança / atenção | Erro silencioso |
 |---|---|---|---|
 | orgao_autuador | 69% (20/29) | 31% (9/29) | 0% (0/29) |
-| data_infracao | 72% (21/29) | 41% (12/29) | 0% (0/29) |
-| data_emissao | 90% (26/29) | 31% (9/29) | 0% (0/29) |
+| data_infracao | 76% (22/29) | 38% (11/29) | 0% (0/29) |
+| data_emissao | 93% (27/29) | 28% (8/29) | 0% (0/29) |
 | codigo_infracao | 93% (27/29) | 21% (6/29) | 0% (0/29) |
 | descricao | 79% (23/29) | 31% (9/29) | 0% (0/29) |
 | valor | 59% (17/29) | 45% (13/29) | 0% (0/29) |
@@ -43,7 +43,7 @@ Acurácia conta como erro quando o pipeline recusou o documento. **Erro silencio
 - Chamadas ao LLM por documento: 0.00 (análise 0.00 + explicação 0.00)
 - Novas tentativas (429/5xx/timeout): 0
 - Erros do LLM: nenhum
-- Tempo médio por caso: 6.2 s (inclui OCR e espera do limitador)
+- Tempo médio por caso: 3.4 s (inclui OCR e espera do limitador)
 
 ## Casos
 
@@ -52,7 +52,7 @@ Acurácia conta como erro quando o pipeline recusou o documento. **Erro silencio
 | na-01 — Autuação L1_rotulos limpa png | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.93 | 9/9 | — |
 | na-02 — Autuação L1_rotulos desfoque jpg | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.94 | 8/9 | valor |
 | na-03 — Autuação L1_rotulos ruido png | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.45 (binarizada) | 3/9 | orgao_autuador, data_infracao, data_emissao, codigo_infracao, valor, local |
-| na-04 — Autuação L1_rotulos rotacao jpg | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.94 | 7/9 | data_emissao, valor |
+| na-04 — Autuação L1_rotulos rotacao jpg | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.94 | 8/9 | valor |
 | na-05 — Autuação L1_rotulos foto jpg | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.78 (binarizada) | 6/9 | orgao_autuador, data_infracao, valor |
 | na-06 — Autuação L1_rotulos limpa pdf_texto | notificacao_autuacao | ok (notificacao_autuacao) | pdf_texto 1 | 9/9 | — |
 | na-07 — Autuação L1_rotulos foto pdf_imagem | notificacao_autuacao | ok (notificacao_autuacao) | pdf_tesseract 0.77 | 3/9 | orgao_autuador, data_infracao, data_emissao, descricao, valor, prazo_defesa |
@@ -69,7 +69,7 @@ Acurácia conta como erro quando o pipeline recusou o documento. **Erro silencio
 | np-18 — Penalidade L1_rotulos limpa png | notificacao_penalidade | ok (notificacao_penalidade) | tesseract 0.94 | 9/9 | — |
 | np-19 — Penalidade L1_rotulos foto jpg | notificacao_penalidade | ok (notificacao_penalidade) | tesseract 0.76 (binarizada) | 6/9 | orgao_autuador, valor, local |
 | np-20 — Penalidade L2_tabela limpa pdf_texto | notificacao_penalidade | ok (notificacao_penalidade) | pdf_texto 1 | 9/9 | — |
-| np-21 — Penalidade L3_empilhado rotacao png | notificacao_penalidade | ok (notificacao_penalidade) | tesseract 0.94 | 7/9 | data_infracao, prazo_defesa |
+| np-21 — Penalidade L3_empilhado rotacao png | notificacao_penalidade | ok (notificacao_penalidade) | tesseract 0.95 | 8/9 | prazo_defesa |
 | np-22 — Penalidade L4_carta limpa png | notificacao_penalidade | ok (notificacao_penalidade) | tesseract 0.94 | 4/9 | orgao_autuador, data_infracao, descricao, valor, local |
 | np-23 — Penalidade L2_tabela limpa pdf_imagem | notificacao_penalidade | ok (notificacao_penalidade) | pdf_tesseract 0.94 | 9/9 | — |
 | na-24 — Autuação sem código da infração | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.94 | 9/9 | — |
@@ -81,9 +81,9 @@ Acurácia conta como erro quando o pipeline recusou o documento. **Erro silencio
 | outro-01-conta-luz — Conta de energia elétrica | outro | nao_suportado (outro) | tesseract 0.94 | — | — |
 | outro-02-crlv — Documento do veículo (CRLV) — tem DETRAN, placa e RENAVAM | outro | nao_suportado (outro) | tesseract 0.72 (binarizada) | — | — |
 | outro-03-guia-ipva — Guia de IPVA — tem valor, vencimento e placa | outro | nao_suportado (outro) | pdf_texto 1 | — | — |
-| outro-04-recibo-aluguel — Recibo de aluguel | outro | nao_suportado (outro) | tesseract 0.9 | — | — |
+| outro-04-recibo-aluguel — Recibo de aluguel | outro | nao_suportado (outro) | tesseract 0.94 | — | — |
 | outro-05-notificacao-extrajudicial — Notificação extrajudicial de cobrança (usa a palavra notificação) | outro | nao_suportado (outro) | tesseract 0.95 | — | — |
-| na-30 — Foto ilegível L1_rotulos | ilegivel | ilegivel (ilegivel) | erro_ocr_tempo  | — | — |
-| na-31 — Foto ilegível L3_empilhado | ilegivel | ilegivel (ilegivel) | erro_ocr_tempo  | — | — |
+| na-30 — Foto ilegível L1_rotulos | ilegivel | ilegivel (ilegivel) | erro_ocr_ilegivel  | — | — |
+| na-31 — Foto ilegível L3_empilhado | ilegivel | ilegivel (ilegivel) | erro_ocr_ilegivel  | — | — |
 
 ⚠ = errado sem alerta (status ok).

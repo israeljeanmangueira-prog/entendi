@@ -5,7 +5,7 @@ import { logEvento } from "@/lib/log";
 import type { CamposConfirmados, CamposNormalizados, ClassificacaoLLM, ExtracaoLLM, RespostaAnalisar } from "@/lib/schemas";
 import { normalizarExtracao, rebaixarPorQualidadeOCR, LIMIAR_CONFIANCA } from "./extract";
 import { ingerir } from "./ingest";
-import { ErroOCRTempo, extrairTexto, type ResultadoOCR } from "./ocr";
+import { ErroOCRIlegivel, ErroOCRTempo, extrairTexto, type ResultadoOCR } from "./ocr";
 import { redigir } from "./redact";
 import { alertasDeRegras, validarCampos } from "./validate";
 
@@ -22,7 +22,7 @@ export interface Diagnostico {
   ocr?: Pick<ResultadoOCR, "confianca" | "metodo" | "variante">;
   textoOCR?: string;
   textoEnviado?: string;
-  erroOCR?: "tempo" | "falha";
+  erroOCR?: "tempo" | "falha" | "ilegivel";
   classificacao?: ClassificacaoLLM;
   /** se o substituto determinístico entrou no lugar do Gemini, e por quê */
   fallback?: MotivoFallback | null;
@@ -56,8 +56,14 @@ export async function analisarDocumento(
   diag.etapaFinal = "ocr";
   let ocr: ResultadoOCR;
   try {
-    ocr = await extrairTexto(ing.tipo, ing.bytes);
+    ocr = await extrairTexto(ing.tipo, ing.bytes, opcoes.prazoFinal);
   } catch (e) {
+    if (e instanceof ErroOCRIlegivel) {
+      logEvento("ocr", "ilegivel_sondagem", { ms: Date.now() - t0 });
+      diag.erroOCR = "ilegivel";
+      diag.classificacao = { tipo: "ilegivel", motivo: "sondagem do OCR" };
+      return { resposta: respostaIlegivel(), diag };
+    }
     // tempo esgotado ou arquivo corrompido: trata como ilegível (sem registrar a mensagem do erro)
     logEvento("ocr", e instanceof ErroOCRTempo ? "tempo_esgotado" : "falha", { ms: Date.now() - t0 });
     diag.erroOCR = e instanceof ErroOCRTempo ? "tempo" : "falha";
