@@ -1,5 +1,6 @@
 import path from "node:path";
 import { createRequire } from "node:module";
+import { config } from "@/lib/config";
 import type { TipoArquivo } from "./ingest";
 
 /**
@@ -43,7 +44,7 @@ const VARIANTES: { nome: string; op: OpcoesPreprocessamento }[] = [
 /** Acima disso a 1ª leitura é aceita sem tentar variantes. */
 const CONFIANCA_BOA = 0.7;
 /** Tempo total para tentar variantes (a 1ª leitura não conta). */
-const ORCAMENTO_VARIANTES_MS = Number(process.env.ENTENDI_OCR_ORCAMENTO_MS ?? 60_000);
+
 
 const MAX_PAGINAS_PDF = 4;
 
@@ -96,16 +97,14 @@ export async function preprocessar(bytes: Uint8Array, op: OpcoesPreprocessamento
   return new Uint8Array(await p.png().toBuffer());
 }
 
-/** Tempo máximo de OCR por imagem. Imagens só com ruído podem travar o tesseract por minutos. */
-const TIMEOUT_OCR_MS = Number(process.env.ENTENDI_OCR_TIMEOUT_MS ?? 45_000);
-
+/** Leitura que passou de OCR_STEP_TIMEOUT_MS (imagens só com ruído podem travar o tesseract por minutos). */
 export class ErroOCRTempo extends Error {}
 
 async function reconhecerComTempo(proc: Uint8Array) {
   const worker = await obterWorker();
   let timer: ReturnType<typeof setTimeout> | undefined;
   const tempo = new Promise<never>((_, rej) => {
-    timer = setTimeout(() => rej(new ErroOCRTempo("tempo de OCR esgotado")), TIMEOUT_OCR_MS);
+    timer = setTimeout(() => rej(new ErroOCRTempo("tempo de OCR esgotado")), config().OCR_STEP_TIMEOUT_MS);
   });
   try {
     return await Promise.race([worker.recognize(Buffer.from(proc), {}, { blocks: true, text: true }), tempo]);
@@ -126,7 +125,7 @@ export async function ocrImagem(bytes: Uint8Array): Promise<ResultadoOCR> {
   if (melhor.confianca >= CONFIANCA_BOA) return melhor;
   const t0 = Date.now();
   for (const v of VARIANTES) {
-    if (Date.now() - t0 > ORCAMENTO_VARIANTES_MS) break;
+    if (Date.now() - t0 > config().OCR_VARIANTS_BUDGET_MS) break;
     let r: ResultadoOCR;
     try {
       r = await ocrVariante(bytes, v.op, v.nome);

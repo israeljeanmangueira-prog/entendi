@@ -1,0 +1,73 @@
+{
+  "_leia": "Preço em USD por 1 milhão de tokens de TEXTO, plano pago, sem cache e sem batch. Consultado nas páginas oficiais; confirme antes de usar em decisão de custo. null = não confirmado. Plano gratuito do Gemini: sem custo, mas o conteúdo pode ser usado pelo Google (ver README).",
+  "moeda": "USD",
+  "unidade": "por 1M tokens",
+  "modelos": {
+    "gemini-3.5-flash-lite": {
+      "provedor": "gemini",
+      "entrada": 0.30,
+      "saida": 2.50,
+      "faixas_por_tamanho_do_prompt": null,
+      "vigencia": [],
+      "plano_gratuito": "Free of charge (conteúdo usado para melhorar produtos)",
+      "consultado_em": "2026-11-25",
+      "fonte": "https://aistudio.google.com/docs/pricing"
+    },
+    "gemini-3.8-flash": {
+      "provedor": "gemini",
+      "entrada": 0.75,
+      "saida": 3.75,
+      "faixas_por_tamanho_do_prompt": null,
+      "vigencia": [
+        { "a_partir_de": "2027-01-01", "entrada": 1.50, "saida": 7.50 }
+      ],
+      "plano_gratuito": "Free of charge (conteúdo usado para melhorar produtos)",
+      "consultado_em": "2026-11-25",
+      "fonte": "https://aistudio.google.com/docs/pricing"
+    },
+    "gemini-3.6-flash": {
+      "provedor": "gemini",
+      "entrada": 0.75,
+      "saida": 3.75,
+      "faixas_por_tamanho_do_prompt": null,
+      "vigencia": [
+        { "a_partir_de": "2027-01-01", "entrada": 1.50, "saida": 7.50 }
+      ],
+      "plano_gratuito": "Free of charge (conteúdo usado para melhorar produtos)",
+      "consultado_em": "2026-11-25",
+      "fonte": "https://aistudio.google.com/docs/pricing"
+    },
+    "claude-opus-5-5": {
+      "provedor": "anthropic",
+      "entrada": 4.00,
+      "saida": 20.00,
+      "faixas_por_tamanho_do_prompt": null,
+      "vigencia": [],
+      "plano_gratuito": null,
+      "consultado_em": "2026-11-25",
+      "fonte": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    "claude-sonnet-5-5": {
+      "provedor": "anthropic",
+      "entrada": 2.00,
+      "saida": 10.00,
+      "faixas_por_tamanho_do_prompt": null,
+      "vigencia": [],
+      "plano_gratuito": null,
+      "consultado_em": "2026-11-25",
+      "fonte": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    "claude-haiku-5-5": {
+      "provedor": "anthropic",
+      "entrada": 0.10,
+      "saida": 0.50,
+      "faixas_por_tamanho_do_prompt": [
+        { "acima_de_tokens": 100000, "entrada": 0.50, "saida": 2.50 }
+      ],
+      "vigencia": [],
+      "plano_gratuito": null,
+      "consultado_em": "2026-11-25",
+      "fonte": "https://platform.claude.com/docs/en/about-claude/pricing"
+    }
+  }
+}
