@@ -5,7 +5,7 @@ import { obterClienteLLM } from "@/lib/llm";
 import { logEvento } from "@/lib/log";
 import { analisarDocumento } from "@/lib/pipeline/analisar";
 import { TAMANHO_MAXIMO } from "@/lib/pipeline/ingest";
-import type { RespostaAnalisar } from "@/lib/schemas";
+import { DECLARACAO_TESTE, type RespostaAnalisar } from "@/lib/schemas";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,6 +20,15 @@ export async function POST(req: Request) {
   }
   try {
     const form = await req.formData();
+    // Modo de teste: só documentos declarados como fictícios ou autorizados (seção 5.5)
+    if (config().LLM_ENV === "test" && form.get("declaracao") !== DECLARACAO_TESTE) {
+      logEvento("api", "analisar_sem_declaracao");
+      return erro(400, {
+        ok: false,
+        motivo: "declaracao_obrigatoria",
+        mensagem: "Este site está em modo de teste. Marque a caixa confirmando que o documento é fictício ou que você tem autorização para usá-lo.",
+      });
+    }
     const arquivo = form.get("arquivo");
     if (!(arquivo instanceof File)) {
       return erro(400, { ok: false, motivo: "arquivo_invalido", mensagem: "Nenhum arquivo foi enviado." });

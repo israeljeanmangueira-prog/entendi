@@ -1,17 +1,29 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef, useState } from "react";
 
 const ACEITOS = "image/jpeg,image/png,application/pdf";
 
-export function Envio({ onArquivo, ocupado }: { onArquivo: (f: File) => void; ocupado: boolean }) {
+export function Envio({
+  onArquivo,
+  ocupado,
+  exigirDeclaracao,
+}: {
+  onArquivo: (f: File, declarou: boolean) => void;
+  ocupado: boolean;
+  /** Modo de teste: o usuário precisa declarar que o documento é fictício ou autorizado. */
+  exigirDeclaracao: boolean;
+}) {
   const camera = useRef<HTMLInputElement>(null);
   const arquivo = useRef<HTMLInputElement>(null);
+  const [declarou, setDeclarou] = useState(false);
+  const idDeclaracao = useId();
+  const bloqueado = ocupado || (exigirDeclaracao && !declarou);
 
   const escolher = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     e.target.value = "";
-    if (f) onArquivo(f);
+    if (f) onArquivo(f, declarou);
   };
 
   return (
@@ -29,10 +41,27 @@ export function Envio({ onArquivo, ocupado }: { onArquivo: (f: File) => void; oc
         <li>Aceitamos JPG, PNG ou PDF de até 10 MB.</li>
       </ul>
 
+      {exigirDeclaracao && (
+        <div className="mt-5 flex items-start gap-3 rounded-lg border-2 border-amber-700 bg-amber-50 p-3">
+          <input
+            id={idDeclaracao}
+            type="checkbox"
+            checked={declarou}
+            onChange={(e) => setDeclarou(e.target.checked)}
+            className="mt-1 h-6 w-6 shrink-0"
+          />
+          <label htmlFor={idDeclaracao} className="text-amber-950">
+            Declaro que este documento é <strong>fictício</strong> ou que <strong>tenho autorização</strong> para usá-lo, e
+            que ele não traz dados de outras pessoas.
+          </label>
+        </div>
+      )}
+
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <button
           type="button"
-          disabled={ocupado}
+          disabled={bloqueado}
+          aria-describedby={exigirDeclaracao && !declarou ? idDeclaracao : undefined}
           onClick={() => camera.current?.click()}
           className="min-h-14 rounded-lg bg-blue-800 px-5 py-3 text-lg font-semibold text-white hover:bg-blue-900 disabled:opacity-60"
         >
@@ -40,7 +69,8 @@ export function Envio({ onArquivo, ocupado }: { onArquivo: (f: File) => void; oc
         </button>
         <button
           type="button"
-          disabled={ocupado}
+          disabled={bloqueado}
+          aria-describedby={exigirDeclaracao && !declarou ? idDeclaracao : undefined}
           onClick={() => arquivo.current?.click()}
           className="min-h-14 rounded-lg border-2 border-slate-700 bg-white px-5 py-3 text-lg font-semibold hover:bg-slate-100 disabled:opacity-60"
         >
