@@ -21,10 +21,13 @@ export const ConfigGemini = z.object({
   GEMINI_MODEL_EXPLAIN: z.string().trim().optional(),
   /** free: o Google pode usar o conteúdo enviado para melhorar produtos (e revisores humanos podem lê-lo). */
   GEMINI_TIER: z.enum(["free", "paid"]).default("free"),
-  /** Requisições por minuto que o app se permite fazer (todas as chamadas somadas). */
+  /** Requisições por minuto ao modelo de extração (e ao de explicação, se for o mesmo modelo). */
   GEMINI_RPM: inteiro(5),
-  /** Requisições por dia (o Google zera a cota à meia-noite do horário do Pacífico). */
+  /** Requisições por dia ao modelo de extração (o Google zera a cota à meia-noite do horário do Pacífico). */
   GEMINI_RPD: inteiro(100),
+  /** Limites do modelo de explicação, se ele for diferente do de extração (padrão: os mesmos acima). */
+  GEMINI_RPM_EXPLAIN: z.coerce.number().int().positive().optional(),
+  GEMINI_RPD_EXPLAIN: z.coerce.number().int().positive().optional(),
   GEMINI_TIMEOUT_MS: inteiro(30_000),
   /** Tentativas no total (1 = sem repetir) para 429 por minuto, 408 e 5xx. */
   GEMINI_MAX_TENTATIVAS: inteiro(3),

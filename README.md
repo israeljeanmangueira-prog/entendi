@@ -85,6 +85,7 @@ Todas são lidas e validadas com Zod em [`lib/llm/config.ts`](lib/llm/config.ts)
 | `GEMINI_MODEL_EXPLAIN` | = `EXTRACT` | Modelo para a explicação. |
 | `GEMINI_TIER` | `free` | `free` ou `paid`. Em `free`, avisa no log que só documentos sintéticos devem ser usados. |
 | `GEMINI_RPM` / `GEMINI_RPD` | `5` / `100` | Limites que o app se impõe (por minuto / por dia). Use valores ≤ aos do seu projeto no AI Studio. A cota diária zera à meia-noite do horário do Pacífico. |
+| `GEMINI_RPM_EXPLAIN` / `GEMINI_RPD_EXPLAIN` | = os de cima | Limites do modelo de explicação, quando ele é diferente do de extração. **No Gemini os limites são por modelo**: num projeto gratuito em nov/2026, o `gemini-3.8-flash` tinha 20 pedidos/dia e o `gemini-3.5-flash-lite`, 600. |
 | `GEMINI_TIMEOUT_MS` | `30000` | Tempo máximo por chamada. |
 | `GEMINI_MAX_TENTATIVAS` | `3` | Tentativas no total para 429 por minuto, 408, 5xx e timeout. |
 | `GEMINI_ESPERA_MAXIMA_MS` | `15000` | Quanto uma requisição web espera por vaga no limitador antes de usar o modo de regras. |
@@ -132,10 +133,10 @@ Navegador ──POST /api/analisar (arquivo, em memória)──► ingest → oc
 |---|---|---|
 | SDK | [`lib/llm/gemini.ts`](lib/llm/gemini.ts) | `@google/genai` (SDK oficial atual; o antigo `@google/generative-ai` foi descontinuado em 30/11/2025), `models.generateContent` com `responseMimeType: application/json` e `responseJsonSchema` gerado do Zod. Temperatura 0,1. As repetições automáticas do SDK ficam desligadas. |
 | Validação | idem | A resposta é revalidada com o mesmo Zod: a API ignora em silêncio restrições como `minLength`. JSON inválido, resposta cortada (`MAX_TOKENS`) ou bloqueada viram erro tratado. |
-| Limitador de taxa | [`lib/llm/resiliencia.ts`](lib/llm/resiliencia.ts) | Janela deslizante de 60 s (`GEMINI_RPM`) + teto diário (`GEMINI_RPD`) que zera à meia-noite do Pacífico. Atende em ordem. |
+| Limitador de taxa | [`lib/llm/resiliencia.ts`](lib/llm/resiliencia.ts) | Um por modelo. Janela deslizante de 60 s (`GEMINI_RPM`) + teto diário (`GEMINI_RPD`) que zera à meia-noite do Pacífico. Atende em ordem. |
 | Novas tentativas | idem | 429 por minuto, 408, 5xx, timeout e erro de rede: backoff exponencial com jitter, respeitando o `retryDelay` da API. 429 de **cota diária** não é repetido: marca a cota como esgotada até virar o dia. 400/401/402/403 não são repetidos. |
 | Timeout | idem | `AbortSignal` passado ao SDK + corrida com um temporizador. |
-| Circuit breaker | idem | Abre depois de N falhas transitórias seguidas e deixa passar uma chamada de teste depois do tempo. |
+| Circuit breaker | idem | Um por modelo (a sobrecarga — 503 — é de cada modelo). Abre depois de N falhas transitórias seguidas e deixa passar uma chamada de teste depois do tempo. |
 | Cache | [`lib/llm/cache.ts`](lib/llm/cache.ts) | Só em memória, com validade e tamanho máximo. Chave = SHA-256 de (versão dos prompts, operação, modelo, texto **mascarado**). |
 | Contador de uso | [`lib/llm/uso.ts`](lib/llm/uso.ts) | Só em memória. Conta chamadas, cache, erros, novas tentativas e fallbacks; loga um aviso ao passar de 80% do RPM ou do RPD. |
 | Fallback | [`lib/llm/comFallback.ts`](lib/llm/comFallback.ts) | Qualquer falha do Gemini → [`lib/llm/heuristico.ts`](lib/llm/heuristico.ts) (regex/templates). A tela mostra "Modo simplificado" com o motivo. |
@@ -223,7 +224,52 @@ Exemplo: "notificação de suspensão do direito de dirigir".
 
 ## Avaliação
 
-Ver [`eval/README.md`](eval/README.md) e os relatórios em [`eval/resultados/`](eval/resultados/).
+Resumo (36 casos sintéticos, nov/2026): com o Gemini (`gemini-3.5-flash-lite`, chamada combinada) a acurácia média dos campos foi
+**95%**, contra **79%** só com regras, sem erro silencioso real, com 100% de recusa correta e sem PII no texto enviado.
+Detalhes, modos de falha e a comparação A × B em [`eval/README.md`](eval/README.md) e [`eval/resultados/`](eval/resultados/).
+
+## Pendências antes de uso real
+
+### a) Conteúdo marcado como `a_verificar` (o app não usa)
+
+| Entrada | O que falta |
+|---|---|
+| `contran-918-prazos-processo` | Texto da Resolução CONTRAN sobre prazos do processo (defesa prévia, indicação do condutor) |
+| `prazo-prorrogacao-dia-util` | Se um prazo que termina em dia sem expediente passa para o próximo dia útil, e qual norma diz isso |
+| `contagem-dias-corridos-ou-uteis` | Se os prazos do CTB contam em dias corridos ou úteis (hoje o app mostra os dois e usa a data impressa) |
+| `ctb-284-sne-60` | Desconto de 40% via SNE: o texto lido estava incompleto (condições de adesão do órgão) |
+| `tabela-codigos-enquadramento` | Tabela oficial de códigos de infração com gravidade (hoje o código só é validado pelo formato) |
+| `multiplicadores-multa` | Infrações com valor multiplicado (hoje o app só avisa que o valor não é um dos quatro básicos) |
+| `desconto-na-fase-de-autuacao` | Se é possível pagar com desconto já na fase de autuação |
+
+Entradas `verificado` com TODO: `ctb-281-expedicao-30-dias` (de quando contam os 30 dias) e `ctb-288-segunda-instancia`
+(conferir a contagem do prazo na página oficial).
+
+### b) Validação por advogado ou despachante
+
+- **Todas as 22 entradas `verificado` estão com `revisao_humana: pendente`**, em especial os textos em linguagem simples de
+  prazos (`ctb-281a`, `ctb-282-recurso-prazo-minimo`, `ctb-257-indicacao-condutor`), valores e pontos (`ctb-258`, `ctb-259`)
+  e pagamento com 80% (`ctb-284-pagamento-80`).
+- O cálculo de prazos: a data impressa no documento é a referência, e a contagem de dias corridos e úteis é informativa.
+- A neutralidade dos textos de "opções" e de "quando buscar ajuda" (`orient-*`).
+- **Advogado**: adequação do uso do plano gratuito do Gemini (os termos falam em uso profissional, "not for consumer use"),
+  registro da operação de tratamento (LGPD) e política de privacidade.
+
+### c) Limitações e modos de falha observados
+
+Ver "Onde falha" em [`eval/README.md`](eval/README.md): fotos ruins (muitos campos para conferir), cartas sem rótulos sem o Gemini,
+documentos ilegíveis que levam até ~5 min para serem recusados, sobrecarga (503) do Gemini, redação de PII por regex
+sem garantia de 0% e casos de avaliação todos sintéticos.
+
+### d) Consumo de chamadas ao Gemini por documento (chamada combinada)
+
+| Situação | Chamadas |
+|---|---|
+| Notificação (análise + explicação), sem sobrecarga | ~2 (+1 quando o verificador pede nova versão) |
+| Notificação com o modelo sobrecarregado (nov/2026) | ~5 (média medida, com as repetições) |
+| Documento de outro tipo (recusado) | 1 |
+| Documento ilegível (barrado na pré-checagem) | 0 |
+| Mesmo texto enviado de novo (cache) | 0 |
 
 ## Testes
 

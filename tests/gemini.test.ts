@@ -238,6 +238,21 @@ describe("cliente Gemini (transporte simulado)", () => {
     expect(pedidos).toHaveLength(3);
   });
 
+  it("limites por modelo: cota esgotada no modelo de extração não bloqueia o de explicação", async () => {
+    const { transporte, pedidos } = roteiro([
+      new ErroApiFalso(429, corpo429Dia),
+      ok(JSON.stringify({ o_que_e: [], opcoes: [], quando_buscar_ajuda: [] })),
+    ]);
+    const g = criarClienteGemini({
+      cfg: cfg({ GEMINI_MODEL_EXTRACT: "modelo-caro", GEMINI_MODEL_EXPLAIN: "modelo-lite", GEMINI_RPD: 20, GEMINI_RPD_EXPLAIN: 600 }),
+      transporte,
+      relogio: relogioFalso(),
+    });
+    await expect(g.classificar("a")).rejects.toMatchObject({ codigo: "cota_esgotada" });
+    await expect(g.explicar({ caso: {}, trechos: [] })).resolves.toBeDefined();
+    expect(pedidos.map((p) => p.modelo)).toEqual(["modelo-caro", "modelo-lite"]);
+  });
+
   it("400 não é repetido", async () => {
     const { transporte, pedidos } = roteiro([new ErroApiFalso(400)]);
     const g = criarClienteGemini({ cfg: cfg(), transporte, relogio: relogioFalso() });

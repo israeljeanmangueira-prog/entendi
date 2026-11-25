@@ -94,20 +94,52 @@ Leitura dos números:
 - O verificador publicou 188 afirmações e omitiu 0. Isso valida o encanamento, não o LLM: na variante B as afirmações
   são os próprios textos da base.
 
-### Variante A (OCR local + Gemini): **ainda não executada**
+### Variante A (OCR local + Gemini `gemini-3.5-flash-lite`, plano gratuito) — 2026-11-25
 
-Falta `GEMINI_API_KEY` neste ambiente. Sem esses números **não dá para dizer se o Gemini compensa** nem escolher
-entre chamada combinada e separada: o padrão `GEMINI_CLASSIFICAR_E_EXTRAIR_JUNTOS=true` é provisório.
-Para rodar: `npm run eval:a`, `npm run eval:a -- --separado` e `npm run eval:comparar`.
+Comparação completa em [`resultados/comparacao.md`](resultados/comparacao.md). Os 36 casos foram concluídos nas três rodadas.
+
+| Métrica | B (regras) | A combinada (1 chamada) | A separada (2 chamadas) |
+|---|---|---|---|
+| **Acurácia média (9 campos)** | 79% | **95%** | **96%** |
+| Acurácia: valor | 59% | 100% | 100% |
+| Acurácia: orgao_autuador | 69% | 93% | 97% |
+| Acurácia: local / prazo_defesa | 76% / 72% | 90% / 90% | 90% / 90% |
+| **Erro silencioso** | 0 | 1 (ver nota) | 0 |
+| Campos enviados para conferência | 31% | 21% | 21% |
+| Recusa correta / recusa indevida | 7/7 / 0 | 7/7 / 0 | 7/7 / 0 |
+| Inconsistências de data detectadas | 5/5 | 5/5 | 5/5 |
+| PII no texto enviado | 0 | 0 | 0 |
+| Afirmações omitidas pelo verificador | 0 de 188 | 1 de 185 | 0 de 191 |
+| **Chamadas por documento sem repetições** | 0 | **1,97** | 2,61 |
+| Chamadas por documento com repetições (503) | 0 | 5,28 | 4,81 |
+| Tempo médio por caso | 5 s | 55 s | 60 s |
+
+Conclusões:
+
+- **O Gemini compensa**: +16 pontos de acurácia média, e ele acerta 100% dos valores (o regex acertava 59%).
+  O que sobra de erro é OCR de foto ruim (`sSp-070, km 234`, `pETRAN-BA`), e esses campos vão para conferência.
+- **Padrão: chamada combinada** (`GEMINI_CLASSIFICAR_E_EXTRAIR_JUNTOS=true`). A qualidade é a mesma (1 campo de diferença)
+  e ela gasta cerca de 25% menos cota (1,97 contra 2,61 chamadas por documento sem contar as repetições).
+- **Nota sobre o erro silencioso da combinada (np-22)**: no layout de carta, o órgão só aparece no cabeçalho
+  "PREFEITURA MUNICIPAL DE EXEMPLÓPOLIS - SECRETARIA DE TRÂNSITO". O Gemini copiou isso; o gabarito esperava a sigla
+  "SMT Exemplópolis". É limitação do comparador da avaliação, não invenção do modelo.
+- **A sobrecarga do modelo domina o custo**: em nov/2026 o `gemini-3.5-flash-lite` respondeu 503 ("high demand") em
+  boa parte das chamadas. As repetições foram de 45% a 63% de todas as chamadas, e por isso o tempo por caso ficou em
+  ~1 minuto. Com 600 pedidos/dia, isso dá ~115 documentos/dia no pior caso e ~300 sem sobrecarga.
+- **O `gemini-3.8-flash` não foi avaliado**: no projeto testado ele tinha só 20 pedidos/dia (~8 a 10 documentos).
 
 ### Onde falha (modos de falha observados)
 
 1. **Fotos ruins** (na-03 com ruído, na-07 PDF de foto, na-13 e np-19 fotos escuras): mesmo com as variantes de OCR,
    acertam 3 a 6 de 9 campos. Agora vão para conferência em vez de passar como certos, mas o usuário terá que
    digitar quase tudo. Falta correção de perspectiva.
-2. **Valor** é o campo mais fraco (59%): o regex depende do rótulo "Valor" na mesma linha. É onde o LLM deve ajudar mais.
+2. **Valor** é o campo mais fraco sem o Gemini (59%): o regex depende do rótulo "Valor" na mesma linha. Com o Gemini, 100%.
+   Ou seja: quando a cota acaba e o app cai no modo de regras, a qualidade cai bastante (por isso o aviso na tela).
 3. **Carta em texto corrido** (layout L4): sem rótulos, o extrator por regex perde datas, valor e prazo.
-4. **OCR travando em imagem só com ruído**: o limite de 45 s por imagem transforma isso em "ilegível". Sob carga
-   concorrente, o limite pode cortar uma imagem boa: em produção é preciso fila e limite por requisição.
-5. **Os casos são sintéticos e o gerador é nosso**: as regras (inclusive a de nomes) podem estar ajustadas demais a
+4. **OCR travando em imagem só com ruído**: o limite de 45 s por imagem transforma isso em "ilegível", mas com as
+   variantes de OCR um documento ilegível pode levar **até ~5 minutos** para ser recusado (na-30). Sob carga concorrente,
+   o limite pode cortar uma imagem boa. Em produção é preciso fila e um limite de tempo total por requisição.
+5. **503 do Gemini**: com o modelo sobrecarregado, uma análise pode levar 1 a 2 minutos (repetições com espera) ou cair
+   no modo de regras. A tela avisa, mas a experiência piora.
+6. **Os casos são sintéticos e o gerador é nosso**: as regras (inclusive a de nomes) podem estar ajustadas demais a
    estes layouts. Antes de uso real, é preciso avaliar com notificações reais anonimizadas, em ambiente pago e com consentimento.

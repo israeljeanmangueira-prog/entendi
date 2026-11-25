@@ -108,12 +108,27 @@ type Operacao = "classificar" | "extrair" | "classificar_extrair" | "explicar";
 export function criarClienteGemini(dep: DependenciasGemini): ClienteLLM {
   const { cfg, transporte } = dep;
   const rel = dep.relogio ?? relogioReal;
-  const limitador = dep.limitador ?? new LimitadorTaxa(cfg.GEMINI_RPM, cfg.GEMINI_RPD, rel);
-  const circuito = dep.circuito ?? new CircuitBreaker(cfg.GEMINI_CIRCUITO_FALHAS, cfg.GEMINI_CIRCUITO_ABERTO_MS, rel);
   const cache = dep.cache ?? new CacheMemoria<unknown>(cfg.GEMINI_CACHE_ITENS, cfg.GEMINI_CACHE_TTL_MS, () => rel.agora());
   const uso = dep.uso ?? contadorGlobal;
   const modeloExtrair = cfg.GEMINI_MODEL_EXTRACT;
   const modeloExplicar = cfg.GEMINI_MODEL_EXPLAIN ?? cfg.GEMINI_MODEL_EXTRACT;
+
+  // Limites e sobrecarga são POR MODELO no Gemini: cada modelo tem o seu limitador e o seu circuito.
+  const porModelo = new Map<string, { limitador: LimitadorTaxa; circuito: CircuitBreaker }>();
+  function controles(modelo: string) {
+    let c = porModelo.get(modelo);
+    if (!c) {
+      const soExplicar = modelo === modeloExplicar && modelo !== modeloExtrair;
+      const rpm = soExplicar ? (cfg.GEMINI_RPM_EXPLAIN ?? cfg.GEMINI_RPM) : cfg.GEMINI_RPM;
+      const rpd = soExplicar ? (cfg.GEMINI_RPD_EXPLAIN ?? cfg.GEMINI_RPD) : cfg.GEMINI_RPD;
+      c = {
+        limitador: dep.limitador ?? new LimitadorTaxa(rpm, rpd, rel),
+        circuito: dep.circuito ?? new CircuitBreaker(cfg.GEMINI_CIRCUITO_FALHAS, cfg.GEMINI_CIRCUITO_ABERTO_MS, rel),
+      };
+      porModelo.set(modelo, c);
+    }
+    return c;
+  }
 
   async function chamar<S extends z.ZodType>(
     op: Operacao,
@@ -126,6 +141,7 @@ export function criarClienteGemini(dep: DependenciasGemini): ClienteLLM {
     if (!cfg.GEMINI_API_KEY || !modelo) {
       throw new ErroLLM("configuracao", "GEMINI_API_KEY ou GEMINI_MODEL_* não definido");
     }
+    const { limitador, circuito } = controles(modelo);
     const chave = CacheMemoria.chave(PROMPTS_VERSAO, op, modelo, sistema, texto);
     const emCache = cache.obter(chave);
     if (emCache !== undefined) {
@@ -197,7 +213,7 @@ export function criarClienteGemini(dep: DependenciasGemini): ClienteLLM {
   };
 }
 
-/** Cliente do processo: um limitador, um circuito e um cache para todas as requisições. */
+/** Cliente do processo: limitadores, circuitos (um por modelo) e cache compartilhados entre as requisições. */
 let unico: ClienteLLM | null = null;
 export function clienteGeminiDoProcesso(): ClienteLLM {
   if (typeof window !== "undefined") throw new ErroLLM("configuracao", "cliente LLM não pode rodar no navegador");

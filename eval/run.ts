@@ -15,7 +15,7 @@
  *
  * Só documentos SINTÉTICOS (eval/casos). No plano gratuito, o Google pode usar o que for enviado.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { carregarBase } from "@/lib/knowledge/base";
 import { AVISO_PLANO_GRATUITO, lerConfigGemini } from "@/lib/llm/config";
@@ -128,8 +128,15 @@ function rastreado(c: ClienteLLM, erros: string[]): ClienteLLM {
 async function rodar() {
   const varA = flag("a");
   const combinado = !flag("separado");
-  const filtro = arg("caso");
-  const variante = varA ? `A-${combinado ? "combinado" : "separado"}` : "B";
+  // --caso=na-01 (um) ou --casos=na-03,na-07 (lista)
+  const lista = (arg("casos") ?? arg("caso"))?.split(",").map((s) => s.trim()).filter(Boolean);
+  const filtro = lista ? (lista.length === 1 ? lista[0] : `lista${lista.length}`) : undefined;
+  // o modelo entra no nome: rodadas com modelos diferentes não se sobrescrevem
+  const cfgModelos = lerConfigGemini();
+  const modelos = cfgModelos.GEMINI_MODEL_EXPLAIN && cfgModelos.GEMINI_MODEL_EXPLAIN !== cfgModelos.GEMINI_MODEL_EXTRACT
+    ? `${cfgModelos.GEMINI_MODEL_EXTRACT}+${cfgModelos.GEMINI_MODEL_EXPLAIN}`
+    : (cfgModelos.GEMINI_MODEL_EXTRACT ?? "sem-modelo");
+  const variante = varA ? `A-${combinado ? "combinado" : "separado"}-${modelos.replace(/[^a-z0-9.+-]/gi, "_")}` : "B";
   const uso = new ContadorUso();
   const erros: string[] = [];
 
@@ -142,7 +149,9 @@ async function rodar() {
     }
     if (cfg.GEMINI_TIER === "free") console.warn(`${AVISO_PLANO_GRATUITO}\n`);
     // no eval, esperar a vaga do limitador é melhor que cair no fallback
-    base_llm = criarClienteGemini({ cfg: { ...cfg, GEMINI_ESPERA_MAXIMA_MS: 10 * 60_000 }, transporte: transporteSdk(cfg.GEMINI_API_KEY), uso });
+    // no eval: esperar a vaga do limitador e insistir mais em 503 (sobrecarga) é melhor que cair no fallback
+    const cfgEval = { ...cfg, GEMINI_ESPERA_MAXIMA_MS: 10 * 60_000, GEMINI_MAX_TENTATIVAS: Math.max(cfg.GEMINI_MAX_TENTATIVAS, 6), GEMINI_CIRCUITO_FALHAS: 12 };
+    base_llm = criarClienteGemini({ cfg: cfgEval, transporte: transporteSdk(cfg.GEMINI_API_KEY), uso });
     console.log(`Variante ${variante}: ${base_llm.nome} | limites locais ${cfg.GEMINI_RPM}/min, ${cfg.GEMINI_RPD}/dia\n`);
   } else {
     base_llm = criarClienteHeuristico();
@@ -154,21 +163,28 @@ async function rodar() {
   let exec: Execucao = { variante, llm: llm.nome, hoje: gab.hoje, combinado, resultados: {} };
   if (existsSync(arqCheckpoint) && !flag("recomecar")) {
     exec = JSON.parse(readFileSync(arqCheckpoint, "utf8")) as Execucao;
+    // casos em que a API ficou fora do ar são refeitos na retomada
+    for (const [id, r] of Object.entries(exec.resultados)) if (r.resultado === "indisponivel_api") delete exec.resultados[id];
     console.log(`Retomando: ${Object.keys(exec.resultados).length} casos já concluídos.\n`);
   }
 
   const base = carregarBase();
-  const casos = gab.casos.filter((c) => !filtro || c.id === filtro);
+  const casos = gab.casos.filter((c) => !lista || lista.includes(c.id));
   let parouPorCota = false;
 
-  for (const caso of casos) {
+  let tentativaCaso = 1;
+  let u0 = { ch: 0, ca: 0, nt: 0 };
+  for (let idx = 0; idx < casos.length; idx++) {
+    const caso = casos[idx];
     if (exec.resultados[caso.id]) continue;
     const t0 = Date.now();
     erros.length = 0;
-    const u0 = { ch: uso.total("chamada"), ca: uso.total("cache"), nt: uso.total("nova_tentativa") };
+    // nas repetições do mesmo caso, as chamadas continuam contando a partir da 1ª tentativa
+    if (tentativaCaso === 1) u0 = { ch: uso.total("chamada"), ca: uso.total("cache"), nt: uso.total("nova_tentativa") };
     const bytes = new Uint8Array(readFileSync(path.join(DIR, "casos", caso.arquivo)));
     const { resposta, diag } = await analisarDocumento(bytes, llm, gab.hoje, { base, combinado });
-    const chAnalisar = uso.total("chamada") - u0.ch;
+    const antesExplicar = uso.total("chamada");
+    const chAnalisar = antesExplicar - u0.ch;
 
     const r: ResultadoCaso = {
       id: caso.id,
@@ -205,7 +221,7 @@ async function rodar() {
         r.explicacao = { aceitas, omitidas: ex.afirmacoes_omitidas, motivos: rejeicoes.map((x) => x.motivo), via_templates: erros.length > antes };
       }
     }
-    r.chamadas.explicar = uso.total("chamada") - u0.ch - chAnalisar;
+    r.chamadas.explicar = uso.total("chamada") - antesExplicar;
     r.chamadas.cache = uso.total("cache") - u0.ca;
     r.chamadas.novas_tentativas = uso.total("nova_tentativa") - u0.nt;
     r.erros_llm = [...erros];
@@ -217,6 +233,18 @@ async function rodar() {
       console.log(`\nCota diária do Gemini esgotada no caso ${caso.id}. Progresso salvo; rode de novo depois da meia-noite (horário do Pacífico).`);
       break;
     }
+    // API fora do ar (503 persistente) mede a disponibilidade do Google, não a qualidade: repete o caso inteiro
+    if (varA && erros.includes("indisponivel")) {
+      if (tentativaCaso < 3) {
+        console.log(`${caso.id.padEnd(34)} API indisponível (tentativa ${tentativaCaso}/3); repetindo em 30 s`);
+        tentativaCaso++;
+        idx--;
+        await new Promise((res) => setTimeout(res, 30_000));
+        continue;
+      }
+      r.resultado = "indisponivel_api";
+    }
+    tentativaCaso = 1;
     exec.resultados[caso.id] = r;
     writeFileSync(arqCheckpoint, JSON.stringify(exec, null, 2));
     process.stdout.write(
@@ -235,6 +263,7 @@ async function rodar() {
 
 /* --------------------------------- métricas -------------------------------- */
 interface Metricas {
+  indisponiveis: number;
   casos: number;
   total: number;
   porCampo: Record<string, { certos: number; atencao: number; silencioso: number; comCampos: number }>;
@@ -260,7 +289,9 @@ interface Metricas {
   msMedio: number;
 }
 
-function metricas(rs: ResultadoCaso[], totalCasos: number): Metricas {
+function metricas(todos: ResultadoCaso[], totalCasos: number): Metricas {
+  // casos em que a API ficou fora do ar não entram nas métricas de qualidade (são contados em "indisponiveis")
+  const rs = todos.filter((r) => r.resultado !== "indisponivel_api");
   const ids = new Set(rs.map((r) => r.id));
   const gcasos = gab.casos.filter((c) => ids.has(c.id));
   const suportados = rs.filter((r) => r.tipo_esperado.startsWith("notificacao"));
@@ -285,6 +316,7 @@ function metricas(rs: ResultadoCaso[], totalCasos: number): Metricas {
   const soma = (f: (r: ResultadoCaso) => number) => rs.reduce((a, r) => a + f(r), 0);
   const inc = rs.flatMap((r) => r.inconsistencias_detectadas ?? []);
   return {
+    indisponiveis: todos.length - rs.length,
     casos: rs.length,
     total: totalCasos,
     porCampo,
@@ -320,7 +352,9 @@ function relatorio(exec: Execucao, rs: ResultadoCaso[], totalCasos: number): str
   L.push("");
   L.push(`- Extrator/LLM: \`${exec.llm}\``);
   L.push(`- Data de referência ("hoje"): ${exec.hoje}`);
-  L.push(`- Casos concluídos: ${m.casos} de ${totalCasos}${m.casos < totalCasos ? " — **INCOMPLETO** (rode de novo para continuar)" : ""} (${m.suportados} notificações, ${m.recusaveis} que devem ser recusadas)`);
+  if (m.indisponiveis) L.push(`- **Casos excluídos por API indisponível (503 persistente): ${m.indisponiveis}**`);
+  const rodados = m.casos + m.indisponiveis;
+  L.push(`- Casos nas métricas: ${m.casos} de ${totalCasos}${rodados < totalCasos ? " — **INCOMPLETO** (rode de novo para continuar)" : m.indisponiveis ? " (rode de novo para refazer os indisponíveis)" : ""} (${m.suportados} notificações, ${m.recusaveis} que devem ser recusadas)`);
   L.push("");
   L.push("## Por campo (notificações suportadas)");
   L.push("");
@@ -387,10 +421,12 @@ function relatorio(exec: Execucao, rs: ResultadoCaso[], totalCasos: number): str
 
 /* --------------------------------- comparação ------------------------------ */
 function comparar() {
-  const variantes = ["B", "A-combinado", "A-separado"];
-  const execs = variantes
-    .map((v) => path.join(DIR_RES, `relatorio-${v}.json`))
-    .filter(existsSync)
+  // B primeiro, depois todas as rodadas A (um arquivo por variante e modelo); ignora relatórios de um caso só
+  const arquivos = readdirSync(DIR_RES)
+    .filter((f) => /^relatorio-(B|A-.+).json$/.test(f) && !/-(na|np|outro)-d/.test(f))
+    .sort((a, b) => (a === "relatorio-B.json" ? -1 : b === "relatorio-B.json" ? 1 : a.localeCompare(b)));
+  const execs = arquivos
+    .map((f) => path.join(DIR_RES, f))
     .map((f) => JSON.parse(readFileSync(f, "utf8")) as Omit<Execucao, "resultados"> & { resultados: ResultadoCaso[] });
   if (execs.length === 0) {
     console.error("Nenhum relatório encontrado. Rode `npm run eval` e `npm run eval:a` antes.");
@@ -407,6 +443,7 @@ function comparar() {
   L.push(`|---|${ms.map(() => "---").join("|")}|`);
   const linha = (rotulo: string, f: (m: Metricas) => string) => L.push(`| ${rotulo} | ${ms.map(({ m }) => f(m)).join(" | ")} |`);
   linha("Casos concluídos", (m) => `${m.casos}/${m.total}`);
+  linha("Excluídos por API indisponível", (m) => String(m.indisponiveis));
   for (const nome of NOMES_CAMPOS) linha(`Acurácia: ${nome}`, (m) => pct(m.porCampo[nome].certos, m.suportados));
   const somaCampo = (m: Metricas, k: "certos" | "silencioso" | "atencao") => NOMES_CAMPOS.reduce((a, n) => a + m.porCampo[n][k], 0);
   const somaCom = (m: Metricas) => NOMES_CAMPOS.reduce((a, n) => a + m.porCampo[n].comCampos, 0);
