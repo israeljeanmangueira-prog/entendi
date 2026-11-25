@@ -16,7 +16,8 @@
     "test:watch": "node scripts/vitest.mjs",
     "eval:a": "tsx --env-file-if-exists=.env.local eval/run.ts --a",
     "eval:comparar": "tsx eval/run.ts --comparar",
-    "eval:pii": "tsx eval/pii.ts"
+    "eval:pii": "tsx eval/pii.ts",
+    "eval:injecao": "tsx --env-file-if-exists=.env.local eval/injecao.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",
