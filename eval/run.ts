@@ -18,6 +18,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { carregarBase } from "@/lib/knowledge/base";
+import { carregarPrecos, custoDaChamada } from "@/lib/config/precos";
 import { AVISO_MODO_TESTE, chaveDoProvedor, lerConfig } from "@/lib/config";
 import { clienteMulta } from "@/lib/llm/clienteMulta";
 import { criarProvedor, novoCompartilhado, transporteDe, type LLMProvider } from "@/lib/providers";
@@ -92,7 +93,18 @@ interface ResultadoCaso {
   explicacao?: { aceitas: number; omitidas: number; motivos: string[]; via_templates: boolean };
   /** erros do LLM neste caso (códigos fixos, sem conteúdo) */
   erros_llm: string[];
-  chamadas: { analisar: number; explicar: number; cache: number; novas_tentativas: number; tokens_entrada?: number; tokens_saida?: number };
+  /** motivo de fallback do pipeline (ex.: privacidade = redação insegura, só regras) */
+  fallback?: string | null;
+  chamadas: {
+    analisar: number;
+    explicar: number;
+    cache: number;
+    novas_tentativas: number;
+    tokens_entrada?: number;
+    tokens_saida?: number;
+    /** tokens deste caso por modelo (para o custo) */
+    tokens_por_modelo?: Record<string, { entrada: number; saida: number }>;
+  };
   ms: number;
 }
 
@@ -177,7 +189,7 @@ async function rodar() {
   let parouPorCota = false;
 
   let tentativaCaso = 1;
-  let u0 = { ch: 0, ca: 0, nt: 0, te: 0, ts: 0 };
+  let u0 = { ch: 0, ca: 0, nt: 0, te: 0, ts: 0, pm: {} as Record<string, { tokensEntrada: number; tokensSaida: number }> };
   for (let idx = 0; idx < casos.length; idx++) {
     const caso = casos[idx];
     if (exec.resultados[caso.id]) continue;
@@ -186,7 +198,7 @@ async function rodar() {
     // nas repetições do mesmo caso, as chamadas continuam contando a partir da 1ª tentativa
     if (tentativaCaso === 1) {
       const t = prov?.usage();
-      u0 = { ch: uso.total("chamada"), ca: uso.total("cache"), nt: uso.total("nova_tentativa"), te: t?.tokensEntrada ?? 0, ts: t?.tokensSaida ?? 0 };
+      u0 = { ch: uso.total("chamada"), ca: uso.total("cache"), nt: uso.total("nova_tentativa"), te: t?.tokensEntrada ?? 0, ts: t?.tokensSaida ?? 0, pm: t?.porModelo ?? {} };
     }
     const bytes = new Uint8Array(readFileSync(path.join(DIR, "casos", caso.arquivo)));
     const { resposta, diag } = await analisarDocumento(bytes, llm, gab.hoje, { base, combinado });
@@ -204,6 +216,7 @@ async function rodar() {
       ocr_confianca: diag.ocr ? Math.round(diag.ocr.confianca * 100) / 100 : null,
       vazamentos: diag.textoEnviado ? vazamentos(diag.textoEnviado, caso.pii) : [],
       erros_llm: [],
+      fallback: diag.fallback ?? null,
       chamadas: { analisar: chAnalisar, explicar: 0, cache: 0, novas_tentativas: 0, tokens_entrada: 0, tokens_saida: 0 },
       ms: 0,
     };
@@ -233,6 +246,10 @@ async function rodar() {
     r.chamadas.novas_tentativas = uso.total("nova_tentativa") - u0.nt;
     r.chamadas.tokens_entrada = (prov?.usage().tokensEntrada ?? 0) - u0.te;
     r.chamadas.tokens_saida = (prov?.usage().tokensSaida ?? 0) - u0.ts;
+    const pmAgora = prov?.usage().porModelo ?? {};
+    r.chamadas.tokens_por_modelo = Object.fromEntries(
+      Object.entries(pmAgora).map(([m, v]) => [m, { entrada: v.tokensEntrada - (u0.pm[m]?.tokensEntrada ?? 0), saida: v.tokensSaida - (u0.pm[m]?.tokensSaida ?? 0) }]),
+    );
     r.erros_llm = [...erros];
     r.ms = Date.now() - t0;
 
@@ -296,6 +313,15 @@ interface Metricas {
   novasTentativas: number;
   errosLlm: Record<string, number>;
   msMedio: number;
+  p50ms: number;
+  p95ms: number;
+  /** maior tempo até recusar um documento ilegível */
+  recusaIlegivelMs: number | null;
+  tokensEntradaDoc: number;
+  tokensSaidaDoc: number;
+  /** USD por documento, pelos preços de config/pricing.json (null = preço não confirmado) */
+  custoDoc: number | null;
+  precosConsultadosEm: string | null;
 }
 
 function metricas(todos: ResultadoCaso[], totalCasos: number): Metricas {
@@ -349,8 +375,41 @@ function metricas(todos: ResultadoCaso[], totalCasos: number): Metricas {
     novasTentativas: soma((r) => r.chamadas.novas_tentativas),
     errosLlm,
     msMedio: soma((r) => r.ms) / Math.max(1, rs.length),
+    p50ms: quantil(rs.map((r) => r.ms), 0.5),
+    p95ms: quantil(rs.map((r) => r.ms), 0.95),
+    recusaIlegivelMs: rs.filter((r) => r.tipo_esperado === "ilegivel").reduce<number | null>((a, r) => Math.max(a ?? 0, r.ms), null),
+    tokensEntradaDoc: soma((r) => r.chamadas.tokens_entrada ?? 0) / Math.max(1, rs.length),
+    tokensSaidaDoc: soma((r) => r.chamadas.tokens_saida ?? 0) / Math.max(1, rs.length),
+    ...custoMedio(rs),
   };
 }
+
+function quantil(xs: number[], q: number): number {
+  if (!xs.length) return 0;
+  const s = [...xs].sort((a, b) => a - b);
+  return s[Math.min(s.length - 1, Math.max(0, Math.ceil(q * s.length) - 1))];
+}
+
+/** Custo médio por documento: soma, por modelo, tokens x preço (preço por chamada aproximado pelo total do caso). */
+function custoMedio(rs: ResultadoCaso[]): { custoDoc: number | null; precosConsultadosEm: string | null } {
+  const tabela = carregarPrecos();
+  let total = 0;
+  let algum = false;
+  let consultado: string | null = null;
+  for (const r of rs) {
+    for (const [modelo, t] of Object.entries(r.chamadas.tokens_por_modelo ?? {})) {
+      if (!t.entrada && !t.saida) continue;
+      const c = custoDaChamada(tabela, modelo, t.entrada, t.saida, gab.hoje);
+      if (c === null) return { custoDoc: null, precosConsultadosEm: null };
+      total += c;
+      algum = true;
+      consultado = tabela.modelos[modelo]?.consultado_em ?? consultado;
+    }
+  }
+  return { custoDoc: algum ? total / Math.max(1, rs.length) : rs.length ? 0 : null, precosConsultadosEm: consultado };
+}
+
+const VOLUME_MENSAL = Number(arg("volume") ?? 10_000);
 
 const pct = (a: number, b: number) => (b === 0 ? "—" : `${((100 * a) / b).toFixed(0)}% (${a}/${b})`);
 
@@ -410,7 +469,15 @@ function relatorio(exec: Execucao, rs: ResultadoCaso[], totalCasos: number): str
   L.push(`- Chamadas ao LLM por documento: ${m.chamadasPorDoc.toFixed(2)} (análise ${m.chamadasAnalisar.toFixed(2)} + explicação ${m.chamadasExplicar.toFixed(2)})`);
   L.push(`- Novas tentativas (429/5xx/timeout): ${m.novasTentativas}`);
   L.push(`- Erros do LLM: ${Object.keys(m.errosLlm).length ? Object.entries(m.errosLlm).map(([k, v]) => `${k}=${v}`).join(", ") : "nenhum"}`);
-  L.push(`- Tempo médio por caso: ${(m.msMedio / 1000).toFixed(1)} s (inclui OCR e espera do limitador)`);
+  L.push(`- Tempo por caso: média ${(m.msMedio / 1000).toFixed(1)} s, p50 ${(m.p50ms / 1000).toFixed(1)} s, p95 ${(m.p95ms / 1000).toFixed(1)} s (inclui OCR e espera do limitador)`);
+  L.push(`- Tempo até recusar documento ilegível (pior caso): ${m.recusaIlegivelMs === null ? "—" : `${(m.recusaIlegivelMs / 1000).toFixed(1)} s`}`);
+  L.push(`- Tokens por documento: ${m.tokensEntradaDoc.toFixed(0)} de entrada e ${m.tokensSaidaDoc.toFixed(0)} de saída`);
+  L.push(
+    `- Custo estimado por documento (plano pago): ${m.custoDoc === null ? "não estimado (preço não confirmado em config/pricing.json)" : `US$ ${m.custoDoc.toFixed(5)}${m.precosConsultadosEm ? ` (preços consultados em ${m.precosConsultadosEm})` : ""}`}`,
+  );
+  L.push(
+    `- Projeção para ${VOLUME_MENSAL.toLocaleString("pt-BR")} documentos/mês: ${(m.chamadasPorDoc * VOLUME_MENSAL).toFixed(0)} chamadas${m.custoDoc === null ? "" : ` e US$ ${(m.custoDoc * VOLUME_MENSAL).toFixed(2)}`}`,
+  );
   L.push("");
   L.push("## Casos");
   L.push("");
@@ -467,6 +534,11 @@ function comparar() {
   linha("Chamadas ao LLM por documento", (m) => m.chamadasPorDoc.toFixed(2));
   linha("Erros do LLM", (m) => Object.entries(m.errosLlm).map(([k, v]) => `${k}=${v}`).join(", ") || "nenhum");
   linha("Tempo médio por caso", (m) => `${(m.msMedio / 1000).toFixed(1)} s`);
+  linha("Latência p50 / p95", (m) => `${(m.p50ms / 1000).toFixed(1)} s / ${(m.p95ms / 1000).toFixed(1)} s`);
+  linha("Recusa de ilegível (pior caso)", (m) => (m.recusaIlegivelMs === null ? "—" : `${(m.recusaIlegivelMs / 1000).toFixed(1)} s`));
+  linha("Tokens por documento (entrada / saída)", (m) => `${m.tokensEntradaDoc.toFixed(0)} / ${m.tokensSaidaDoc.toFixed(0)}`);
+  linha("Custo por documento (plano pago)", (m) => (m.custoDoc === null ? "não estimado" : `US$ ${m.custoDoc.toFixed(5)}`));
+  linha(`Custo para ${VOLUME_MENSAL.toLocaleString("pt-BR")} docs/mês`, (m) => (m.custoDoc === null ? "não estimado" : `US$ ${(m.custoDoc * VOLUME_MENSAL).toFixed(2)}`));
   const out = L.join("\n");
   writeFileSync(path.join(DIR_RES, "comparacao.md"), out + "\n");
   console.log(out);
