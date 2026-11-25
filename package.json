@@ -15,7 +15,8 @@
     "base:revisar": "tsx scripts/revisar-base.ts",
     "test:watch": "node scripts/vitest.mjs",
     "eval:a": "tsx --env-file-if-exists=.env.local eval/run.ts --a",
-    "eval:comparar": "tsx eval/run.ts --comparar"
+    "eval:comparar": "tsx eval/run.ts --comparar",
+    "eval:pii": "tsx eval/pii.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",

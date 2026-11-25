@@ -19,7 +19,8 @@ export interface EntradaExplicar {
 export type OrigemLLM = "gemini" | "heuristico";
 
 /** Por que o substituto determinístico foi usado. */
-export type MotivoFallback = "cota_esgotada" | "indisponivel" | "configuracao" | "saida_invalida" | "tempo_esgotado";
+/** privacidade: a redação não foi considerada segura (fail-closed), então nada foi enviado ao provedor. */
+export type MotivoFallback = "cota_esgotada" | "indisponivel" | "configuracao" | "saida_invalida" | "tempo_esgotado" | "privacidade";
 
 /**
  * Tudo que o pipeline pede a um modelo de linguagem. Recebe SEMPRE texto já mascarado.

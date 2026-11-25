@@ -59,6 +59,8 @@ export function avisoDeFallback(m: MotivoFallback | null | undefined): string | 
   switch (m) {
     case "cota_esgotada":
       return "O limite diário de uso do assistente de linguagem acabou. Usamos um modo mais simples, baseado em regras: confira os campos com mais atenção. O limite volta amanhã.";
+    case "privacidade":
+      return "Para proteger seus dados, este documento não foi enviado ao assistente de linguagem. Usamos um modo mais simples, baseado em regras: confira os campos com mais atenção.";
     case "tempo_esgotado":
       return "O assistente de linguagem demorou demais para responder. Para não fazer você esperar, usamos um modo mais simples, baseado em regras: confira os campos com mais atenção.";
     case "indisponivel":

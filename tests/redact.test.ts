@@ -16,7 +16,7 @@ describe("redação de PII", () => {
   });
   it("mascara placas antiga e Mercosul", () => {
     const r = redigir("Veículo ABC-1234 e BRA2E19 envolvidos");
-    expect(r.texto).toBe("Veículo [PLACA] e [PLACA] envolvidos");
+    expect(r.texto).toBe("Veículo [PLACA_1] e [PLACA_2] envolvidos");
   });
   it("mascara nome e endereço com rótulo na mesma linha", () => {
     const r = redigir("Nome: JOÃO DA SILVA\nEndereço: Rua das Flores, 123 - Centro\nCEP 01234-567");

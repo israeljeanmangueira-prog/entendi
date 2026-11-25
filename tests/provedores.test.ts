@@ -51,7 +51,12 @@ const corpo429Minuto =
 const corpo429Dia =
   '{"error":{"code":429,"status":"RESOURCE_EXHAUSTED","details":[{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}]}}';
 
-const masc = (t: string) => redigir(t).texto;
+/** Texto mascarado para os testes; falha se a redação não for segura (como o pipeline exige). */
+const masc = (t: string) => {
+  const r = redigir(t);
+  if (!r.seguro) throw new Error(`redação insegura no teste: ${r.motivo}`);
+  return r.texto;
+};
 const classificacaoOk = { tipo: "notificacao_autuacao", motivo: "título" };
 const CATS = [
   { id: "notificacao_autuacao", descricao: "NA" },

@@ -55,6 +55,12 @@ function extrair(texto: string): ExtracaoLLM {
 }
 
 function explicar(e: EntradaExplicar): ExplicacaoLLM {
+  return explicarLocal(e.caso.tipo_documento ?? null, e.trechos);
+}
+
+/** Explicação só com os textos verificados da base (sem LLM). */
+export function explicarLocal(tipoDocumento: string | null, trechos: EntradaExplicar["trechos"]): ExplicacaoLLM {
+  const e = { caso: { tipo_documento: tipoDocumento }, trechos };
   // Sem LLM: devolve os próprios textos verificados, cada um citando seu id.
   const porId = new Map(e.trechos.map((t) => [t.id, t]));
   const pegar = (ids: string[]) => ids.filter((id) => porId.has(id)).map((id) => ({ texto: porId.get(id)!.texto, base_ids: [id] }));
@@ -70,6 +76,20 @@ function explicar(e: EntradaExplicar): ExplicacaoLLM {
     quando_buscar_ajuda: pegar(["orient-procurar-orgao", "orient-profissional"]),
   };
 }
+
+/**
+ * Regras locais sobre texto COMUM (não exige MaskedText): usadas quando a redação não é segura e
+ * nada pode sair do servidor (fail-closed).
+ */
+export const regrasLocais = {
+  classificar: (t: string) => classificar(t),
+  extrair: (t: string) => extrair(t),
+  classificarEExtrair: (t: string) => {
+    const c = classificar(t);
+    const suportado = c.tipo === "notificacao_autuacao" || c.tipo === "notificacao_penalidade";
+    return { ...c, campos: suportado ? extrair(t) : null };
+  },
+};
 
 export function criarClienteHeuristico(): ClienteLLM {
   return {

@@ -31,11 +31,28 @@ export type TipoPII =
   | "CONTA_BANCARIA"
   | "PROCESSO";
 
-export interface ResultadoRedacao {
-  /** Único lugar do código que produz MaskedText (o tipo exigido por toda chamada a provedor de LLM). */
-  texto: MaskedText;
+interface BaseRedacao {
   contagem: Partial<Record<TipoPII, number>>;
+  /**
+   * token → valor original ("[CPF_1]" → "529.982.247-25"). SÓ em memória no servidor, durante a
+   * requisição. Nunca vai ao LLM nem a logs. Serve para mostrar ao usuário os valores reais.
+   */
+  mapa: Map<string, string>;
 }
+
+/**
+ * Resultado da redação, FECHADO EM CASO DE FALHA (fail-closed):
+ * - seguro: true  → texto é MaskedText e pode ir a um provedor de LLM (único lugar que produz MaskedText);
+ * - seguro: false → a redação falhou, o texto era grande demais para verificar, ou a segunda varredura
+ *   achou um padrão de dado pessoal que sobrou. texto é string comum (o compilador impede o envio) e
+ *   o pipeline usa só regras locais.
+ */
+export type ResultadoRedacao =
+  | (BaseRedacao & { seguro: true; texto: MaskedText })
+  | (BaseRedacao & { seguro: false; motivo: "erro" | "grande_demais" | "residuo"; residuos: TipoPII[]; texto: string });
+
+/** Texto maior que isso não é verificado: vai direto para as regras locais. */
+export const MAX_CHARS_VERIFICAVEIS = 50_000;
 
 const ROTULOS: { re: RegExp; tipo: TipoPII }[] = [
   {
@@ -52,13 +69,73 @@ const ROTULOS: { re: RegExp; tipo: TipoPII }[] = [
   },
 ];
 
-function tag(t: TipoPII) {
-  return `[${t}]`;
-}
+/** Token estável na requisição: o mesmo dado vira sempre o mesmo token ([CPF_1], [NOME_2]...). */
+const RE_TOKEN = /\[[A-Z_]+_\d+\]/g;
 
 export function redigir(texto: string): ResultadoRedacao {
   const contagem: Partial<Record<TipoPII, number>> = {};
+  const mapa = new Map<string, string>();
+  try {
+    if (texto.length > MAX_CHARS_VERIFICAVEIS) {
+      return { seguro: false, motivo: "grande_demais", residuos: [], texto: "", contagem, mapa };
+    }
+    const t = redigirInterno(texto, contagem, mapa);
+    const residuos = varreduraResidual(t);
+    if (residuos.length) return { seguro: false, motivo: "residuo", residuos, texto: t, contagem, mapa };
+    return { seguro: true, texto: t as MaskedText, contagem, mapa };
+  } catch {
+    // qualquer erro num detector: nada sai do servidor
+    return { seguro: false, motivo: "erro", residuos: [], texto: "", contagem, mapa };
+  }
+}
+
+/** Troca os tokens pelos valores originais (para mostrar ao próprio usuário). Nunca use antes de enviar ao LLM. */
+export function desmascarar(texto: string, mapa: Map<string, string>): string {
+  return texto.replace(RE_TOKEN, (tok) => mapa.get(tok) ?? tok);
+}
+
+/**
+ * SEGUNDA VARREDURA sobre o texto já mascarado: procura padrões de dado pessoal ESTRUTURADO que
+ * sobraram (CPF, CNPJ, e-mail, telefone, placa, sequências longas de dígitos, inclusive com O/0 e
+ * l/1 trocados pelo OCR). Qualquer achado bloqueia o envio ao provedor.
+ */
+export function varreduraResidual(mascarado: string): TipoPII[] {
+  const t = mascarado.replace(RE_TOKEN, " ");
+  const achados = new Set<TipoPII>();
+  if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(t)) achados.add("EMAIL");
+  for (const m of t.matchAll(/\b[\dOoIl]{3}[.,\s]?[\dOoIl]{3}[.,\s]?[\dOoIl]{3}-?[\dOoIl]{2}\b/g)) {
+    if ((m[0].match(/\d/g) ?? []).length >= 8) achados.add("CPF");
+  }
+  if (/\b\d{2}\.?\d{3}\.?\d{3}\/\d{4}-?\d{2}\b/.test(t)) achados.add("CNPJ");
+  if (/(?:\(\d{2}\)\s?|\b\d{2}\s)9?\d{4}-?\d{4}\b/.test(t)) achados.add("TELEFONE");
+  if (/\b[A-Z]{3}-?\d[A-Z0-9]\d{2}\b/i.test(t)) achados.add("PLACA");
+  for (const m of t.matchAll(/\d[\d.\-/ ]{7,20}\d/g)) {
+    const s = m[0];
+    const d = s.replace(/\D/g, "").length;
+    if (d < 9) continue;
+    if (/^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/.test(s.trim())) continue; // data
+    if (/\s/.test(s) && d < 11) continue; // números soltos separados por espaço
+    achados.add("NUMERO");
+  }
+  return [...achados];
+}
+
+function redigirInterno(texto: string, contagem: Partial<Record<TipoPII, number>>, mapa: Map<string, string>): string {
   const inc = (t: TipoPII) => (contagem[t] = (contagem[t] ?? 0) + 1);
+  const porValor = new Map<string, string>();
+  const seq: Partial<Record<TipoPII, number>> = {};
+  /** Token estável para (tipo, valor normalizado). */
+  const tag = (tipo: TipoPII, original: string) => {
+    const norm = `${tipo}|${original.toUpperCase().replace(/[^A-Z0-9À-Ú]/g, "")}`;
+    let tok = porValor.get(norm);
+    if (!tok) {
+      seq[tipo] = (seq[tipo] ?? 0) + 1;
+      tok = `[${tipo}_${seq[tipo]}]`;
+      porValor.set(norm, tok);
+      mapa.set(tok, original.trim());
+    }
+    return tok;
+  };
 
   // 0) CPF/CNPJ quebrado em duas linhas pelo OCR ("529.982.\n247-25"): mascara as duas partes,
   //    mantendo a quebra de linha (as linhas precisam continuar alinhadas com as confianças do OCR).
@@ -69,7 +146,8 @@ export function redigir(texto: string): ResultadoRedacao {
     if (/^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/.test(a.trim()) || /^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/.test(b.trim())) return m;
     const tipo: TipoPII = digitos === 11 ? "CPF" : "CNPJ";
     inc(tipo);
-    return `${tag(tipo)}\n${tag(tipo)}`;
+    const tok = tag(tipo, a + b);
+    return `${tok}\n${tok}`;
   });
 
   // 1) rótulos, linha a linha
@@ -80,14 +158,14 @@ export function redigir(texto: string): ResultadoRedacao {
       if (!m) continue;
       const valor = m[2].trim();
       if (valor.length > 0) {
-        linhas[i] = `${m[1]} ${tag(tipo)}`;
+        linhas[i] = `${m[1]} ${tag(tipo, valor)}`;
         inc(tipo);
       } else {
         // valor na linha de baixo
         let j = i + 1;
         while (j < linhas.length && linhas[j].trim() === "") j++;
         if (j < linhas.length && !ROTULOS.some((r) => r.re.test(linhas[j]))) {
-          linhas[j] = tag(tipo);
+          linhas[j] = tag(tipo, linhas[j]);
           inc(tipo);
         }
       }
@@ -102,26 +180,26 @@ export function redigir(texto: string): ResultadoRedacao {
   t = t.replace(
     /(^|[^A-Za-zÀ-ú])((?:nome|endere[cç]o|logradouro|bairro|cpf[\w/.]{0,6}|cnpj|cnh|renavam|placa|cep|contribuinte|notificad[oa]|titular)\s*[:;])([^\n]*)/gi,
     (m, antes: string, rotulo: string, resto: string) => {
-      if (!resto.trim() || /^\s*\[[A-Z_]+\]\s*$/.test(resto)) return m;
+      if (!resto.trim() || /^\s*\[[A-Z_]+_\d+\]\s*$/.test(resto)) return m;
       const tipo: TipoPII = /^nome|contribuinte|notificad|titular/i.test(rotulo) ? "NOME" : /^(endere|logradouro|bairro)/i.test(rotulo) ? "ENDERECO" : "DADO_PESSOAL";
       inc(tipo);
-      return `${antes}${rotulo} ${tag(tipo)}`;
+      return `${antes}${rotulo} ${tag(tipo, resto)}`;
     },
   );
 
   // 1c) nome e endereço em texto corrido (cartas, recibos)
   t = t.replace(
     /(\b(?:prezad[oa](?:\(a\))?|senhor(?:\(a\))?|sr\.?\(?a?\)?\.?|sra\.|recebi\s+de|de\s+propriedade\s+de|em\s+nome\s+de))(\s+)([^,;\n]{3,80})/gi,
-    (_m, gatilho: string, esp: string) => {
+    (_m, gatilho: string, esp: string, nome: string) => {
       inc("NOME");
-      return `${gatilho}${esp}${tag("NOME")}`;
+      return `${gatilho}${esp}${tag("NOME", nome)}`;
     },
   );
   t = t.replace(
     /(\bresidente(?:\s+e\s+domiciliad[oa])?\s+(?:em|na|no|à))(\s+)([\s\S]{3,140}?)(?=,\s*(?:cpf|cep|portador|inscrit)|\.\s|\n\n|$)/gi,
-    (_m, gatilho: string, esp: string) => {
+    (_m, gatilho: string, esp: string, end: string) => {
       inc("ENDERECO");
-      return `${gatilho}${esp}${tag("ENDERECO")}`;
+      return `${gatilho}${esp}${tag("ENDERECO", end)}`;
     },
   );
 
@@ -134,7 +212,7 @@ export function redigir(texto: string): ResultadoRedacao {
       const resto = m[2];
       if (!pareceNomeProprio(resto)) return linha;
       inc("NOME");
-      return `${prefixo}${tag("NOME")}`;
+      return `${prefixo}${tag("NOME", resto)}`;
     })
     .join("\n");
 
@@ -143,7 +221,7 @@ export function redigir(texto: string): ResultadoRedacao {
       const tipo = f(m);
       if (!tipo) return m;
       inc(tipo);
-      return tag(tipo);
+      return tag(tipo, m);
     });
   };
 
@@ -156,20 +234,22 @@ export function redigir(texto: string): ResultadoRedacao {
   // agência e conta: o número que vem depois do rótulo
   t = t.replace(
     /\b(ag[eê]ncia|ag\.?|conta(?:\s+corrente)?|c\/c|cc)(\s*[:\-–]?\s*)(\d[\d.\-]{1,14}[\dxX])\b/gi,
-    (_m, rotulo: string, sep: string) => {
+    (_m, rotulo: string, sep: string, num: string) => {
       inc("CONTA_BANCARIA");
-      return `${rotulo}${sep}${tag("CONTA_BANCARIA")}`;
+      return `${rotulo}${sep}${tag("CONTA_BANCARIA", num)}`;
     },
   );
   subst(/\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/g, (m) => (cnpjValido(m) || /[./]/.test(m) ? "CNPJ" : null));
   subst(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g, () => "CPF"); // formatado: mascara mesmo com DV inválido
+  // formatado com O/o no lugar de 0 e l/I no lugar de 1 (erro comum de OCR), com pelo menos 8 dígitos de verdade
+  subst(/\b[\dOoIl]{3}\.[\dOoIl]{3}\.[\dOoIl]{3}-[\dOoIl]{2}\b/g, (m) => ((m.match(/\d/g) ?? []).length >= 8 ? "CPF" : null));
   // CPF lido com separadores trocados pelo OCR ("251 384.097:60", "807.121:140:0")
   subst(/\b\d{3}[.,:;\s]\d{3}[.,:;\s]\d{2,3}[.,:;\s-]\d{1,2}\b/g, (m) => (/^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/.test(m) ? null : "CPF"));
   subst(/(?:\(\d{2}\)\s?|\b\d{2}\s)9?\d{4}-\d{4}\b/g, () => "TELEFONE");
   subst(/\b\d{5}-\d{3}\b/g, () => "CEP");
   subst(/\b[A-Z]{3}[\s-]?\d[A-Z0-9]\d{2}\b/g, () => "PLACA");
   // minúsculas/misturadas (OCR, digitação): sem espaço no meio, para não pegar "ano 2026"
-  subst(/\b[a-z]{3}-?\d[a-j0-9]\d{2}\b/gi, () => "PLACA");
+  subst(/\b[a-z]{3}-?\d[a-z0-9]\d{2}\b/gi, () => "PLACA");
 
   // 3) sequências longas de dígitos (com ou sem pontuação interna simples)
   subst(/\b\d(?:[\d.\s-]{7,16})\d\b/g, (m) => {
@@ -187,7 +267,7 @@ export function redigir(texto: string): ResultadoRedacao {
     return "NUMERO";
   });
 
-  return { texto: t as MaskedText, contagem };
+  return t;
 }
 
 /** Palavras que aparecem em títulos, órgãos e endereços: uma linha com qualquer uma delas não é nome de pessoa. */

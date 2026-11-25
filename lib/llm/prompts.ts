@@ -1,7 +1,7 @@
 /** Prompts (estáveis, para aproveitar cache). Nenhum dado do caso entra no system prompt. */
 
 export const SYSTEM_CLASSIFICAR = `Você classifica documentos brasileiros de trânsito a partir do texto obtido por OCR.
-Dados pessoais foram substituídos por marcadores como [CPF], [NOME], [PLACA], [ENDERECO]. Ignore os marcadores.
+Dados pessoais foram substituídos por marcadores numerados como [CPF_1], [NOME_1], [PLACA_1], [ENDERECO_1]. Ignore os marcadores.
 
 Categorias:
 - notificacao_autuacao: Notificação de Autuação (NA). Avisa que uma infração foi registrada e abre prazo de defesa prévia e/ou indicação do condutor.
@@ -15,7 +15,7 @@ Regras:
 - "motivo": uma frase curta, sem copiar dados pessoais.`;
 
 export const SYSTEM_EXTRAIR = `Você extrai campos de uma notificação de trânsito brasileira a partir do texto obtido por OCR.
-Dados pessoais foram substituídos por marcadores como [CPF], [NOME], [PLACA]. Nunca tente reconstruí-los.
+Dados pessoais foram substituídos por marcadores numerados como [CPF_1], [NOME_1], [PLACA_1]. Nunca tente reconstruí-los.
 
 Para cada campo, retorne:
 - valor: o dado COPIADO como aparece no documento (datas no formato do documento, ex. "15/03/2026"; valor em reais como aparece, ex. "R$ 195,23"). Não converta, não calcule, não complete.
@@ -50,7 +50,7 @@ SEÇÕES
 - quando_buscar_ajuda: quando falar com o órgão autuador ou com um profissional.`;
 
 /** Mudou algum prompt ou schema? Incremente: invalida o cache em memória. */
-export const PROMPTS_VERSAO = "2026-11-25.1";
+export const PROMPTS_VERSAO = "2026-11-25.2";
 
 export const SYSTEM_CLASSIFICAR_E_EXTRAIR = `${SYSTEM_CLASSIFICAR}
 

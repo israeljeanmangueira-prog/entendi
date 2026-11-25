@@ -1,12 +1,13 @@
 import { carregarBase, type Base } from "@/lib/knowledge/base";
 import { avisoDeFallback, ErroLLM, type ClienteLLM, type MotivoFallback } from "@/lib/llm";
 import { config } from "@/lib/config";
+import { regrasLocais } from "@/lib/llm/heuristico";
 import { logEvento } from "@/lib/log";
 import type { CamposConfirmados, CamposNormalizados, ClassificacaoLLM, ExtracaoLLM, RespostaAnalisar } from "@/lib/schemas";
 import { normalizarExtracao, rebaixarPorQualidadeOCR, LIMIAR_CONFIANCA } from "./extract";
 import { ingerir } from "./ingest";
 import { ErroOCRIlegivel, ErroOCRTempo, extrairTexto, type ResultadoOCR } from "./ocr";
-import { redigir } from "./redact";
+import { desmascarar, redigir, type ResultadoRedacao } from "./redact";
 import { alertasDeRegras, validarCampos } from "./validate";
 
 export interface OpcoesAnalise {
@@ -15,6 +16,8 @@ export interface OpcoesAnalise {
   combinado?: boolean;
   /** Fim do orçamento de tempo do documento (epoch ms). O cliente LLM recebe o mesmo prazo. */
   prazoFinal?: number;
+  /** Redator de PII (padrão: redigir). Injetável para testar o caminho fail-closed. */
+  redator?: (texto: string) => ResultadoRedacao;
 }
 
 /** Diagnóstico para o eval. NUNCA vai para log nem para o cliente. */
@@ -76,10 +79,21 @@ export async function analisarDocumento(
 
   // 3. redação de PII (antes de qualquer chamada externa)
   diag.etapaFinal = "redact";
-  const red = redigir(ocr.texto);
+  const red = (opcoes.redator ?? redigir)(ocr.texto);
   const total = Object.values(red.contagem).reduce((a, b) => a + (b ?? 0), 0);
   logEvento("redact", "concluido", { mascarados: total });
   diag.textoEnviado = red.texto;
+  if (!red.seguro) {
+    // FAIL-CLOSED: redação com erro, texto grande demais ou dado pessoal residual => só regras locais
+    logEvento("redact", `inseguro_${red.motivo}`, { residuos: red.residuos.length });
+  }
+  // classificação/extração: provedor (texto mascarado) ou regras locais (quando a redação não é segura)
+  const viaLLM = {
+    classificarEExtrair: () => (red.seguro ? llm.classificarEExtrair(red.texto) : Promise.resolve(regrasLocais.classificarEExtrair(red.texto))),
+    classificar: () => (red.seguro ? llm.classificar(red.texto) : Promise.resolve(regrasLocais.classificar(red.texto))),
+    extrair: () => (red.seguro ? llm.extrair(red.texto) : Promise.resolve(regrasLocais.extrair(red.texto))),
+  };
+  const motivoFallback = () => (red.seguro ? (llm.fallback?.() ?? null) : "privacidade");
 
   // 4. classify (pré-checagem determinística de legibilidade, sem gastar cota)
   diag.etapaFinal = "classify";
@@ -94,17 +108,17 @@ export async function analisarDocumento(
   let extraido: ExtracaoLLM | null = null;
   try {
     if (combinado) {
-      const r = await llm.classificarEExtrair(red.texto);
+      const r = await viaLLM.classificarEExtrair();
       cls = { tipo: r.tipo, motivo: r.motivo };
       extraido = r.campos;
     } else {
-      cls = await llm.classificar(red.texto);
+      cls = await viaLLM.classificar();
     }
   } catch (e) {
     return { resposta: erroLLM(e, "classify"), diag };
   }
   diag.classificacao = cls;
-  diag.fallback = llm.fallback?.() ?? null;
+  diag.fallback = motivoFallback();
   if (cls.tipo === "ilegivel") return { resposta: respostaIlegivel(), diag };
   if (cls.tipo === "outro") {
     logEvento("classify", "nao_suportado");
@@ -124,7 +138,7 @@ export async function analisarDocumento(
   let campos: CamposNormalizados;
   try {
     // na chamada combinada o modelo pode ter deixado "campos" vazio: aí pede só a extração
-    const ex = extraido ?? (await llm.extrair(red.texto));
+    const ex = extraido ?? (await viaLLM.extrair());
     campos = normalizarExtracao(ex, red.texto);
     campos = rebaixarPorQualidadeOCR(campos, {
       confianca: ocr.confianca,
@@ -155,7 +169,13 @@ export async function analisarDocumento(
   const pendentes = Object.values(campos).filter((c) => c.status !== "ok").length;
   logEvento("validate", "concluido", { pendentes, alertas: alertas.length, ms: Date.now() - t0 });
   diag.etapaFinal = "ok";
-  diag.fallback = llm.fallback?.() ?? null;
+  diag.fallback = motivoFallback();
+  // valores reais para o próprio usuário conferir (os tokens só existem para o provedor)
+  for (const nome of ["orgao_autuador", "descricao", "local"] as const) {
+    const c = campos[nome];
+    if (c.valor) c.valor = desmascarar(c.valor, red.mapa);
+    if (c.original) c.original = desmascarar(c.original, red.mapa);
+  }
   return {
     resposta: { ok: true, campos, alertas, tipo: cls.tipo, aviso_llm: avisoDeFallback(diag.fallback) },
     diag,

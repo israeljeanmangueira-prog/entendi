@@ -23,7 +23,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3663,
+      "ms": 4140,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -116,7 +116,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 2900,
+      "ms": 2398,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -209,7 +209,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 22960,
+      "ms": 26324,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -302,7 +302,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 2286,
+      "ms": 2438,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -395,7 +395,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 4550,
+      "ms": 6234,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -581,7 +581,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 8486,
+      "ms": 12017,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -674,7 +674,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3710,
+      "ms": 4890,
       "campos": {
         "orgao_autuador": {
           "esperado": "PRF",
@@ -767,7 +767,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 4042,
+      "ms": 3667,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -860,7 +860,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 2362,
+      "ms": 2562,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -953,7 +953,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3106,
+      "ms": 3656,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -1046,7 +1046,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3777,
+      "ms": 4091,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -1139,7 +1139,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 5973,
+      "ms": 8203,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -1232,7 +1232,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 13,
+      "ms": 34,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -1325,7 +1325,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3499,
+      "ms": 3393,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -1418,7 +1418,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 2050,
+      "ms": 2318,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -1511,7 +1511,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 19,
+      "ms": 17,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -1604,7 +1604,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3323,
+      "ms": 3824,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -1697,7 +1697,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 4602,
+      "ms": 5322,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -1790,7 +1790,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 8,
+      "ms": 32,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -1883,7 +1883,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 2559,
+      "ms": 3134,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -1976,7 +1976,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3064,
+      "ms": 3879,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -2069,7 +2069,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3183,
+      "ms": 4188,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -2162,7 +2162,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3185,
+      "ms": 3450,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -2255,7 +2255,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 2815,
+      "ms": 3485,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -2348,7 +2348,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 2751,
+      "ms": 2546,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -2441,7 +2441,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3070,
+      "ms": 3466,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -2543,7 +2543,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3387,
+      "ms": 5108,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -2641,7 +2641,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3110,
+      "ms": 4409,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -2743,7 +2743,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 1892
+      "ms": 2661
     },
     {
       "id": "outro-02-crlv",
@@ -2764,7 +2764,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 2566
+      "ms": 4094
     },
     {
       "id": "outro-03-guia-ipva",
@@ -2785,7 +2785,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 15
+      "ms": 17
     },
     {
       "id": "outro-04-recibo-aluguel",
@@ -2806,7 +2806,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 1622
+      "ms": 2095
     },
     {
       "id": "outro-05-notificacao-extrajudicial",
@@ -2827,7 +2827,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 1871
+      "ms": 3372
     },
     {
       "id": "na-30",
@@ -2848,7 +2848,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3481
+      "ms": 8829
     },
     {
       "id": "na-31",
@@ -2869,7 +2869,7 @@
         "tokens_entrada": 0,
         "tokens_saida": 0
       },
-      "ms": 3720
+      "ms": 4265
     }
   ]
 }

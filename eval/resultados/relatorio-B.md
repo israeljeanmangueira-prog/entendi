@@ -43,7 +43,7 @@ Acurácia conta como erro quando o pipeline recusou o documento. **Erro silencio
 - Chamadas ao LLM por documento: 0.00 (análise 0.00 + explicação 0.00)
 - Novas tentativas (429/5xx/timeout): 0
 - Erros do LLM: nenhum
-- Tempo médio por caso: 3.4 s (inclui OCR e espera do limitador)
+- Tempo médio por caso: 4.3 s (inclui OCR e espera do limitador)
 
 ## Casos
 

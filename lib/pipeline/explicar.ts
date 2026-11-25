@@ -1,7 +1,7 @@
 import { formatarBR } from "@/lib/calendar/datas";
 import { carregarBase, recuperarParaExplicacao, type Base, type EntradaBase } from "@/lib/knowledge/base";
 import { avisoDeFallback, type ClienteLLM, type MotivoFallback } from "@/lib/llm";
-import { criarClienteHeuristico } from "@/lib/llm/heuristico";
+import { explicarLocal } from "@/lib/llm/heuristico";
 import { logEvento } from "@/lib/log";
 import type { Afirmacao, CamposConfirmados, Explicacao, FonteUsada, RespostaExplicar } from "@/lib/schemas";
 import { calcularPrazos } from "./deadlines";
@@ -49,16 +49,32 @@ export async function explicarCaso(
   };
   // Os campos confirmados vêm do NAVEGADOR: o usuário pode ter digitado qualquer coisa ao corrigi-los
   // (nome, CPF, endereço). Mascara tudo de novo antes de qualquer envio ao LLM.
-  const caso: Record<string, MaskedText | null> = Object.fromEntries(
-    Object.entries(casoBruto).map(([k, v]) => [k, v ? redigir(v).texto : null]),
-  );
+  // fail-closed: se algum campo não puder ser mascarado com segurança, nada vai ao provedor
+  const caso: Record<string, MaskedText | null> = {};
+  let privacidade = false;
+  for (const [k, v] of Object.entries(casoBruto)) {
+    if (!v) {
+      caso[k] = null;
+      continue;
+    }
+    const r = redigir(v);
+    if (r.seguro) caso[k] = r.texto;
+    else {
+      privacidade = true;
+      caso[k] = null;
+    }
+  }
   const numerosDoCaso = numerosDe(Object.values(caso).filter(Boolean).join(" "));
   const trechos = recuperadas.map((e) => ({ id: e.id, titulo: e.titulo, texto: e.texto }));
 
   let explicacao: Explicacao;
   let rejeicoes: Rejeicao[] = [];
   let fallback: MotivoFallback | null = null;
-  try {
+  if (privacidade) {
+    fallback = "privacidade";
+    logEvento("explain", "privacidade_usando_textos_da_base");
+    explicacao = verificarExplicacao(explicarLocal(casoBruto.tipo_documento, trechos), recuperadas, numerosDoCaso).explicacao;
+  } else try {
     const r1 = verificarExplicacao(await llm.explicar({ caso, trechos }), recuperadas, numerosDoCaso);
     explicacao = r1.explicacao;
     rejeicoes = r1.rejeicoes;
@@ -77,8 +93,7 @@ export async function explicarCaso(
   } catch {
     fallback = "indisponivel";
     logEvento("explain", "erro_llm_usando_textos_da_base");
-    const h = criarClienteHeuristico();
-    const r = verificarExplicacao(await h.explicar({ caso, trechos }), recuperadas, numerosDoCaso);
+    const r = verificarExplicacao(explicarLocal(casoBruto.tipo_documento, trechos), recuperadas, numerosDoCaso);
     explicacao = r.explicacao;
   }
   logEvento("verify", "concluido", { omitidas: rejeicoes.length });
