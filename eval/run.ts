@@ -18,8 +18,9 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { carregarBase } from "@/lib/knowledge/base";
-import { AVISO_PLANO_GRATUITO, lerConfigGemini } from "@/lib/llm/config";
-import { criarClienteGemini, transporteSdk } from "@/lib/llm/gemini";
+import { AVISO_MODO_TESTE, chaveDoProvedor, lerConfig } from "@/lib/config";
+import { clienteMulta } from "@/lib/llm/clienteMulta";
+import { criarProvedor, novoCompartilhado, transporteDe, type LLMProvider } from "@/lib/providers";
 import { criarClienteHeuristico } from "@/lib/llm/heuristico";
 import { ErroLLM, type ClienteLLM } from "@/lib/llm/tipos";
 import { ContadorUso } from "@/lib/llm/uso";
@@ -91,7 +92,7 @@ interface ResultadoCaso {
   explicacao?: { aceitas: number; omitidas: number; motivos: string[]; via_templates: boolean };
   /** erros do LLM neste caso (códigos fixos, sem conteúdo) */
   erros_llm: string[];
-  chamadas: { analisar: number; explicar: number; cache: number; novas_tentativas: number };
+  chamadas: { analisar: number; explicar: number; cache: number; novas_tentativas: number; tokens_entrada?: number; tokens_saida?: number };
   ms: number;
 }
 
@@ -132,27 +133,30 @@ async function rodar() {
   const lista = (arg("casos") ?? arg("caso"))?.split(",").map((s) => s.trim()).filter(Boolean);
   const filtro = lista ? (lista.length === 1 ? lista[0] : `lista${lista.length}`) : undefined;
   // o modelo entra no nome: rodadas com modelos diferentes não se sobrescrevem
-  const cfgModelos = lerConfigGemini();
-  const modelos = cfgModelos.GEMINI_MODEL_EXPLAIN && cfgModelos.GEMINI_MODEL_EXPLAIN !== cfgModelos.GEMINI_MODEL_EXTRACT
-    ? `${cfgModelos.GEMINI_MODEL_EXTRACT}+${cfgModelos.GEMINI_MODEL_EXPLAIN}`
-    : (cfgModelos.GEMINI_MODEL_EXTRACT ?? "sem-modelo");
+  const cfgModelos = lerConfig();
+  const modelos = cfgModelos.LLM_MODEL_EXPLAIN && cfgModelos.LLM_MODEL_EXPLAIN !== cfgModelos.LLM_MODEL_EXTRACT
+    ? `${cfgModelos.LLM_MODEL_EXTRACT}+${cfgModelos.LLM_MODEL_EXPLAIN}`
+    : (cfgModelos.LLM_MODEL_EXTRACT ?? "sem-modelo");
   const variante = varA ? `A-${combinado ? "combinado" : "separado"}-${modelos.replace(/[^a-z0-9.+-]/gi, "_")}` : "B";
   const uso = new ContadorUso();
   const erros: string[] = [];
 
   let base_llm: ClienteLLM;
+  let prov: LLMProvider | null = null;
   if (varA) {
-    const cfg = lerConfigGemini();
-    if (!cfg.GEMINI_API_KEY || !cfg.GEMINI_MODEL_EXTRACT) {
-      console.error("Variante A precisa de GEMINI_API_KEY e GEMINI_MODEL_EXTRACT no .env.local (veja o README).");
+    const cfg = lerConfig();
+    if (cfg.LLM_PROVIDER === "none" || !chaveDoProvedor(cfg) || !cfg.LLM_MODEL_EXTRACT) {
+      console.error("Variante A precisa de LLM_PROVIDER (gemini|anthropic), a chave do provedor e LLM_MODEL_EXTRACT no .env.local (veja o README).");
       process.exit(2);
     }
-    if (cfg.GEMINI_TIER === "free") console.warn(`${AVISO_PLANO_GRATUITO}\n`);
-    // no eval, esperar a vaga do limitador é melhor que cair no fallback
+    if (cfg.LLM_ENV === "test") console.warn(`${AVISO_MODO_TESTE}
+`);
     // no eval: esperar a vaga do limitador e insistir mais em 503 (sobrecarga) é melhor que cair no fallback
-    const cfgEval = { ...cfg, GEMINI_ESPERA_MAXIMA_MS: 10 * 60_000, GEMINI_MAX_TENTATIVAS: Math.max(cfg.GEMINI_MAX_TENTATIVAS, 6), GEMINI_CIRCUITO_FALHAS: 12 };
-    base_llm = criarClienteGemini({ cfg: cfgEval, transporte: transporteSdk(cfg.GEMINI_API_KEY), uso });
-    console.log(`Variante ${variante}: ${base_llm.nome} | limites locais ${cfg.GEMINI_RPM}/min, ${cfg.GEMINI_RPD}/dia\n`);
+    const cfgEval = { ...cfg, LLM_MAX_WAIT_MS: 10 * 60_000, LLM_MAX_ATTEMPTS: Math.max(cfg.LLM_MAX_ATTEMPTS, 6), LLM_CIRCUIT_FAILURES: 12 };
+    prov = criarProvedor({ cfg: cfgEval, transporte: transporteDe(cfgEval), compartilhado: novoCompartilhado(cfgEval), usoGlobal: uso });
+    base_llm = clienteMulta(prov);
+    console.log(`Variante ${variante}: ${cfg.LLM_PROVIDER}:${modelos} | limites locais ${cfg.LLM_RATE_LIMIT_RPM}/min, ${cfg.LLM_DAILY_BUDGET}/dia
+`);
   } else {
     base_llm = criarClienteHeuristico();
   }
@@ -173,14 +177,17 @@ async function rodar() {
   let parouPorCota = false;
 
   let tentativaCaso = 1;
-  let u0 = { ch: 0, ca: 0, nt: 0 };
+  let u0 = { ch: 0, ca: 0, nt: 0, te: 0, ts: 0 };
   for (let idx = 0; idx < casos.length; idx++) {
     const caso = casos[idx];
     if (exec.resultados[caso.id]) continue;
     const t0 = Date.now();
     erros.length = 0;
     // nas repetições do mesmo caso, as chamadas continuam contando a partir da 1ª tentativa
-    if (tentativaCaso === 1) u0 = { ch: uso.total("chamada"), ca: uso.total("cache"), nt: uso.total("nova_tentativa") };
+    if (tentativaCaso === 1) {
+      const t = prov?.usage();
+      u0 = { ch: uso.total("chamada"), ca: uso.total("cache"), nt: uso.total("nova_tentativa"), te: t?.tokensEntrada ?? 0, ts: t?.tokensSaida ?? 0 };
+    }
     const bytes = new Uint8Array(readFileSync(path.join(DIR, "casos", caso.arquivo)));
     const { resposta, diag } = await analisarDocumento(bytes, llm, gab.hoje, { base, combinado });
     const antesExplicar = uso.total("chamada");
@@ -197,7 +204,7 @@ async function rodar() {
       ocr_confianca: diag.ocr ? Math.round(diag.ocr.confianca * 100) / 100 : null,
       vazamentos: diag.textoEnviado ? vazamentos(diag.textoEnviado, caso.pii) : [],
       erros_llm: [],
-      chamadas: { analisar: chAnalisar, explicar: 0, cache: 0, novas_tentativas: 0 },
+      chamadas: { analisar: chAnalisar, explicar: 0, cache: 0, novas_tentativas: 0, tokens_entrada: 0, tokens_saida: 0 },
       ms: 0,
     };
     if (resposta.ok && caso.campos) {
@@ -224,6 +231,8 @@ async function rodar() {
     r.chamadas.explicar = uso.total("chamada") - antesExplicar;
     r.chamadas.cache = uso.total("cache") - u0.ca;
     r.chamadas.novas_tentativas = uso.total("nova_tentativa") - u0.nt;
+    r.chamadas.tokens_entrada = (prov?.usage().tokensEntrada ?? 0) - u0.te;
+    r.chamadas.tokens_saida = (prov?.usage().tokensSaida ?? 0) - u0.ts;
     r.erros_llm = [...erros];
     r.ms = Date.now() - t0;
 

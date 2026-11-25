@@ -5,6 +5,7 @@ import { criarClienteHeuristico } from "@/lib/llm/heuristico";
 import { logEvento } from "@/lib/log";
 import type { Afirmacao, CamposConfirmados, Explicacao, FonteUsada, RespostaExplicar } from "@/lib/schemas";
 import { calcularPrazos } from "./deadlines";
+import type { MaskedText } from "@/lib/providers/tipos";
 import { redigir } from "./redact";
 import { alertasDeRegras } from "./validate";
 import { formatarReais } from "./validadores";
@@ -31,7 +32,7 @@ export async function explicarCaso(
   const recuperadas = recuperarParaExplicacao(base, c.tipo_documento, c.codigo_infracao);
 
   const p = prazos[0];
-  const caso: Record<string, string | null> = {
+  const casoBruto: Record<string, string | null> = {
     hoje: formatarBR(hoje),
     tipo_documento: c.tipo_documento === "autuacao" ? "notificação de autuação" : "notificação de penalidade",
     orgao_autuador: c.orgao_autuador,
@@ -48,10 +49,9 @@ export async function explicarCaso(
   };
   // Os campos confirmados vêm do NAVEGADOR: o usuário pode ter digitado qualquer coisa ao corrigi-los
   // (nome, CPF, endereço). Mascara tudo de novo antes de qualquer envio ao LLM.
-  for (const k of Object.keys(caso)) {
-    const v = caso[k];
-    if (v) caso[k] = redigir(v).texto;
-  }
+  const caso: Record<string, MaskedText | null> = Object.fromEntries(
+    Object.entries(casoBruto).map(([k, v]) => [k, v ? redigir(v).texto : null]),
+  );
   const numerosDoCaso = numerosDe(Object.values(caso).filter(Boolean).join(" "));
   const trechos = recuperadas.map((e) => ({ id: e.id, titulo: e.titulo, texto: e.texto }));
 

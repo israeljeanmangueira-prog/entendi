@@ -1,3 +1,4 @@
+import type { MaskedText } from "@/lib/providers/tipos";
 import { cnhValida, cnpjValido, cpfValido, renavamValido } from "./validadores";
 
 /**
@@ -31,7 +32,8 @@ export type TipoPII =
   | "PROCESSO";
 
 export interface ResultadoRedacao {
-  texto: string;
+  /** Único lugar do código que produz MaskedText (o tipo exigido por toda chamada a provedor de LLM). */
+  texto: MaskedText;
   contagem: Partial<Record<TipoPII, number>>;
 }
 
@@ -185,7 +187,7 @@ export function redigir(texto: string): ResultadoRedacao {
     return "NUMERO";
   });
 
-  return { texto: t, contagem };
+  return { texto: t as MaskedText, contagem };
 }
 
 /** Palavras que aparecem em títulos, órgãos e endereços: uma linha com qualquer uma delas não é nome de pessoa. */

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { hojeBrasil } from "@/lib/calendar/datas";
+import { config } from "@/lib/config";
 import { obterClienteLLM } from "@/lib/llm";
 import { logEvento } from "@/lib/log";
 import { explicarCaso } from "@/lib/pipeline/explicar";
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
     return json(400, { ok: false, motivo: "entrada_invalida", mensagem: "Alguns dados confirmados estão em formato inválido. Revise e tente de novo." });
   }
   try {
-    const { resposta } = await explicarCaso(p.data, obterClienteLLM(), hojeBrasil());
+    const { resposta } = await explicarCaso(p.data, obterClienteLLM(t0 + config().DOC_TIME_BUDGET_MS), hojeBrasil());
     logEvento("api", "explicar_fim", { ok: resposta.ok, ms: Date.now() - t0 });
     return json(200, resposta);
   } catch {

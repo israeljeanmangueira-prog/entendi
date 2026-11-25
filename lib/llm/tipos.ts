@@ -1,3 +1,4 @@
+import type { MaskedText, UsageSnapshot } from "@/lib/providers/tipos";
 import type { ClassificacaoLLM, ClassificarExtrairLLM, ExplicacaoLLM, ExtracaoLLM } from "@/lib/schemas";
 
 export interface TrechoParaExplicar {
@@ -8,7 +9,7 @@ export interface TrechoParaExplicar {
 
 export interface EntradaExplicar {
   /** Dados do caso SEM PII (já confirmados pelo usuário) e resultados calculados em código. */
-  caso: Record<string, string | null>;
+  caso: Record<string, MaskedText | null>;
   trechos: TrechoParaExplicar[];
   /** Na segunda tentativa, os problemas encontrados pelo verificador. */
   feedback?: string;
@@ -18,7 +19,7 @@ export interface EntradaExplicar {
 export type OrigemLLM = "gemini" | "heuristico";
 
 /** Por que o substituto determinístico foi usado. */
-export type MotivoFallback = "cota_esgotada" | "indisponivel" | "configuracao" | "saida_invalida";
+export type MotivoFallback = "cota_esgotada" | "indisponivel" | "configuracao" | "saida_invalida" | "tempo_esgotado";
 
 /**
  * Tudo que o pipeline pede a um modelo de linguagem. Recebe SEMPRE texto já mascarado.
@@ -26,13 +27,15 @@ export type MotivoFallback = "cota_esgotada" | "indisponivel" | "configuracao" |
  */
 export interface ClienteLLM {
   nome: string;
-  classificar(textoMascarado: string): Promise<ClassificacaoLLM>;
-  extrair(textoMascarado: string): Promise<ExtracaoLLM>;
+  classificar(textoMascarado: MaskedText): Promise<ClassificacaoLLM>;
+  extrair(textoMascarado: MaskedText): Promise<ExtracaoLLM>;
   /** Uma chamada só para classificar e extrair (economiza cota). */
-  classificarEExtrair(textoMascarado: string): Promise<ClassificarExtrairLLM>;
+  classificarEExtrair(textoMascarado: MaskedText): Promise<ClassificarExtrairLLM>;
   explicar(entrada: EntradaExplicar): Promise<ExplicacaoLLM>;
   /** Se alguma resposta desta requisição veio do substituto determinístico, e por quê. */
   fallback?(): MotivoFallback | null;
+  /** Chamadas e tokens desta requisição (quando há provedor de LLM por trás). */
+  uso?(): UsageSnapshot;
 }
 
 export type CodigoErroLLM =
@@ -45,7 +48,9 @@ export type CodigoErroLLM =
   /** limite por minuto: esperar mais do que o permitido nesta requisição */
   | "limite_taxa"
   /** 5xx/timeout depois das novas tentativas, ou circuito aberto */
-  | "indisponivel";
+  | "indisponivel"
+  /** o orçamento de tempo do documento (DOC_TIME_BUDGET_MS) acabou */
+  | "tempo_esgotado";
 
 export class ErroLLM extends Error {
   constructor(

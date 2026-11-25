@@ -19,9 +19,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2202,
+      "ms": 2709,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -110,9 +112,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 1304,
+      "ms": 1214,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -201,9 +205,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 19332,
+      "ms": 22796,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -292,9 +298,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 1121,
+      "ms": 1538,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -383,9 +391,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 5303,
+      "ms": 4465,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -474,9 +484,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 107,
+      "ms": 129,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -565,9 +577,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 7675,
+      "ms": 12972,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -656,9 +670,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2220,
+      "ms": 5998,
       "campos": {
         "orgao_autuador": {
           "esperado": "PRF",
@@ -747,9 +763,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2330,
+      "ms": 4053,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -838,9 +856,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 1781,
+      "ms": 3170,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -929,9 +949,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2296,
+      "ms": 3967,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -1020,9 +1042,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2463,
+      "ms": 3932,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -1111,9 +1135,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 5783,
+      "ms": 12120,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -1202,9 +1228,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 9,
+      "ms": 36,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -1293,9 +1321,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 1837,
+      "ms": 3223,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -1384,9 +1414,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 1445,
+      "ms": 2914,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -1475,9 +1507,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 10,
+      "ms": 20,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -1566,9 +1600,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2251,
+      "ms": 3468,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -1657,9 +1693,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 5060,
+      "ms": 9839,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -1748,9 +1786,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 11,
+      "ms": 44,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -1839,9 +1879,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2779,
+      "ms": 3274,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -1930,9 +1972,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2106,
+      "ms": 3977,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -2021,9 +2065,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2352,
+      "ms": 4762,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -2112,9 +2158,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 1697,
+      "ms": 3547,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -2203,9 +2251,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 1704,
+      "ms": 3383,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -2294,9 +2344,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2116,
+      "ms": 3181,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -2385,9 +2437,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2168,
+      "ms": 3061,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -2485,9 +2539,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2478,
+      "ms": 1445,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -2581,9 +2637,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2420,
+      "ms": 1390,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -2681,9 +2739,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 1150
+      "ms": 704
     },
     {
       "id": "outro-02-crlv",
@@ -2700,9 +2760,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 2605
+      "ms": 1644
     },
     {
       "id": "outro-03-guia-ipva",
@@ -2719,9 +2781,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 25
+      "ms": 13
     },
     {
       "id": "outro-04-recibo-aluguel",
@@ -2738,9 +2802,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 1068
+      "ms": 647
     },
     {
       "id": "outro-05-notificacao-extrajudicial",
@@ -2757,9 +2823,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 1171
+      "ms": 742
     },
     {
       "id": "na-30",
@@ -2776,9 +2844,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 45847
+      "ms": 45434
     },
     {
       "id": "na-31",
@@ -2795,9 +2865,11 @@
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0
       },
-      "ms": 46482
+      "ms": 46665
     }
   ]
 }

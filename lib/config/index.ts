@@ -33,6 +33,14 @@ export const EsquemaConfig = z.object({
   LLM_MODEL_EXPLAIN: texto,
   GEMINI_API_KEY: texto,
   ANTHROPIC_API_KEY: texto,
+  /** Esforço do modelo (Anthropic) para classificar/extrair e para explicar. */
+  ANTHROPIC_EFFORT: z.enum(["low", "medium", "high", "xhigh", "max"]).default("low"),
+  ANTHROPIC_EFFORT_EXPLAIN: z.enum(["low", "medium", "high", "xhigh", "max"]).default("medium"),
+  /**
+   * Fallback de recusa no servidor da Anthropic (refaz no mesmo provedor com outro modelo).
+   * "default" = a Anthropic escolhe; "off" = desligado. Modelos sem suporte (ex.: Haiku 5.5): use off.
+   */
+  ANTHROPIC_REFUSAL_FALLBACK: z.enum(["default", "off"]).default("default"),
 
   /** Limites que o app se impõe, por modelo (classificação/extração). */
   LLM_RATE_LIMIT_RPM: inteiro(5),

@@ -18,6 +18,8 @@ export function comFallback(principal: ClienteLLM, reserva: ClienteLLM, uso: Con
         return "cota_esgotada";
       case "configuracao":
         return "configuracao";
+      case "tempo_esgotado":
+        return "tempo_esgotado";
       case "saida_invalida":
       case "recusa":
         return "saida_invalida";
@@ -48,6 +50,7 @@ export function comFallback(principal: ClienteLLM, reserva: ClienteLLM, uso: Con
     classificarEExtrair: envolver("classificar_extrair", principal.classificarEExtrair, reserva.classificarEExtrair),
     explicar: envolver("explicar", principal.explicar, reserva.explicar),
     fallback: () => motivo,
+    uso: principal.uso,
   };
 }
 
@@ -56,6 +59,8 @@ export function avisoDeFallback(m: MotivoFallback | null | undefined): string | 
   switch (m) {
     case "cota_esgotada":
       return "O limite diário de uso do assistente de linguagem acabou. Usamos um modo mais simples, baseado em regras: confira os campos com mais atenção. O limite volta amanhã.";
+    case "tempo_esgotado":
+      return "O assistente de linguagem demorou demais para responder. Para não fazer você esperar, usamos um modo mais simples, baseado em regras: confira os campos com mais atenção.";
     case "indisponivel":
       return "O assistente de linguagem não respondeu agora. Usamos um modo mais simples, baseado em regras: confira os campos com mais atenção.";
     case "configuracao":

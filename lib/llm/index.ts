@@ -1,19 +1,20 @@
 import { config } from "@/lib/config";
+import { provedorDaRequisicao } from "@/lib/providers";
+import { clienteMulta } from "./clienteMulta";
 import { comFallback } from "./comFallback";
-import { clienteGeminiDoProcesso } from "./gemini";
 import { criarClienteHeuristico } from "./heuristico";
 import type { ClienteLLM } from "./tipos";
 
 /**
  * Cliente para UMA requisição.
- * LLM_PROVIDER=gemini (padrão): Gemini com fallback determinístico.
+ * LLM_PROVIDER=gemini | anthropic: provedor com fallback determinístico (regex/templates).
  * LLM_PROVIDER=none (antigo "heuristico"): só regex/templates, sem rede.
- * LLM_PROVIDER=anthropic: ainda não ligado nesta etapa; usa o modo de regras.
+ * `prazoFinal`: fim do orçamento de tempo do documento (epoch ms).
  */
-export function obterClienteLLM(): ClienteLLM {
-  const p = config().LLM_PROVIDER;
+export function obterClienteLLM(prazoFinal?: number): ClienteLLM {
   const heuristico = criarClienteHeuristico();
-  return p === "gemini" ? comFallback(clienteGeminiDoProcesso(), heuristico) : heuristico;
+  if (config().LLM_PROVIDER === "none") return heuristico;
+  return comFallback(clienteMulta(provedorDaRequisicao(), prazoFinal), heuristico);
 }
 
 export { avisoDeFallback } from "./comFallback";

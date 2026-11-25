@@ -1,6 +1,6 @@
 import { carregarBase, type Base } from "@/lib/knowledge/base";
 import { avisoDeFallback, ErroLLM, type ClienteLLM, type MotivoFallback } from "@/lib/llm";
-import { lerConfigGemini } from "@/lib/llm/config";
+import { config } from "@/lib/config";
 import { logEvento } from "@/lib/log";
 import type { CamposConfirmados, CamposNormalizados, ClassificacaoLLM, ExtracaoLLM, RespostaAnalisar } from "@/lib/schemas";
 import { normalizarExtracao, rebaixarPorQualidadeOCR, LIMIAR_CONFIANCA } from "./extract";
@@ -11,8 +11,10 @@ import { alertasDeRegras, validarCampos } from "./validate";
 
 export interface OpcoesAnalise {
   base?: Base;
-  /** Classificar e extrair numa chamada só (padrão: GEMINI_CLASSIFICAR_E_EXTRAIR_JUNTOS). */
+  /** Classificar e extrair numa chamada só (padrão: LLM_CLASSIFY_AND_EXTRACT_TOGETHER). */
   combinado?: boolean;
+  /** Fim do orçamento de tempo do documento (epoch ms). O cliente LLM recebe o mesmo prazo. */
+  prazoFinal?: number;
 }
 
 /** Diagnóstico para o eval. NUNCA vai para log nem para o cliente. */
@@ -81,7 +83,7 @@ export async function analisarDocumento(
     logEvento("classify", "ilegivel_pre_checagem", { letras });
     return { resposta: respostaIlegivel(), diag };
   }
-  const combinado = opcoes.combinado ?? lerConfigGemini().GEMINI_CLASSIFICAR_E_EXTRAIR_JUNTOS;
+  const combinado = opcoes.combinado ?? config().LLM_CLASSIFY_AND_EXTRACT_TOGETHER;
   let cls: ClassificacaoLLM;
   let extraido: ExtracaoLLM | null = null;
   try {
