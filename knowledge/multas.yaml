@@ -78,7 +78,7 @@
     prazo máximo de trinta dias, não for expedida a notificação da autuação."
   fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
   data_verificacao: 2026-11-13
-  status: verificado
+  status: a_verificar  # rebaixado em 2026-11-25 (auditoria): dúvida sobre a contagem do prazo
   revisao_humana: pendente
   aplica_a: { tipo_documento: [autuacao], codigos_infracao: [] }
   dados: { dias_maximos: 30 }
@@ -258,7 +258,7 @@
     trinta dias" [...]
   fonte: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
   data_verificacao: 2026-11-13
-  status: verificado
+  status: a_verificar  # rebaixado em 2026-11-25 (auditoria): dúvida sobre a contagem do prazo
   revisao_humana: pendente
   aplica_a: { tipo_documento: [penalidade], codigos_infracao: [] }
   todo: >-

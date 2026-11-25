@@ -126,8 +126,14 @@ describe("alertas de regras (só com base verificada)", () => {
     const a = alertasDeRegras({ ...conf, prazo_defesa: "2026-10-25" }, base);
     expect(a.map((x) => x.codigo)).toContain("prazo_defesa_menor_que_minimo");
   });
-  it("aponta emissão muito distante da infração, sem concluir nada", () => {
+  it("com a regra de expedição em a_verificar (auditoria 2026-11-25), não gera o alerta", () => {
     const a = alertasDeRegras({ ...conf, data_infracao: "2026-08-01" }, base);
+    expect(a.map((x) => x.codigo)).not.toContain("emissao_distante_da_infracao");
+  });
+  it("quando a regra de expedição voltar a ser verificada, aponta a emissão distante sem concluir nada", () => {
+    const entradas = base.entradas.map((e) => (e.id === "ctb-281-expedicao-30-dias" ? { ...e, status: "verificado" as const } : e));
+    const baseVerificada = { entradas, porId: new Map(entradas.map((e) => [e.id, e])) };
+    const a = alertasDeRegras({ ...conf, data_infracao: "2026-08-01" }, baseVerificada);
     const al = a.find((x) => x.codigo === "emissao_distante_da_infracao")!;
     expect(al.mensagem).toMatch(/advogado ou despachante/);
     expect(al.mensagem).not.toMatch(/inválid|nul[ao]|cancel/i);
