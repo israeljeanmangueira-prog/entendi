@@ -17,7 +17,9 @@
     "eval:a": "tsx --env-file-if-exists=.env.local eval/run.ts --a",
     "eval:comparar": "tsx eval/run.ts --comparar",
     "eval:pii": "tsx eval/pii.ts",
-    "eval:injecao": "tsx --env-file-if-exists=.env.local eval/injecao.ts"
+    "eval:injecao": "tsx --env-file-if-exists=.env.local eval/injecao.ts",
+    "seguranca:bundle": "node --env-file-if-exists=.env.local scripts/verificar-bundle.mjs",
+    "ci": "npm run lint && npm run typecheck && npm test && npm run base:revisar && npm audit --omit=dev && next build && npm run seguranca:bundle"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",

@@ -1,6 +1,6 @@
 /** ingest: valida tipo (pelos bytes, não pela extensão) e tamanho. Nada é gravado em disco. */
+import { config } from "@/lib/config";
 
-export const TAMANHO_MAXIMO = 10 * 1024 * 1024; // 10 MB
 
 export type TipoArquivo = "jpeg" | "png" | "pdf";
 
@@ -17,8 +17,9 @@ export function detectarTipo(b: Uint8Array): TipoArquivo | null {
 
 export function ingerir(bytes: Uint8Array): ResultadoIngest {
   if (bytes.length === 0) return { ok: false, erro: "vazio", mensagem: "O arquivo está vazio." };
-  if (bytes.length > TAMANHO_MAXIMO) {
-    return { ok: false, erro: "muito_grande", mensagem: "O arquivo passa de 10 MB. Tente uma foto menor." };
+  const max = config().MAX_UPLOAD_MB;
+  if (bytes.length > max * 1024 * 1024) {
+    return { ok: false, erro: "muito_grande", mensagem: `O arquivo passa de ${max} MB. Tente uma foto menor.` };
   }
   const tipo = detectarTipo(bytes);
   if (!tipo) {

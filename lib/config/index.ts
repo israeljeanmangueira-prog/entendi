@@ -65,6 +65,9 @@ export const EsquemaConfig = z.object({
   /** Teto de tempo para analisar UM documento (OCR + LLM). Estourou: modo de regras com aviso. */
   DOC_TIME_BUDGET_MS: inteiro(30_000),
   MAX_UPLOAD_MB: inteiro(10),
+  /** Rate limit por IP (requisições por minuto) nas rotas de API. */
+  RATE_LIMIT_ANALYZE_RPM: inteiro(10),
+  RATE_LIMIT_EXPLAIN_RPM: inteiro(30),
   MAX_PAGES: inteiro(4),
   /**
    * Confiança mínima da SONDAGEM rápida (OCR em OCR_PROBE_WIDTH px). Abaixo disso o app para cedo e pede

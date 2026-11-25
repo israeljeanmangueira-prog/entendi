@@ -4,26 +4,46 @@ import { config } from "@/lib/config";
 import { obterClienteLLM } from "@/lib/llm";
 import { logEvento } from "@/lib/log";
 import { analisarDocumento } from "@/lib/pipeline/analisar";
-import { TAMANHO_MAXIMO } from "@/lib/pipeline/ingest";
 import { DECLARACAO_TESTE, type RespostaAnalisar } from "@/lib/schemas";
+import { LimitePorIp, ipDoCliente, lerCorpoLimitado, origemPermitida } from "@/lib/seguranca/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const erro = (status: number, r: RespostaAnalisar) => NextResponse.json(r, { status, headers: { "Cache-Control": "no-store" } });
+const resposta = (status: number, r: RespostaAnalisar, extra: Record<string, string> = {}) =>
+  NextResponse.json(r, { status, headers: { "Cache-Control": "no-store", ...extra } });
+
+let limite: LimitePorIp | null = null;
 
 export async function POST(req: Request) {
   const t0 = Date.now();
-  const tamanho = Number(req.headers.get("content-length") ?? "0");
-  if (tamanho > TAMANHO_MAXIMO + 64 * 1024) {
-    return erro(413, { ok: false, motivo: "arquivo_invalido", mensagem: "O arquivo passa de 10 MB. Tente uma foto menor." });
+  const cfg = config();
+  if (!origemPermitida(req)) {
+    logEvento("api", "analisar_origem_recusada");
+    return resposta(403, { ok: false, motivo: "origem_invalida", mensagem: "Envio recusado." });
   }
+  limite ??= new LimitePorIp(cfg.RATE_LIMIT_ANALYZE_RPM);
+  const espera = limite.verificar(`analisar:${ipDoCliente(req)}`);
+  if (espera !== null) {
+    logEvento("api", "analisar_limite_ip");
+    return resposta(
+      429,
+      { ok: false, motivo: "limite_requisicoes", mensagem: "Muitos envios em pouco tempo. Espere um minuto e tente de novo." },
+      { "Retry-After": String(espera) },
+    );
+  }
+  const maxBytes = cfg.MAX_UPLOAD_MB * 1024 * 1024;
   try {
-    const form = await req.formData();
+    // corpo com teto REAL (não confia no Content-Length; vale também para envio chunked)
+    const corpo = await lerCorpoLimitado(req, maxBytes + 64 * 1024);
+    if (!corpo) {
+      return resposta(413, { ok: false, motivo: "arquivo_invalido", mensagem: `O arquivo passa de ${cfg.MAX_UPLOAD_MB} MB. Tente uma foto menor.` });
+    }
+    const form = await new Request(req.url, { method: "POST", headers: req.headers, body: new Blob([corpo as Uint8Array<ArrayBuffer>]) }).formData();
     // Modo de teste: só documentos declarados como fictícios ou autorizados (seção 5.5)
-    if (config().LLM_ENV === "test" && form.get("declaracao") !== DECLARACAO_TESTE) {
+    if (cfg.LLM_ENV === "test" && form.get("declaracao") !== DECLARACAO_TESTE) {
       logEvento("api", "analisar_sem_declaracao");
-      return erro(400, {
+      return resposta(400, {
         ok: false,
         motivo: "declaracao_obrigatoria",
         mensagem: "Este site está em modo de teste. Marque a caixa confirmando que o documento é fictício ou que você tem autorização para usá-lo.",
@@ -31,19 +51,19 @@ export async function POST(req: Request) {
     }
     const arquivo = form.get("arquivo");
     if (!(arquivo instanceof File)) {
-      return erro(400, { ok: false, motivo: "arquivo_invalido", mensagem: "Nenhum arquivo foi enviado." });
+      return resposta(400, { ok: false, motivo: "arquivo_invalido", mensagem: "Nenhum arquivo foi enviado." });
     }
     let bytes: Uint8Array | null = new Uint8Array(await arquivo.arrayBuffer());
     // orçamento de tempo do documento: conta desde a chegada da requisição (OCR + LLM)
-    const prazoFinal = t0 + config().DOC_TIME_BUDGET_MS;
-    const { resposta } = await analisarDocumento(bytes, obterClienteLLM(prazoFinal), hojeBrasil(), { prazoFinal });
+    const prazoFinal = t0 + cfg.DOC_TIME_BUDGET_MS;
+    const { resposta: r } = await analisarDocumento(bytes, obterClienteLLM(prazoFinal), hojeBrasil(), { prazoFinal });
     bytes = null; // descarta o documento (nada é gravado)
-    logEvento("api", "analisar_fim", { ok: resposta.ok, ms: Date.now() - t0 });
-    const status = resposta.ok ? 200 : resposta.motivo === "erro_interno" ? 502 : 422;
-    return NextResponse.json(resposta, { status, headers: { "Cache-Control": "no-store" } });
+    logEvento("api", "analisar_fim", { ok: r.ok, ms: Date.now() - t0 });
+    const status = r.ok ? 200 : r.motivo === "erro_interno" ? 502 : 422;
+    return resposta(status, r);
   } catch {
     // não registra a mensagem do erro: ela poderia conter trechos do documento
     logEvento("api", "analisar_excecao", { ms: Date.now() - t0 });
-    return erro(500, { ok: false, motivo: "erro_interno", mensagem: "Algo deu errado do nosso lado. Tente de novo." });
+    return resposta(500, { ok: false, motivo: "erro_interno", mensagem: "Algo deu errado do nosso lado. Tente de novo." });
   }
 }

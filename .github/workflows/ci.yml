@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Sem provedor de LLM na CI: o pipeline usa as regras locais; nenhuma chave é necessária.
+      LLM_PROVIDER: none
+      LLM_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Testes
+        run: npm test
+      - name: Base de conhecimento (verificações vencidas)
+        run: npm run base:revisar
+      - name: Auditoria de dependências (produção)
+        run: npm audit --omit=dev --audit-level=moderate
+      - name: Build
+        run: npx next build
+      - name: Nenhum segredo no código do navegador
+        run: npm run seguranca:bundle

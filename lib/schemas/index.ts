@@ -179,7 +179,11 @@ export type RespostaAnalisar =
       /** Aviso para a tela quando o modo de regras (sem Gemini) foi usado. */
       aviso_llm: string | null;
     }
-  | { ok: false; motivo: "nao_suportado" | "ilegivel" | "arquivo_invalido" | "erro_interno" | "declaracao_obrigatoria"; mensagem: string };
+  | {
+      ok: false;
+      motivo: "nao_suportado" | "ilegivel" | "arquivo_invalido" | "erro_interno" | "declaracao_obrigatoria" | "limite_requisicoes" | "origem_invalida";
+      mensagem: string;
+    };
 
 /** Valor do campo "declaracao" que o servidor exige no modo de teste (LLM_ENV=test). */
 export const DECLARACAO_TESTE = "sintetico_ou_autorizado";
@@ -201,4 +205,4 @@ export type RespostaExplicar =
       /** Aviso para a tela quando o modo de regras (sem Gemini) foi usado. */
       aviso_llm: string | null;
     }
-  | { ok: false; motivo: "entrada_invalida" | "erro_interno"; mensagem: string };
+  | { ok: false; motivo: "entrada_invalida" | "erro_interno" | "limite_requisicoes" | "origem_invalida"; mensagem: string };
