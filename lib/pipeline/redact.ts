@@ -25,7 +25,10 @@ export type TipoPII =
   | "TELEFONE"
   | "NOME"
   | "ENDERECO"
-  | "DADO_PESSOAL";
+  | "DADO_PESSOAL"
+  | "CHAVE_PIX"
+  | "CONTA_BANCARIA"
+  | "PROCESSO";
 
 export interface ResultadoRedacao {
   texto: string;
@@ -54,6 +57,18 @@ function tag(t: TipoPII) {
 export function redigir(texto: string): ResultadoRedacao {
   const contagem: Partial<Record<TipoPII, number>> = {};
   const inc = (t: TipoPII) => (contagem[t] = (contagem[t] ?? 0) + 1);
+
+  // 0) CPF/CNPJ quebrado em duas linhas pelo OCR ("529.982.\n247-25"): mascara as duas partes,
+  //    mantendo a quebra de linha (as linhas precisam continuar alinhadas com as confianças do OCR).
+  texto = texto.replace(/(\d[\d.\-/ ]*\d[.\-/]?)[ \t]*\r?\n[ \t]*(\d[\d.\-/]*\d)\b/g, (m, a: string, b: string) => {
+    const digitos = (a + b).replace(/\D/g, "").length;
+    if (digitos !== 11 && digitos !== 14) return m;
+    // não junta datas nem valores em linhas separadas
+    if (/^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/.test(a.trim()) || /^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/.test(b.trim())) return m;
+    const tipo: TipoPII = digitos === 11 ? "CPF" : "CNPJ";
+    inc(tipo);
+    return `${tag(tipo)}\n${tag(tipo)}`;
+  });
 
   // 1) rótulos, linha a linha
   const linhas = texto.split(/\r?\n/);
@@ -132,6 +147,18 @@ export function redigir(texto: string): ResultadoRedacao {
 
   // 2) padrões formatados
   subst(/[\w.+-]+@[\w-]+\.[\w.-]+/g, () => "EMAIL");
+  // chave Pix aleatória (UUID) e número de processo no padrão CNJ: antes da regra de dígitos longos,
+  // que só mascarava um pedaço deles
+  subst(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, () => "CHAVE_PIX");
+  subst(/\b\d{7}-?\d{2}\.?\d{4}\.?\d\.?\d{2}\.?\d{4}\b/g, () => "PROCESSO");
+  // agência e conta: o número que vem depois do rótulo
+  t = t.replace(
+    /\b(ag[eê]ncia|ag\.?|conta(?:\s+corrente)?|c\/c|cc)(\s*[:\-–]?\s*)(\d[\d.\-]{1,14}[\dxX])\b/gi,
+    (_m, rotulo: string, sep: string) => {
+      inc("CONTA_BANCARIA");
+      return `${rotulo}${sep}${tag("CONTA_BANCARIA")}`;
+    },
+  );
   subst(/\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/g, (m) => (cnpjValido(m) || /[./]/.test(m) ? "CNPJ" : null));
   subst(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g, () => "CPF"); // formatado: mascara mesmo com DV inválido
   // CPF lido com separadores trocados pelo OCR ("251 384.097:60", "807.121:140:0")
@@ -139,6 +166,8 @@ export function redigir(texto: string): ResultadoRedacao {
   subst(/(?:\(\d{2}\)\s?|\b\d{2}\s)9?\d{4}-\d{4}\b/g, () => "TELEFONE");
   subst(/\b\d{5}-\d{3}\b/g, () => "CEP");
   subst(/\b[A-Z]{3}[\s-]?\d[A-Z0-9]\d{2}\b/g, () => "PLACA");
+  // minúsculas/misturadas (OCR, digitação): sem espaço no meio, para não pegar "ano 2026"
+  subst(/\b[a-z]{3}-?\d[a-j0-9]\d{2}\b/gi, () => "PLACA");
 
   // 3) sequências longas de dígitos (com ou sem pontuação interna simples)
   subst(/\b\d(?:[\d.\s-]{7,16})\d\b/g, (m) => {

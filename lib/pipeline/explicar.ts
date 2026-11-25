@@ -5,6 +5,7 @@ import { criarClienteHeuristico } from "@/lib/llm/heuristico";
 import { logEvento } from "@/lib/log";
 import type { Afirmacao, CamposConfirmados, Explicacao, FonteUsada, RespostaExplicar } from "@/lib/schemas";
 import { calcularPrazos } from "./deadlines";
+import { redigir } from "./redact";
 import { alertasDeRegras } from "./validate";
 import { formatarReais } from "./validadores";
 import { numerosDe, verificarExplicacao, type Rejeicao } from "./verifyClaims";
@@ -45,6 +46,12 @@ export async function explicarCaso(
     dias_uteis_ate_a_data_limite: p?.dias_uteis_restantes != null ? String(p.dias_uteis_restantes) : null,
     ...Object.fromEntries(valores.map((v, i) => [`valor_calculado_${i + 1}`, `${v.nome}: ${formatarReais(v.valor_centavos)}`])),
   };
+  // Os campos confirmados vêm do NAVEGADOR: o usuário pode ter digitado qualquer coisa ao corrigi-los
+  // (nome, CPF, endereço). Mascara tudo de novo antes de qualquer envio ao LLM.
+  for (const k of Object.keys(caso)) {
+    const v = caso[k];
+    if (v) caso[k] = redigir(v).texto;
+  }
   const numerosDoCaso = numerosDe(Object.values(caso).filter(Boolean).join(" "));
   const trechos = recuperadas.map((e) => ({ id: e.id, titulo: e.titulo, texto: e.texto }));
 

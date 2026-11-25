@@ -47,8 +47,15 @@ function semAcento(s: string) {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
 
+/** Datas são conferidas INTEIRAS: senão "10/11/2026" passaria por ter 10, 11 e 2026 em outras datas do caso. */
+const RE_DATA = /\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})\b/g;
+const chaveData = (d: string, m: string, a: string) =>
+  `data:${d.padStart(2, "0")}/${m.padStart(2, "0")}/${a.length === 2 ? `20${a}` : a}`;
+
 export function numerosDe(texto: string): Set<string> {
-  return new Set((texto.match(RE_NUMERO) ?? []).flatMap((n) => [normNum(n), ...n.split(/[.,]/).map(normNum)]));
+  const datas = [...texto.matchAll(RE_DATA)].map((x) => chaveData(x[1], x[2], x[3]));
+  const numeros = (texto.match(RE_NUMERO) ?? []).flatMap((n) => [normNum(n), ...n.split(/[.,]/).map(normNum)]);
+  return new Set([...datas, ...numeros]);
 }
 
 export function verificarAfirmacao(
@@ -69,6 +76,10 @@ export function verificarAfirmacao(
 
   const fonteTexto = citadas.map((e) => `${e.titulo}\n${e.texto}\n${e.referencia ?? ""}`).join("\n");
   const numerosFonte = numerosDe(fonteTexto);
+  for (const x of texto.matchAll(RE_DATA)) {
+    const k = chaveData(x[1], x[2], x[3]);
+    if (!numerosFonte.has(k) && !numerosDoCaso.has(k)) return "numero_sem_fonte";
+  }
   for (const n of texto.match(RE_NUMERO) ?? []) {
     const k = normNum(n);
     if (!numerosFonte.has(k) && !numerosDoCaso.has(k)) return "numero_sem_fonte";
