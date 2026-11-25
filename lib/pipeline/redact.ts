@@ -252,7 +252,8 @@ function redigirInterno(texto: string, contagem: Partial<Record<TipoPII, number>
   subst(/\b[a-z]{3}-?\d[a-z0-9]\d{2}\b/gi, () => "PLACA");
 
   // 3) sequências longas de dígitos (com ou sem pontuação interna simples)
-  subst(/\b\d(?:[\d.\s-]{7,16})\d\b/g, (m) => {
+  // sem \b: o OCR às vezes cola o número em letras ("nº380315811"), e \b não casaria
+  subst(/(?<!\d)\d(?:[\d.\s-]{7,16})\d(?!\d)/g, (m) => {
     const d = m.replace(/\D/g, "");
     if (d.length < 9 || d.length > 14) return null;
     // não confundir datas (01/02/2026) nem valores (já não casam aqui por causa da vírgula)

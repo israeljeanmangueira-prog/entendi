@@ -15,15 +15,17 @@
       "ocr_confianca": 0.93,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 4140,
+      "ms": 3218,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -108,15 +110,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 2398,
+      "ms": 1979,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -201,15 +205,17 @@
       "ocr_confianca": 0.45,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 26324,
+      "ms": 22981,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -294,15 +300,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 2438,
+      "ms": 2159,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -387,15 +395,17 @@
       "ocr_confianca": 0.78,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 6234,
+      "ms": 4555,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -480,15 +490,17 @@
       "ocr_confianca": 1,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 131,
+      "ms": 120,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -573,15 +585,17 @@
       "ocr_confianca": 0.77,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 12017,
+      "ms": 7585,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -666,15 +680,17 @@
       "ocr_confianca": 0.95,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 4890,
+      "ms": 3142,
       "campos": {
         "orgao_autuador": {
           "esperado": "PRF",
@@ -759,15 +775,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 3667,
+      "ms": 3389,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -852,15 +870,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 2562,
+      "ms": 2463,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -945,15 +965,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 3656,
+      "ms": 3420,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -1038,15 +1060,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 4091,
+      "ms": 4831,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -1131,15 +1155,17 @@
       "ocr_confianca": 0.77,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 8203,
+      "ms": 15767,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -1224,15 +1250,17 @@
       "ocr_confianca": 1,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 34,
+      "ms": 45,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -1317,15 +1345,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 3393,
+      "ms": 7197,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -1410,15 +1440,17 @@
       "ocr_confianca": 0.93,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 2318,
+      "ms": 6471,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -1503,15 +1535,17 @@
       "ocr_confianca": 1,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 17,
+      "ms": 34,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -1596,15 +1630,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 3824,
+      "ms": 9719,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -1689,15 +1725,17 @@
       "ocr_confianca": 0.76,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 5322,
+      "ms": 13018,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -1782,15 +1820,17 @@
       "ocr_confianca": 1,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 32,
+      "ms": 25,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -1875,15 +1915,17 @@
       "ocr_confianca": 0.95,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 3134,
+      "ms": 6864,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -1968,15 +2010,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 3879,
+      "ms": 3148,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
@@ -2061,15 +2105,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 4188,
+      "ms": 3917,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -2154,15 +2200,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 3450,
+      "ms": 3566,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -2247,15 +2295,17 @@
       "ocr_confianca": 0.95,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 3485,
+      "ms": 3517,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -2340,15 +2390,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 2546,
+      "ms": 2511,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -2433,15 +2485,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 3466,
+      "ms": 3582,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -2535,15 +2589,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 5108,
+      "ms": 3698,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -2633,15 +2689,17 @@
       "ocr_confianca": 0.93,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 4409,
+      "ms": 3506,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -2735,15 +2793,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 2661
+      "ms": 2384
     },
     {
       "id": "outro-02-crlv",
@@ -2756,15 +2816,17 @@
       "ocr_confianca": 0.72,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 4094
+      "ms": 3011
     },
     {
       "id": "outro-03-guia-ipva",
@@ -2777,13 +2839,15 @@
       "ocr_confianca": 1,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
       "ms": 17
     },
@@ -2798,15 +2862,17 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 2095
+      "ms": 1907
     },
     {
       "id": "outro-05-notificacao-extrajudicial",
@@ -2819,15 +2885,17 @@
       "ocr_confianca": 0.95,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 3372
+      "ms": 2259
     },
     {
       "id": "na-30",
@@ -2840,15 +2908,17 @@
       "ocr_confianca": null,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 8829
+      "ms": 3879
     },
     {
       "id": "na-31",
@@ -2861,15 +2931,17 @@
       "ocr_confianca": null,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
         "novas_tentativas": 0,
         "tokens_entrada": 0,
-        "tokens_saida": 0
+        "tokens_saida": 0,
+        "tokens_por_modelo": {}
       },
-      "ms": 4265
+      "ms": 4190
     }
   ]
 }

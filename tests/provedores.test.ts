@@ -443,7 +443,7 @@ describe("fallback determinístico", () => {
     const gab = JSON.parse(readFileSync(path.join("eval", "casos", "gabarito.json"), "utf8")) as {
       casos: { id: string; arquivo: string; pii: string[] }[];
     };
-    const caso = gab.casos.find((c) => c.id === "na-06")!;
+    const caso = gab.casos.find((c) => c.id === "na-17")!; // carta sem rótulos: as regras precisam do LLM
     const bytes = new Uint8Array(readFileSync(path.join("eval", "casos", caso.arquivo)));
     const { transporte, pedidos } = roteiro([new ErroApiFalso(429, corpo429Dia)]);
     const llm = comFallback(clienteMulta(provedor(transporte)), criarClienteHeuristico(), new ContadorUso());
@@ -482,7 +482,7 @@ describe("fallback determinístico", () => {
 describe("orçamento de tempo no pipeline (503 simulado, tempo real)", () => {
   it("análise sob 503 contínuo termina dentro do orçamento, com dados das regras e aviso", async () => {
     const gab = JSON.parse(readFileSync(path.join("eval", "casos", "gabarito.json"), "utf8")) as { casos: { id: string; arquivo: string }[] };
-    const caso = gab.casos.find((c) => c.id === "na-06")!;
+    const caso = gab.casos.find((c) => c.id === "na-17")!;
     const bytes = new Uint8Array(readFileSync(path.join("eval", "casos", caso.arquivo)));
     const sempre503: Transporte = {
       id: "gemini",
@@ -501,5 +501,43 @@ describe("orçamento de tempo no pipeline (503 simulado, tempo real)", () => {
     expect(gasto).toBeLessThan(orcamento + 500);
     expect(resposta.ok).toBe(true);
     if (resposta.ok) expect(resposta.aviso_llm).toMatch(/demorou demais|não respondeu/);
+  });
+});
+
+describe("regras primeiro (multa)", () => {
+  it("documento que as regras resolvem sozinhas não chama o provedor", async () => {
+    const bytes = new Uint8Array(readFileSync(path.join("eval", "casos", "na-06.pdf")));
+    const { transporte, pedidos } = roteiro([]);
+    const llm = comFallback(clienteMulta(provedor(transporte)), criarClienteHeuristico(), new ContadorUso());
+    const { resposta, diag } = await analisarDocumento(bytes, llm, "2026-11-13", { base: carregarBase() });
+    expect(resposta.ok).toBe(true);
+    if (resposta.ok) expect(resposta.aviso_llm).toBeNull();
+    expect(pedidos).toHaveLength(0);
+    expect(Object.values(diag.origemCampos ?? {}).every((o) => o === "regras")).toBe(true);
+  });
+  it("carta sem rótulos: o LLM completa só os campos que as regras não resolveram", async () => {
+    const bytes = new Uint8Array(readFileSync(path.join("eval", "casos", "na-17.pdf")));
+    const vazio = { valor: null, confianca: 0, trecho_origem: null };
+    const { transporte, pedidos } = roteiro([
+      {
+        saida: {
+          orgao_autuador: vazio,
+          data_infracao: vazio,
+          data_emissao: vazio,
+          codigo_infracao: vazio,
+          descricao: vazio,
+          valor: vazio,
+          local: vazio,
+          prazo_defesa: vazio,
+          tipo_documento: { valor: "autuacao", confianca: 0.9, trecho_origem: null },
+        },
+      },
+    ]);
+    const llm = comFallback(clienteMulta(provedor(transporte)), criarClienteHeuristico(), new ContadorUso());
+    const { diag } = await analisarDocumento(bytes, llm, "2026-11-13", { base: carregarBase() });
+    expect(pedidos).toHaveLength(1);
+    expect(pedidos[0].texto).toContain("<documento>");
+    // campos que as regras já resolviam continuam vindo das regras
+    expect(diag.origemCampos?.codigo_infracao).toBe("regras");
   });
 });

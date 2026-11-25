@@ -3,7 +3,7 @@ import { avisoDeFallback, ErroLLM, type ClienteLLM, type MotivoFallback } from "
 import { config } from "@/lib/config";
 import { regrasLocais } from "@/lib/llm/heuristico";
 import { logEvento } from "@/lib/log";
-import type { CamposConfirmados, CamposNormalizados, ClassificacaoLLM, ExtracaoLLM, RespostaAnalisar } from "@/lib/schemas";
+import { NOMES_CAMPOS, type CamposConfirmados, type CamposNormalizados, type ClassificacaoLLM, type ExtracaoLLM, type RespostaAnalisar } from "@/lib/schemas";
 import { normalizarExtracao, rebaixarPorQualidadeOCR, LIMIAR_CONFIANCA } from "./extract";
 import { ingerir } from "./ingest";
 import { ErroOCRIlegivel, ErroOCRTempo, extrairTexto, type ResultadoOCR } from "./ocr";
@@ -27,6 +27,8 @@ export interface Diagnostico {
   textoEnviado?: string;
   erroOCR?: "tempo" | "falha" | "ilegivel";
   classificacao?: ClassificacaoLLM;
+  /** de onde veio cada campo: regras locais ou LLM */
+  origemCampos?: Record<string, "regras" | "llm">;
   /** se o substituto determinístico entrou no lugar do Gemini, e por quê */
   fallback?: MotivoFallback | null;
   etapaFinal: string;
@@ -104,23 +106,67 @@ export async function analisarDocumento(
     return { resposta: respostaIlegivel(), diag };
   }
   const combinado = opcoes.combinado ?? config().LLM_CLASSIFY_AND_EXTRACT_TOGETHER;
+  const ajustarOCR = (c: CamposNormalizados) =>
+    rebaixarPorQualidadeOCR(c, {
+      confianca: ocr.confianca,
+      linhasMascaradas: red.texto.split("\n"),
+      confiancasLinhas: ocr.linhas.map((l) => l.confianca),
+    });
+  // o "LLM" de LLM_PROVIDER=none é o próprio conjunto de regras: não há o que complementar
+  const temProvedor = red.seguro && llm.nome !== "heuristico";
+
+  // 4-5. REGRAS PRIMEIRO (locais, sem custo). O LLM só entra quando as regras não resolvem.
+  const regras = regrasLocais.classificarEExtrair(red.texto);
   let cls: ClassificacaoLLM;
-  let extraido: ExtracaoLLM | null = null;
+  let campos: CamposNormalizados | null = null;
+  const origem: Record<string, "regras" | "llm"> = {};
   try {
-    if (combinado) {
-      const r = await viaLLM.classificarEExtrair();
-      cls = { tipo: r.tipo, motivo: r.motivo };
-      extraido = r.campos;
+    if (regras.tipo === "notificacao_autuacao" || regras.tipo === "notificacao_penalidade") {
+      // as regras reconheceram o título: a classificação delas vale
+      cls = { tipo: regras.tipo, motivo: regras.motivo };
+      diag.etapaFinal = "extract";
+      const dasRegras = ajustarOCR(normalizarExtracao(regras.campos!, red.texto));
+      campos = dasRegras;
+      for (const n of NOMES_CAMPOS) origem[n] = "regras";
+      // campos vazios ou incertos nas regras: pede ao LLM (uma chamada) e usa o dele só onde for melhor
+      const precisam = NOMES_CAMPOS.filter((n) => dasRegras[n].status !== "ok");
+      if (temProvedor && precisam.length > 0) {
+        const doLLM = ajustarOCR(normalizarExtracao(await viaLLM.extrair(), red.texto));
+        for (const n of precisam) {
+          const l = doLLM[n];
+          // o LLM vale quando é confiável ou pelo menos tão seguro quanto as regras (foto ruim rebaixa os dois)
+          if (l.valor !== null && (l.status === "ok" || dasRegras[n].valor === null || l.confianca >= dasRegras[n].confianca)) {
+            dasRegras[n] = l;
+            origem[n] = "llm";
+          }
+        }
+      }
+    } else if (temProvedor) {
+      // as regras não reconheceram (carta sem rótulos, layout novo, outro documento): o LLM decide
+      let extraido: ExtracaoLLM | null = null;
+      if (combinado) {
+        const r = await viaLLM.classificarEExtrair();
+        cls = { tipo: r.tipo, motivo: r.motivo };
+        extraido = r.campos;
+      } else {
+        cls = await viaLLM.classificar();
+      }
+      if (cls.tipo === "notificacao_autuacao" || cls.tipo === "notificacao_penalidade") {
+        diag.etapaFinal = "extract";
+        campos = ajustarOCR(normalizarExtracao(extraido ?? (await viaLLM.extrair()), red.texto));
+        for (const n of NOMES_CAMPOS) origem[n] = "llm";
+      }
     } else {
-      cls = await viaLLM.classificar();
+      cls = { tipo: regras.tipo, motivo: regras.motivo };
     }
   } catch (e) {
-    return { resposta: erroLLM(e, "classify"), diag };
+    return { resposta: erroLLM(e, diag.etapaFinal === "extract" ? "extract" : "classify"), diag };
   }
   diag.classificacao = cls;
+  diag.origemCampos = origem;
   diag.fallback = motivoFallback();
   if (cls.tipo === "ilegivel") return { resposta: respostaIlegivel(), diag };
-  if (cls.tipo === "outro") {
+  if (cls.tipo === "outro" || !campos) {
     logEvento("classify", "nao_suportado");
     return {
       resposta: {
@@ -131,22 +177,6 @@ export async function analisarDocumento(
       },
       diag,
     };
-  }
-
-  // 5. extract
-  diag.etapaFinal = "extract";
-  let campos: CamposNormalizados;
-  try {
-    // na chamada combinada o modelo pode ter deixado "campos" vazio: aí pede só a extração
-    const ex = extraido ?? (await viaLLM.extrair());
-    campos = normalizarExtracao(ex, red.texto);
-    campos = rebaixarPorQualidadeOCR(campos, {
-      confianca: ocr.confianca,
-      linhasMascaradas: red.texto.split("\n"),
-      confiancasLinhas: ocr.linhas.map((l) => l.confianca),
-    });
-  } catch (e) {
-    return { resposta: erroLLM(e, "extract"), diag };
   }
 
   // tipo do documento: compara extração x classificação

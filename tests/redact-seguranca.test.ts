@@ -81,3 +81,11 @@ describe("fail-closed", () => {
     expect(diag.fallback).toBe("privacidade");
   });
 });
+
+describe("número longo colado em letras pelo OCR", () => {
+  it("é mascarado (antes escapava da 1ª etapa e só a varredura pegava, bloqueando o documento inteiro)", () => {
+    const r = redigir("Auto de Infração nº380315811 e RENAVAMx7564442600y");
+    expect(r.seguro).toBe(true);
+    expect(String(r.texto)).not.toMatch(/380315811|7564442600/);
+  });
+});
