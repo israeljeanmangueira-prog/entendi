@@ -251,3 +251,31 @@
   revisado_por: null
   data_revisao: null
   notas: ""
+
+- id: geral.orientacao.generico
+  dominio: geral
+  topico: orientacao
+  natureza: orientacao
+  uso:
+    - explicacao
+  titulo: Documento ainda não conhecido
+  texto: O Entendi ainda não conhece este tipo de documento. As frases acima são um resumo automático, cada uma com
+    o trecho do documento de onde saiu, e podem ter erros. Para entender o que ele pede e quais são os prazos,
+    procure quem emitiu o documento ou um profissional.
+  condicoes:
+    tipo_documento:
+      - generico
+    codigos_infracao: []
+  fonte:
+    titulo: Texto do Entendi (orientação, não jurídica)
+    url: null
+    trecho_referencia: null
+    citacao: null
+  data_verificacao: 2026-11-26
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: ""

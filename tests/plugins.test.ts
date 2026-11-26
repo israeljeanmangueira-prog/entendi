@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { lerConfig } from "@/lib/config";
+import { lerConfig, validarNaPartida } from "@/lib/config";
 import { carregarBase, utilizavel } from "@/lib/knowledge/base";
 import { criarClienteHeuristico } from "@/lib/llm/heuristico";
 import { analisarDocumento } from "@/lib/pipeline/analisar";
@@ -17,7 +17,8 @@ describe("registro de plugins", () => {
       expect(p.id).toMatch(/^[a-z_]+$/);
       expect(["verde", "amarelo", "vermelho", "cinza"]).toContain(p.risk);
       expect(p.version).toMatch(/^\d+\.\d+\.\d+$/);
-      expect(p.classifySignals.length).toBeGreaterThan(0);
+      // o genérico (CINZA) não tem sinais: é o destino de quem ninguém reconhece
+      if (p.id !== "generico") expect(p.classifySignals.length).toBeGreaterThan(0);
       expect(p.evalFixtures).toBeTruthy();
     }
     expect(new Set(PLUGINS.map((p) => p.id)).size).toBe(PLUGINS.length);
@@ -72,8 +73,20 @@ describe("orquestrador com plugins", () => {
     expect(resposta).toMatchObject({ ok: true, plugin: "multa_transito", risco: "amarelo" });
     expect(diag.plugin).toBe("multa_transito");
   });
-  it("documento sem sinais de nenhum plugin (e sem LLM) não é suportado", async () => {
+  it("documento sem plugin compatível cai no genérico (CINZA), com resultado pronto e trechos literais", async () => {
     const { resposta } = await analisarDocumento(pdf("outro-03-guia-ipva.pdf"), criarClienteHeuristico(), "2026-11-13", { base });
-    expect(resposta).toMatchObject({ ok: false, motivo: "nao_suportado" });
+    expect(resposta).toMatchObject({ ok: true, fluxo: "documento", plugin: "generico", risco: "cinza" });
+    if (resposta.ok && resposta.fluxo === "documento") {
+      expect(resposta.resultado?.afirmacoes.some((a) => a.tipo === "trecho")).toBe(true);
+    }
+  });
+  it("com o genérico desligado, documento sem plugin compatível não é suportado", async () => {
+    validarNaPartida({ ...process.env, FEATURE_GENERICO: "false" });
+    try {
+      const { resposta } = await analisarDocumento(pdf("outro-03-guia-ipva.pdf"), criarClienteHeuristico(), "2026-11-13", { base });
+      expect(resposta).toMatchObject({ ok: false, motivo: "nao_suportado" });
+    } finally {
+      validarNaPartida(process.env);
+    }
   });
 });

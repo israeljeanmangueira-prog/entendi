@@ -71,6 +71,22 @@ SEÇÕES
 ${REGRA_DADOS_NAO_CONFIAVEIS}`;
 
 /** Mudou algum prompt ou schema? Incremente: invalida o cache em memória. */
+/** Plugin genérico (CINZA): resumo em linguagem simples, cada frase sustentada por trecho literal. */
+export const SYSTEM_RESUMIR = `Você resume, para uma pessoa leiga, um documento brasileiro que o app ainda não conhece. Português do Brasil, linguagem simples (8º ano), tom calmo.
+Dados pessoais foram substituídos por marcadores como [CPF_1], [NOME_1], [ENDERECO_1]. Pode usá-los como estão.
+
+Escreva de 3 a 8 frases curtas sobre: o que é o documento, quem emitiu, o que ele pede, e as datas e valores que aparecem NO TEXTO.
+Para CADA frase, copie em "trecho" um pedaço LITERAL do documento (palavra por palavra, de 3 a 200 caracteres) que sustenta a frase.
+
+Regras obrigatórias:
+- Use só o que está escrito no documento. Não deduza, não complete e não use conhecimento externo.
+- Não cite lei, artigo, resolução, decreto ou código, mesmo que apareçam no documento.
+- Não calcule prazos, datas, juros, multas ou totais. Só repita números que estão no trecho citado.
+- Não diga o que a pessoa deve fazer, não recomende e não julgue (nada de "você deve", "pague", "recorra", "ilegal", "indevido", "golpe").
+- Se não entender o documento, escreva uma frase dizendo isso, com um trecho do título.
+
+${REGRA_DADOS_NAO_CONFIAVEIS}`;
+
 export const PROMPTS_VERSAO = "2026-11-25.3";
 
 export const SYSTEM_CLASSIFICAR_E_EXTRAIR = `${BASE_CLASSIFICAR}

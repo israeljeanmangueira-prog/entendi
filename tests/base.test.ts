@@ -31,10 +31,10 @@ const entradaNova = (extra: Record<string, string> = {}) =>
 
 describe("base: arquivos do repositório", () => {
   const base = carregarBase();
-  it("carrega knowledge/<dominio>/*.yaml com 38 entradas (9 de pagamentos), 29 verificadas na fonte e nenhuma aprovada por profissional", () => {
-    expect(base.entradas).toHaveLength(38);
+  it("carrega knowledge/<dominio>/*.yaml com 39 entradas (9 de pagamentos), 30 verificadas na fonte e nenhuma aprovada por profissional", () => {
+    expect(base.entradas).toHaveLength(39);
     expect(base.entradas.filter((e) => e.dominio === "pagamentos")).toHaveLength(9);
-    expect(base.entradas.filter((e) => e.status === "verificado_fonte")).toHaveLength(29);
+    expect(base.entradas.filter((e) => e.status === "verificado_fonte")).toHaveLength(30);
     expect(base.entradas.filter((e) => e.revisao_humana === "aprovada")).toHaveLength(0);
   });
   it("fonte técnica verificada exige URL https e citação", () => {

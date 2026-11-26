@@ -4,8 +4,8 @@
  * Na etapa de plugins, esta lógica vai para o plugin multa_transito.
  */
 import type { LLMProvider } from "@/lib/providers";
-import { ClassificarExtrairLLM, ExplicacaoLLM, ExtracaoLLM } from "@/lib/schemas";
-import { SYSTEM_CLASSIFICAR, SYSTEM_CLASSIFICAR_E_EXTRAIR, SYSTEM_EXPLICAR, SYSTEM_EXTRAIR } from "./prompts";
+import { ClassificarExtrairLLM, ExplicacaoLLM, ExtracaoLLM, ResumoLLM } from "@/lib/schemas";
+import { SYSTEM_CLASSIFICAR, SYSTEM_CLASSIFICAR_E_EXTRAIR, SYSTEM_EXPLICAR, SYSTEM_EXTRAIR, SYSTEM_RESUMIR } from "./prompts";
 import type { ClienteLLM } from "./tipos";
 
 const CATEGORIAS = [
@@ -28,6 +28,19 @@ export function clienteMulta(p: LLMProvider, prazoFinal?: number): ClienteLLM {
       (await p.extract(t, ClassificarExtrairLLM, { sistema: SYSTEM_CLASSIFICAR_E_EXTRAIR, operacao: "classificar_extrair", maxTokens: 8192, prazoFinal })).dados,
     explicar: (e) =>
       p.explain({ caso: e.caso, trechos: e.trechos, feedback: e.feedback, schema: ExplicacaoLLM }, { sistema: SYSTEM_EXPLICAR, operacao: "explicar", maxTokens: 8192, prazoFinal }),
+    // o feedback é gerado pelo NOSSO verificador (texto fixo, sem dados do documento): vai nas instruções
+    resumir: async (t, feedback) =>
+      (
+        await p.extract(t, ResumoLLM, {
+          sistema: feedback ? `${SYSTEM_RESUMIR}
+
+A versão anterior teve problemas. Corrija:
+${feedback}` : SYSTEM_RESUMIR,
+          operacao: feedback ? "resumir_correcao" : "resumir",
+          maxTokens: 4096,
+          prazoFinal,
+        })
+      ).dados,
     uso: () => p.usage(),
   };
 }

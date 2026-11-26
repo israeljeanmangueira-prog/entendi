@@ -49,6 +49,7 @@ export function comFallback(principal: ClienteLLM, reserva: ClienteLLM, uso: Con
     extrair: envolver("extrair", principal.extrair, reserva.extrair),
     classificarEExtrair: envolver("classificar_extrair", principal.classificarEExtrair, reserva.classificarEExtrair),
     explicar: envolver("explicar", principal.explicar, reserva.explicar),
+    resumir: principal.resumir && reserva.resumir ? envolver("resumir", principal.resumir, reserva.resumir) : (reserva.resumir ?? principal.resumir),
     fallback: () => motivo,
     uso: principal.uso,
   };

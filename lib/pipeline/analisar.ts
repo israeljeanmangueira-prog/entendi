@@ -4,9 +4,10 @@ import { carregarBase, type Base } from "@/lib/knowledge/base";
 import { avisoDeFallback, ErroLLM, type ClienteLLM, type MotivoFallback } from "@/lib/llm";
 import { logEvento } from "@/lib/log";
 import type { DadosDocumento } from "@/lib/plugins/documento";
-import { classificarPorSinais, pluginsHabilitados, type PluginQualquer } from "@/lib/plugins/registro";
+import { fontesDe } from "@/lib/plugins/documento";
+import { classificarPorSinais, ID_GENERICO, pluginsHabilitados, type PluginQualquer } from "@/lib/plugins/registro";
 import { DESCRICAO_RISCO, type Finding, type ParsedDocument, type ResultadoExtracao } from "@/lib/plugins/tipos";
-import type { Achado, CamposNormalizados, RespostaAnalisar } from "@/lib/schemas";
+import type { Achado, CamposNormalizados, RespostaAnalisar, ResultadoDocumento } from "@/lib/schemas";
 import { codigosNoTexto, lerCodigosDaImagem, type CodigoEncontrado } from "./barcode";
 import { ingerir } from "./ingest";
 import { ErroOCRIlegivel, ErroOCRTempo, extrairTexto, type ResultadoOCR } from "./ocr";
@@ -192,10 +193,21 @@ async function concluir(
         if (res.tipo === "ilegivel") break;
       }
     }
+    // ninguém reconheceu (e não é ilegível): plugin genérico (CINZA), se estiver habilitado
+    const generico = plugins.find((p) => p.id === ID_GENERICO);
+    if (!escolhido && res?.tipo !== "ilegivel" && generico) {
+      diag.classificacao = res ? { tipo: res.tipo, motivo: res.motivo } : { tipo: "outro", motivo: "nenhum sinal de tipo conhecido" };
+      diag.etapaFinal = "extract";
+      const r = await generico.extract(ctx, servicos);
+      if (r.reconhecido) {
+        escolhido = generico;
+        res = { ...r, tipo: r.tipo, motivo: r.motivo };
+      }
+    }
   } catch (e) {
     return { resposta: erroLLM(e, diag.etapaFinal === "extract" ? "extract" : "classify"), diag };
   }
-  diag.classificacao = res ? { tipo: res.tipo, motivo: res.motivo } : { tipo: "outro", motivo: "nenhum sinal de tipo conhecido" };
+  if (escolhido?.id !== ID_GENERICO) diag.classificacao = res ? { tipo: res.tipo, motivo: res.motivo } : { tipo: "outro", motivo: "nenhum sinal de tipo conhecido" };
   diag.origemCampos = res?.origemCampos ?? {};
   diag.fallback = motivoFallback();
   if (res?.tipo === "ilegivel") return { resposta: respostaIlegivel(), diag };
@@ -206,7 +218,7 @@ async function concluir(
         ok: false,
         motivo: "nao_suportado",
         mensagem:
-          "Este documento não parece ser uma notificação de multa de trânsito. Por enquanto, o Entendi só explica notificações de autuação e de penalidade.",
+          "O Entendi ainda não explica este tipo de documento. Por enquanto, ele explica notificações de multa de trânsito, boletos e guias de pagamento.",
       },
       diag,
     };
@@ -242,6 +254,31 @@ async function concluir(
   const dados = res.dados as DadosDocumento;
   logEvento("validate", "concluido", { achados: achados.length, ms: Date.now() - t0 });
   const usouLLM = Object.values(res.origemCampos).includes("llm");
+  const aviso = usouLLM || dados.resumo ? avisoDeFallback(diag.fallback) : null;
+  // genérico: não há o que confirmar; o resultado já vai pronto
+  const resultado: ResultadoDocumento | undefined = dados.resumo
+    ? (() => {
+        const fontes = fontesDe(base, dados.resumo.afirmacoes.filter((a) => a.tipo === "base").map((a) => a.ref));
+        return {
+          ok: true,
+          fluxo: "documento",
+          plugin: escolhido.id,
+          risco: escolhido.risk,
+          selo: DESCRICAO_RISCO[escolhido.risk],
+          hoje,
+          tipo: dados.tipo,
+          descricao_tipo: dados.descricao_tipo,
+          campos: {},
+          achados: [],
+          afirmacoes: dados.resumo.afirmacoes,
+          afirmacoes_omitidas: dados.resumo.omitidas,
+          fontes,
+          revisao_pendente: fontes.some((f) => f.revisao_humana !== "aprovada"),
+          tem_pix: false,
+          aviso_llm: aviso,
+        };
+      })()
+    : undefined;
   return {
     resposta: {
       ok: true,
@@ -254,7 +291,8 @@ async function concluir(
       campos: dados.campos,
       achados: achados.map(paraAchado),
       tem_pix: dados.tem_pix ?? false,
-      aviso_llm: usouLLM ? avisoDeFallback(diag.fallback) : null,
+      aviso_llm: aviso,
+      ...(resultado ? { resultado } : {}),
     },
     diag,
   };

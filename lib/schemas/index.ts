@@ -41,6 +41,12 @@ export const ExtracaoLLM = z.object({
 });
 export type ExtracaoLLM = z.infer<typeof ExtracaoLLM>;
 
+/** Resumo do plugin genérico (CINZA): cada frase com o trecho LITERAL do documento que a sustenta. */
+export const ResumoLLM = z.object({
+  afirmacoes: z.array(z.object({ texto: z.string(), trecho: z.string() })).max(10),
+});
+export type ResumoLLM = z.infer<typeof ResumoLLM>;
+
 /** Classificação e extração numa chamada só. `campos` é null para "outro" e "ilegivel". */
 export const ClassificarExtrairLLM = ClassificacaoLLM.extend({ campos: ExtracaoLLM.nullable() });
 export type ClassificarExtrairLLM = z.infer<typeof ClassificarExtrairLLM>;

@@ -7,6 +7,7 @@ import { ehDecodificado } from "@/lib/documentos/febraban";
 import type { CodigoEncontrado } from "@/lib/pipeline/barcode";
 import { normalizarTexto } from "@/lib/pipeline/extract";
 import { pluginBoleto } from "./boleto_bancario";
+import { pluginGenerico } from "./generico";
 import { pluginGuia } from "./guia_arrecadacao";
 import { pluginMulta } from "./multa_transito";
 import type { DocumentPlugin } from "./tipos";
@@ -15,7 +16,10 @@ import type { DocumentPlugin } from "./tipos";
 export type PluginQualquer = DocumentPlugin<any, any>;
 
 /** Todos os plugins, em ordem de prioridade (desempate). A multa vem antes: notificação com boleto anexo é multa. */
-export const PLUGINS: PluginQualquer[] = [pluginMulta, pluginBoleto, pluginGuia];
+export const PLUGINS: PluginQualquer[] = [pluginMulta, pluginBoleto, pluginGuia, pluginGenerico];
+
+/** Destino quando nenhum plugin reconhece o documento (seção 9). Não tem sinais. */
+export const ID_GENERICO = pluginGenerico.id;
 
 /** boleto (47 dígitos ou código que não começa com 8) ou arrecadação (48, ou código com 8) */
 export function tipoDoCodigo(c: CodigoEncontrado): "boleto" | "arrecadacao" {

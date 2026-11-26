@@ -1,5 +1,5 @@
 import type { MaskedText, UsageSnapshot } from "@/lib/providers/tipos";
-import type { ClassificacaoLLM, ClassificarExtrairLLM, ExplicacaoLLM, ExtracaoLLM } from "@/lib/schemas";
+import type { ClassificacaoLLM, ClassificarExtrairLLM, ExplicacaoLLM, ExtracaoLLM, ResumoLLM } from "@/lib/schemas";
 
 export interface TrechoParaExplicar {
   id: string;
@@ -33,6 +33,8 @@ export interface ClienteLLM {
   /** Uma chamada só para classificar e extrair (economiza cota). */
   classificarEExtrair(textoMascarado: MaskedText): Promise<ClassificarExtrairLLM>;
   explicar(entrada: EntradaExplicar): Promise<ExplicacaoLLM>;
+  /** Resumo de documento desconhecido (CINZA), com trecho literal em cada frase. feedback = problemas da versão anterior. */
+  resumir?(textoMascarado: MaskedText, feedback?: string): Promise<ResumoLLM>;
   /** Se alguma resposta desta requisição veio do substituto determinístico, e por quê. */
   fallback?(): MotivoFallback | null;
   /** Chamadas e tokens desta requisição (quando há provedor de LLM por trás). */

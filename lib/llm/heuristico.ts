@@ -1,4 +1,4 @@
-import type { ClassificacaoLLM, ExplicacaoLLM, ExtracaoLLM } from "@/lib/schemas";
+import type { ClassificacaoLLM, ExplicacaoLLM, ExtracaoLLM, ResumoLLM } from "@/lib/schemas";
 import { normalizarTexto } from "@/lib/pipeline/extract";
 import type { ClienteLLM, EntradaExplicar } from "./tipos";
 
@@ -102,5 +102,25 @@ export function criarClienteHeuristico(): ClienteLLM {
       return { ...c, campos: suportado ? extrair(t) : null };
     },
     explicar: async (e) => explicar(e),
+    resumir: async (t) => resumoLocal(t),
   };
+}
+
+/**
+ * Resumo determinístico do CINZA (sem LLM): o título e as linhas que citam datas ou valores, cada uma com
+ * a própria linha como trecho literal. Não interpreta nada.
+ */
+export function resumoLocal(texto: string): ResumoLLM {
+  const linhas = texto.split("\n").map((l) => l.trim()).filter(Boolean);
+  const afirmacoes: ResumoLLM["afirmacoes"] = [];
+  const titulo = linhas.find((l) => l.replace(/[^A-Za-zÀ-ú]/g, "").length >= 10);
+  if (titulo) afirmacoes.push({ texto: `O documento começa com: "${titulo.slice(0, 120)}".`, trecho: titulo.slice(0, 120) });
+  for (const l of linhas) {
+    if (afirmacoes.length >= 6) break;
+    const data = /\b\d{2}\/\d{2}\/\d{4}\b/.exec(l);
+    const valor = /R\$\s*\d{1,3}(?:\.\d{3})*,\d{2}/.exec(l);
+    if (data) afirmacoes.push({ texto: `O documento menciona a data ${data[0]}.`, trecho: l.slice(0, 200) });
+    else if (valor) afirmacoes.push({ texto: `O documento menciona o valor ${valor[0]}.`, trecho: l.slice(0, 200) });
+  }
+  return { afirmacoes };
 }

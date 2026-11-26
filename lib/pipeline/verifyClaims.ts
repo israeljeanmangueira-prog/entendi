@@ -120,3 +120,39 @@ export function verificarExplicacao(
   }
   return { explicacao: saida, rejeicoes };
 }
+
+/* ------------------------------------------------------------------ */
+/* CINZA (plugin genérico): cada afirmação precisa de um trecho LITERAL */
+/* ------------------------------------------------------------------ */
+
+export type MotivoRejeicaoTrecho = "texto_vazio" | "trecho_ausente" | "trecho_nao_literal" | "numero_sem_fonte" | "referencia_legal" | "imperativo_proibido" | "julgamento";
+
+/** No CINZA também não pode julgar o documento (seção 11): "está errado", "ilegal", "indevido". */
+const RE_JULGAMENTO = /\b(?:est[aá]\s+errad[oa]|ileg[aí]l|indevid[oa]s?|abusiv[oa]|fraudulent[oa]|golpe)\b/i;
+
+const compacto = (s: string) => semAcento(s).replace(/\s+/g, " ").trim();
+
+/**
+ * Afirmação do resumo genérico. Passa só se: o trecho aparece LITERALMENTE no documento (ignorando espaços,
+ * acentos e caixa); todo número/data do texto está no trecho; não cita lei/artigo/resolução (o CINZA nunca
+ * cita norma); não manda fazer nada e não julga o documento.
+ */
+export function verificarAfirmacaoTrecho(a: { texto: string; trecho: string }, documento: string): MotivoRejeicaoTrecho | null {
+  const texto = a.texto.trim();
+  if (!texto) return "texto_vazio";
+  const trecho = a.trecho.trim();
+  if (trecho.length < 3) return "trecho_ausente";
+  if (!compacto(documento).includes(compacto(trecho))) return "trecho_nao_literal";
+  for (const re of RE_PROIBIDO) if (re.test(texto)) return "imperativo_proibido";
+  if (RE_JULGAMENTO.test(texto)) return "julgamento";
+  if ((texto.match(RE_REF_LEGAL) ?? []).length > 0) return "referencia_legal";
+  const nums = numerosDe(trecho);
+  for (const x of texto.matchAll(RE_DATA)) if (!nums.has(chaveData(x[1], x[2], x[3]))) return "numero_sem_fonte";
+  for (const n of texto.match(RE_NUMERO) ?? []) if (!nums.has(normNum(n))) return "numero_sem_fonte";
+  const trechoSemAcento = semAcento(trecho);
+  for (const p of PALAVRAS_NUMERO) {
+    const re = new RegExp(`\b${p}\b`, "i");
+    if (re.test(semAcento(texto)) && !re.test(trechoSemAcento)) return "numero_sem_fonte";
+  }
+  return null;
+}

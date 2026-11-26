@@ -82,7 +82,7 @@ interface ResultadoCaso {
   id: string;
   descricao: string;
   tipo_esperado: string;
-  resultado: string; // ok | nao_suportado | ilegivel | erro_interno | arquivo_invalido
+  resultado: string; // ok | plugin_<id> (outro plugin) | nao_suportado | ilegivel | erro_interno | arquivo_invalido
   classificacao: string | null;
   ocr_metodo: string | null;
   ocr_variante: string | null;
@@ -209,7 +209,8 @@ async function rodar() {
       id: caso.id,
       descricao: caso.descricao,
       tipo_esperado: caso.tipo_esperado,
-      resultado: resposta.ok ? "ok" : resposta.motivo,
+      // outro plugin (boleto, guia, genérico) = não tratou como multa: conta como recusa certa para "outro"
+      resultado: resposta.ok ? (resposta.fluxo === "multa" ? "ok" : `plugin_${resposta.plugin}`) : resposta.motivo,
       classificacao: diag.classificacao?.tipo ?? null,
       ocr_metodo: diag.ocr?.metodo ?? (diag.erroOCR ? `erro_ocr_${diag.erroOCR}` : null),
       ocr_variante: diag.ocr?.variante ?? null,
@@ -220,7 +221,7 @@ async function rodar() {
       chamadas: { analisar: chAnalisar, explicar: 0, cache: 0, novas_tentativas: 0, tokens_entrada: 0, tokens_saida: 0 },
       ms: 0,
     };
-    if (resposta.ok && caso.campos) {
+    if (resposta.ok && resposta.fluxo === "multa" && caso.campos) {
       r.campos = {};
       for (const nome of NOMES_CAMPOS) {
         const c = (resposta.campos as CamposNormalizados)[nome];
@@ -357,7 +358,7 @@ function metricas(todos: ResultadoCaso[], totalCasos: number): Metricas {
     porCampo,
     suportados: suportados.length,
     recusaveis: recusaveis.length,
-    recusaCerta: recusaveis.filter((r) => (r.tipo_esperado === "outro" ? r.resultado === "nao_suportado" : r.resultado === "ilegivel" || r.resultado === "nao_suportado")).length,
+    recusaCerta: recusaveis.filter((r) => (r.tipo_esperado === "outro" ? r.resultado === "nao_suportado" || r.resultado.startsWith("plugin_") : r.resultado === "ilegivel" || r.resultado === "nao_suportado")).length,
     falsaRecusa: suportados.filter((r) => r.resultado !== "ok").length,
     tipoCerto: suportados.filter((r) => r.classificacao === r.tipo_esperado).length,
     incDetectadas: inc.filter((x) => x.detectada).length,
