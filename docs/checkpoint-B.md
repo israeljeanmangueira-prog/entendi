@@ -35,21 +35,32 @@
 
 Os +2 campos vêm da correção de inclinação (na-04, np-21). O p50 subiu ~1,5 s pelo custo da sondagem e da estimativa de inclinação.
 
-### Variante A (Gemini `gemini-3.5-flash-lite`) — **pendente de nova medição**
+### Variante A (Gemini `gemini-3.5-flash-lite`) — mesmos 36 casos, medida em 2026-11-26
 
-A rodada com regras primeiro parou por cota diária no caso 22 de 36 e foi feita **antes** de duas correções da B8
-(número colado em letras e regra de combinação). Nos 21 casos medidos:
-
-| Métrica | Linha de base (mesmos 21 casos) | Regras primeiro (antes das correções) |
+| Métrica | Linha de base (LLM primeiro) | Agora (regras primeiro) |
 |---|---|---|
-| Campos certos | 178/189 | 172/189 |
-| Erros silenciosos | 0 | 0 |
-| Chamadas de análise por documento | 3,44 (com repetições por 503) | **0,76** |
+| **Campos certos** | 249/261 (95,4%) | **249/261 (95,4%)** |
+| **Erros silenciosos** | 1 (np-22, limitação do comparador) | **0** |
+| Campos enviados para conferência | 54 | 53 |
+| Recusa correta / indevida | 7/7 / 0 | 7/7 / 0 |
+| PII no texto enviado | 0 | 0 |
+| Documentos em modo de privacidade | — | 0 |
+| Afirmações omitidas pelo verificador | 1 | 0 |
+| **Chamadas por documento** | 5,28 (1,97 sem repetições por 503) | **1,56** (1,44 sem repetições) |
+| Chamadas de análise por documento | 3,44 | **0,72** |
+| p50 / p95 por caso | 32,2 s / 137,3 s | **18,0 s / 38,6 s** |
+| Recusa do ilegível (pior caso) | 324 s | **3,2 s** |
+| Tokens por documento (entrada / saída) | não medido | 1.762 / 673 |
+| Custo por documento (plano pago, preços de 2026-11-25) | não medido | **US$ 0,0022** |
+| Projeção para 10.000 documentos/mês | — | 15.556 chamadas, **US$ 22,11** |
 
-A queda de 6 campos veio de 3 fotos (na-12, na-13, np-19) que caíram no modo de privacidade por um falso positivo da
-segunda varredura (corrigido) e da regra de combinação que mantinha o valor das regras em fotos ruins (corrigida).
-**A rodada completa precisa ser refeita com a cota renovada** (`npm run eval:a -- --recomecar`). Só então a não
-regressão da variante A estará provada.
+Diferenças campo a campo: +2 (na-04 data de emissão, pela correção de inclinação; np-22 órgão) e −2 (na-13 e np-19,
+órgão lido pelo OCR como "pER-PR"/"pETRAN-SP": o valor das regras ficou, **marcado para conferência**, não silencioso).
+**Conclusão: sem regressão**, com 70% menos chamadas e latência p95 3,5× menor.
+
+A rodada com "regras primeiro" interrompida em 2026-11-25 (21 casos, 172/189) foi feita antes de duas correções da B8
+(falso positivo da segunda varredura em número colado em letras; regra de combinação regras × LLM) e não vale mais.
+O relatório antigo da chamada separada fica só em `eval/resultados/linha-de-base/`.
 
 ### Outras metas da seção 14
 

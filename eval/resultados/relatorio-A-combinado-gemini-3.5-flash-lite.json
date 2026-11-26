@@ -1,6 +1,6 @@
 {
   "variante": "A-combinado-gemini-3.5-flash-lite",
-  "llm": "gemini:gemini-3.5-flash-lite",
+  "llm": "gemini",
   "hoje": "2026-11-13",
   "combinado": true,
   "resultados": [
@@ -15,76 +15,85 @@
       "ocr_confianca": 0.93,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 3,
-        "explicar": 3,
+        "analisar": 0,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 4
+        "novas_tentativas": 0,
+        "tokens_entrada": 1413,
+        "tokens_saida": 462,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1413,
+            "saida": 462
+          }
+        }
       },
-      "ms": 64379,
+      "ms": 9888,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
           "obtido": "SMT Exemplópolis",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-10-04",
           "obtido": "2026-10-04",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-10-14",
           "obtido": "2026-10-14",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "518-51",
           "obtido": "518-51",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Deixar de usar o cinto de segurança",
           "obtido": "Deixar de usar o cinto de segurança",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "19523",
           "obtido": "19523",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Rua XV de Novembro x Rua Marechal Deodoro",
           "obtido": "Rua XV de Novembro x Rua Marechal Deodoro",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-11-22",
           "obtido": "2026-11-22",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
@@ -106,48 +115,57 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 1,
         "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 2328,
+        "tokens_saida": 1007,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2328,
+            "saida": 1007
+          }
+        }
       },
-      "ms": 6796,
+      "ms": 5838,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
           "obtido": "DETRAN-BA",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-10-04",
           "obtido": "2026-10-04",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-10-13",
           "obtido": "2026-10-13",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "554-12",
           "obtido": "554-12",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Estacionar em local proibido pela sinalização",
           "obtido": "Estacionar em local proibido pela sinalização",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "19523",
@@ -161,21 +179,21 @@
           "obtido": "Rodovia SP-070, km 23,4",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-11-22",
           "obtido": "2026-11-22",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
@@ -197,13 +215,22 @@
       "ocr_confianca": 0.45,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 5,
-        "explicar": 2,
+        "analisar": 1,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 5
+        "novas_tentativas": 0,
+        "tokens_entrada": 2438,
+        "tokens_saida": 1041,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2438,
+            "saida": 1041
+          }
+        }
       },
-      "ms": 107582,
+      "ms": 36180,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -238,7 +265,7 @@
           "obtido": "Parár sobre a faixa de pedestres na mudança de sinal",
           "certo": true,
           "status": "baixa_confianca",
-          "confianca": 1
+          "confianca": 0.9
         },
         "valor": {
           "esperado": "13016",
@@ -266,7 +293,7 @@
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
@@ -288,48 +315,57 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 3,
-        "explicar": 2,
+        "analisar": 1,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 3
+        "novas_tentativas": 0,
+        "tokens_entrada": 2342,
+        "tokens_saida": 1025,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2342,
+            "saida": 1025
+          }
+        }
       },
-      "ms": 59751,
+      "ms": 25583,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
           "obtido": "SMT Exemplópolis",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-09-29",
           "obtido": "2026-09-29",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-10-13",
-          "obtido": null,
-          "certo": false,
-          "status": "inconsistente",
-          "confianca": 0.9
+          "obtido": "2026-10-13",
+          "certo": true,
+          "status": "ok",
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "763-31",
           "obtido": "763-31",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Conduzir o veículo segurando o telefone celular",
           "obtido": "Conduzir o veículo segurando o telefone celular",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "29347",
@@ -343,21 +379,21 @@
           "obtido": "Rodovia BR-376, km 512, sentido norte",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-11-24",
           "obtido": "2026-11-24",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
@@ -379,13 +415,22 @@
       "ocr_confianca": 0.78,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 1,
-        "explicar": 3,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 2
+        "novas_tentativas": 0,
+        "tokens_entrada": 2335,
+        "tokens_saida": 999,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2335,
+            "saida": 999
+          }
+        }
       },
-      "ms": 57576,
+      "ms": 26619,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
@@ -434,7 +479,7 @@
           "obtido": "Av. Brasi, altura do nº 1500. sentido centro",
           "certo": true,
           "status": "baixa_confianca",
-          "confianca": 0.9
+          "confianca": 1
         },
         "prazo_defesa": {
           "esperado": "2026-12-21",
@@ -448,7 +493,7 @@
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
@@ -470,81 +515,90 @@
       "ocr_confianca": 1,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 2,
+        "analisar": 0,
         "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 1
+        "novas_tentativas": 0,
+        "tokens_entrada": 1412,
+        "tokens_saida": 508,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1412,
+            "saida": 508
+          }
+        }
       },
-      "ms": 13972,
+      "ms": 7606,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
           "obtido": "SMT Exemplópolis",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-09-30",
           "obtido": "2026-09-30",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-10-13",
           "obtido": "2026-10-13",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "573-80",
           "obtido": "573-80",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Deixar de dar passagem pela esquerda quando solicitado",
           "obtido": "Deixar de dar passagem pela esquerda quando solicitado",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "8838",
           "obtido": "8838",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Rua XV de Novembro x Rua Marechal Deodoro",
           "obtido": "Rua XV de Novembro x Rua Marechal Deodoro",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-11-15",
           "obtido": "2026-11-15",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 6,
+        "aceitas": 7,
         "omitidas": 0,
         "motivos": [],
         "via_templates": false
@@ -561,13 +615,22 @@
       "ocr_confianca": 0.77,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 5,
-        "explicar": 2,
+        "analisar": 2,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 5
+        "novas_tentativas": 1,
+        "tokens_entrada": 2321,
+        "tokens_saida": 1010,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2321,
+            "saida": 1010
+          }
+        }
       },
-      "ms": 106238,
+      "ms": 38623,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
@@ -580,22 +643,22 @@
           "esperado": "2026-10-09",
           "obtido": null,
           "certo": false,
-          "status": "inconsistente",
-          "confianca": 0.6
+          "status": "ausente",
+          "confianca": 0
         },
         "data_emissao": {
           "esperado": "2026-10-19",
           "obtido": "2026-10-19",
           "certo": true,
           "status": "baixa_confianca",
-          "confianca": 1
+          "confianca": 0.9
         },
         "codigo_infracao": {
           "esperado": "573-80",
           "obtido": "573-80",
           "certo": true,
           "status": "baixa_confianca",
-          "confianca": 1
+          "confianca": 0.9
         },
         "descricao": {
           "esperado": "Deixar de dar passagem pela esquerda quando solicitado",
@@ -609,7 +672,7 @@
           "obtido": "8838",
           "certo": true,
           "status": "baixa_confianca",
-          "confianca": 1
+          "confianca": 0.9
         },
         "local": {
           "esperado": "Rua XV de Novembro x Rua Marechal Deodoro",
@@ -622,15 +685,15 @@
           "esperado": "2026-11-30",
           "obtido": null,
           "certo": false,
-          "status": "inconsistente",
-          "confianca": 0.5
+          "status": "ausente",
+          "confianca": 0
         },
         "tipo_documento": {
           "esperado": "autuacao",
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
@@ -652,76 +715,85 @@
       "ocr_confianca": 0.95,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 3,
+        "analisar": 0,
         "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 2
+        "novas_tentativas": 0,
+        "tokens_entrada": 1417,
+        "tokens_saida": 420,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1417,
+            "saida": 420
+          }
+        }
       },
-      "ms": 20853,
+      "ms": 16584,
       "campos": {
         "orgao_autuador": {
           "esperado": "PRF",
           "obtido": "PRF",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-10-22",
           "obtido": "2026-10-22",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-11-07",
           "obtido": "2026-11-07",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "605-03",
           "obtido": "605-03",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Avançar o sinal vermelho do semáforo",
           "obtido": "Avançar o sinal vermelho do semáforo",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "29347",
           "obtido": "29347",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Av. Brasil, altura do nº 1500, sentido centro",
           "obtido": "Av. Brasil, altura do nº 1500, sentido centro",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-12-08",
           "obtido": "2026-12-08",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
@@ -743,48 +815,57 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 5,
-        "explicar": 3,
+        "analisar": 1,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 6
+        "novas_tentativas": 0,
+        "tokens_entrada": 2327,
+        "tokens_saida": 1054,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2327,
+            "saida": 1054
+          }
+        }
       },
-      "ms": 109886,
+      "ms": 26088,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
           "obtido": "DETRAN-MG",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-10-19",
           "obtido": "2026-10-19",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-11-08",
           "obtido": "2026-11-08",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "596-70",
           "obtido": "596-70",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Parar sobre a faixa de pedestres na mudança de sinal",
           "obtido": "Parar sobre a faixa de pedestres na mudança de sí",
           "certo": true,
           "status": "ok",
-          "confianca": 0.9
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "13016",
@@ -798,21 +879,21 @@
           "obtido": "Rodovia BR-376, km 512, sentido norte",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-12-21",
           "obtido": "2026-12-21",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
@@ -834,81 +915,90 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 3,
-        "explicar": 2,
+        "analisar": 0,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 3
+        "novas_tentativas": 0,
+        "tokens_entrada": 1419,
+        "tokens_saida": 646,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1419,
+            "saida": 646
+          }
+        }
       },
-      "ms": 59830,
+      "ms": 8065,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
           "obtido": "DETRAN-SP",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-10-05",
           "obtido": "2026-10-05",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-10-25",
           "obtido": "2026-10-25",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "763-31",
           "obtido": "763-31",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Conduzir o veículo segurando o telefone celular",
           "obtido": "Conduzir o veículo segurando o telefone celular",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "29347",
           "obtido": "29347",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Rodovia SP-070, km 23,4",
           "obtido": "Rodovia SP-070, km 23,4",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-12-04",
           "obtido": "2026-12-04",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 6,
+        "aceitas": 9,
         "omitidas": 0,
         "motivos": [],
         "via_templates": false
@@ -925,81 +1015,90 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 6,
-        "explicar": 3,
+        "analisar": 0,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 7
+        "novas_tentativas": 0,
+        "tokens_entrada": 1420,
+        "tokens_saida": 424,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1420,
+            "saida": 424
+          }
+        }
       },
-      "ms": 116128,
+      "ms": 7209,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
           "obtido": "DETRAN-SP",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-10-17",
           "obtido": "2026-10-17",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-11-06",
           "obtido": "2026-11-06",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "763-31",
           "obtido": "763-31",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Conduzir o veículo segurando o telefone celular",
           "obtido": "Conduzir o veículo segurando o telefone celular",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "29347",
           "obtido": "29347",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Av. Brasil, altura do nº 1500, sentido centro",
           "obtido": "Av. Brasil, altura do nº 1500, sentido centro",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-12-10",
           "obtido": "2026-12-10",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 7,
+        "aceitas": 6,
         "omitidas": 0,
         "motivos": [],
         "via_templates": false
@@ -1016,62 +1115,71 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 3,
+        "analisar": 1,
         "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 2
+        "novas_tentativas": 0,
+        "tokens_entrada": 2365,
+        "tokens_saida": 1271,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2365,
+            "saida": 1271
+          }
+        }
       },
-      "ms": 53232,
+      "ms": 24419,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
           "obtido": "DETRAN-BA",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-10-23",
           "obtido": "2026-10-23",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-11-15",
           "obtido": "2026-11-15",
           "certo": true,
           "status": "inconsistente",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "746-30",
           "obtido": "746-30",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Transitar em velocidade superior à máxima permitida em mais de 20% até 50%",
           "obtido": "Transitar em velocidade superior à máxima permitida em mais de 20% até 50%",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "19523",
           "obtido": "19523",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Rua XV de Novembro x Rua Marechal Deodoro",
           "obtido": "Rua XV de Novembro x Rua Marechal Deodoro",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-12-27",
@@ -1085,12 +1193,12 @@
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 6,
+        "aceitas": 9,
         "omitidas": 0,
         "motivos": [],
         "via_templates": false
@@ -1107,20 +1215,29 @@
       "ocr_confianca": 0.77,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 3,
-        "explicar": 2,
+        "analisar": 2,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 3
+        "novas_tentativas": 1,
+        "tokens_entrada": 2342,
+        "tokens_saida": 1240,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2342,
+            "saida": 1240
+          }
+        }
       },
-      "ms": 60892,
+      "ms": 36902,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
-          "obtido": "DER-PR",
-          "certo": true,
+          "obtido": "pER-PR",
+          "certo": false,
           "status": "baixa_confianca",
-          "confianca": 0.5
+          "confianca": 0.9
         },
         "data_infracao": {
           "esperado": "2026-10-19",
@@ -1176,12 +1293,12 @@
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 8,
+        "aceitas": 9,
         "omitidas": 0,
         "motivos": [],
         "via_templates": false
@@ -1198,62 +1315,71 @@
       "ocr_confianca": 1,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 2,
-        "explicar": 1,
+        "analisar": 1,
+        "explicar": 2,
         "cache": 0,
-        "novas_tentativas": 1
+        "novas_tentativas": 1,
+        "tokens_entrada": 2347,
+        "tokens_saida": 989,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2347,
+            "saida": 989
+          }
+        }
       },
-      "ms": 29934,
+      "ms": 42114,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
           "obtido": "SMT Exemplópolis",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-10-11",
           "obtido": "2026-10-11",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-11-05",
           "obtido": "2026-11-05",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "554-12",
           "obtido": "554-12",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Estacionar em local proibido pela sinalização",
           "obtido": "Estacionar em local proibido pela sinalização",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "19523",
           "obtido": "19523",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Av. Contorno, 4200",
           "obtido": "Av. Contorno, 4200",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-12-12",
@@ -1267,7 +1393,7 @@
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
@@ -1289,13 +1415,22 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 1,
         "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 2227,
+        "tokens_saida": 1187,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2227,
+            "saida": 1187
+          }
+        }
       },
-      "ms": 29542,
+      "ms": 18311,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
@@ -1316,14 +1451,14 @@
           "obtido": "2026-10-26",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "605-03",
           "obtido": "605-03",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Avançar o sinal vermelho do semáforo",
@@ -1358,12 +1493,12 @@
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 6,
+        "aceitas": 9,
         "omitidas": 0,
         "motivos": [],
         "via_templates": false
@@ -1380,13 +1515,22 @@
       "ocr_confianca": 0.93,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 9,
-        "explicar": 2,
-        "cache": 1,
-        "novas_tentativas": 8
+        "analisar": 1,
+        "explicar": 1,
+        "cache": 0,
+        "novas_tentativas": 0,
+        "tokens_entrada": 2252,
+        "tokens_saida": 937,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2252,
+            "saida": 937
+          }
+        }
       },
-      "ms": 6211,
+      "ms": 23005,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
@@ -1407,14 +1551,14 @@
           "obtido": "2026-10-10",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "554-12",
           "obtido": "554-12",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Estacionar em local proibido pela sinalização",
@@ -1449,12 +1593,12 @@
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 6,
+        "aceitas": 5,
         "omitidas": 0,
         "motivos": [],
         "via_templates": false
@@ -1471,20 +1615,29 @@
       "ocr_confianca": 1,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 1,
-        "explicar": 2,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 1
+        "novas_tentativas": 0,
+        "tokens_entrada": 2240,
+        "tokens_saida": 830,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2240,
+            "saida": 830
+          }
+        }
       },
-      "ms": 23694,
+      "ms": 25176,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
           "obtido": "SMT Exemplópolis",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.95
         },
         "data_infracao": {
           "esperado": "2026-10-04",
@@ -1498,14 +1651,14 @@
           "obtido": "2026-10-16",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "605-03",
           "obtido": "605-03",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Avançar o sinal vermelho do semáforo",
@@ -1540,7 +1693,7 @@
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
@@ -1562,81 +1715,90 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 8,
-        "explicar": 3,
-        "cache": 1,
-        "novas_tentativas": 7
+        "analisar": 0,
+        "explicar": 1,
+        "cache": 0,
+        "novas_tentativas": 0,
+        "tokens_entrada": 1608,
+        "tokens_saida": 399,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1608,
+            "saida": 399
+          }
+        }
       },
-      "ms": 11555,
+      "ms": 11239,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
           "obtido": "DER-PR",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-07-02",
           "obtido": "2026-07-02",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-07-10",
           "obtido": "2026-07-10",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "745-50",
           "obtido": "745-50",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Transitar em velocidade superior à máxima permitida em até 20%",
           "obtido": "Transitar em velocidade superior à máxima permitida em até 20%",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "13016",
           "obtido": "13016",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Rodovia SP-070, km 23,4",
           "obtido": "Rodovia SP-070, km 23,4",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-08-16",
           "obtido": "2026-08-16",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "penalidade",
           "obtido": "penalidade",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 7,
+        "aceitas": 5,
         "omitidas": 0,
         "motivos": [],
         "via_templates": false
@@ -1653,20 +1815,29 @@
       "ocr_confianca": 0.76,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 1,
         "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 2540,
+        "tokens_saida": 1054,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2540,
+            "saida": 1054
+          }
+        }
       },
-      "ms": 31548,
+      "ms": 24495,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
-          "obtido": "DETRAN-SP",
-          "certo": true,
+          "obtido": "pETRAN-SP",
+          "certo": false,
           "status": "baixa_confianca",
-          "confianca": 0.5
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-06-17",
@@ -1708,7 +1879,7 @@
           "obtido": "Rodovia sSp-070, km 234",
           "certo": false,
           "status": "baixa_confianca",
-          "confianca": 0.9
+          "confianca": 1
         },
         "prazo_defesa": {
           "esperado": "2026-07-29",
@@ -1722,12 +1893,12 @@
           "obtido": "penalidade",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 9,
+        "aceitas": 6,
         "omitidas": 0,
         "motivos": [],
         "via_templates": false
@@ -1744,85 +1915,92 @@
       "ocr_confianca": 1,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 12,
-        "explicar": 5,
-        "cache": 1,
-        "novas_tentativas": 13
+        "analisar": 0,
+        "explicar": 1,
+        "cache": 0,
+        "novas_tentativas": 0,
+        "tokens_entrada": 1602,
+        "tokens_saida": 623,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1602,
+            "saida": 623
+          }
+        }
       },
-      "ms": 32183,
+      "ms": 15569,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
           "obtido": "DETRAN-BA",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-08-07",
           "obtido": "2026-08-07",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-08-14",
           "obtido": "2026-08-14",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "596-70",
           "obtido": "596-70",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Parar sobre a faixa de pedestres na mudança de sinal",
           "obtido": "Parar sobre a faixa de pedestres na mudança de sinal",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "13016",
           "obtido": "13016",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Av. Contorno, 4200",
           "obtido": "Av. Contorno, 4200",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-09-21",
           "obtido": "2026-09-21",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "penalidade",
           "obtido": "penalidade",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 7,
-        "omitidas": 1,
-        "motivos": [
-          "numero_sem_fonte"
-        ],
+        "aceitas": 9,
+        "omitidas": 0,
+        "motivos": [],
         "via_templates": false
       }
     },
@@ -1834,65 +2012,74 @@
       "classificacao": "notificacao_penalidade",
       "ocr_metodo": "tesseract",
       "ocr_variante": "padrao",
-      "ocr_confianca": 0.94,
+      "ocr_confianca": 0.95,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 8,
+        "analisar": 1,
         "explicar": 1,
-        "cache": 1,
-        "novas_tentativas": 6
+        "cache": 0,
+        "novas_tentativas": 0,
+        "tokens_entrada": 2520,
+        "tokens_saida": 1134,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2520,
+            "saida": 1134
+          }
+        }
       },
-      "ms": 5394,
+      "ms": 20966,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
           "obtido": "DETRAN-MG",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-08-04",
           "obtido": "2026-08-04",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-08-24",
           "obtido": "2026-08-24",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "518-51",
           "obtido": "518-51",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Deixar de usar o cinto de segurança",
           "obtido": "Deixar de usar o cinto de segurança",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "19523",
           "obtido": "19523",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Av. Contorno, 4200",
           "obtido": "Av. Contorno, 4200",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-10-03",
@@ -1906,12 +2093,12 @@
           "obtido": "penalidade",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 6,
+        "aceitas": 8,
         "omitidas": 0,
         "motivos": [],
         "via_templates": false
@@ -1928,18 +2115,27 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 11,
-        "explicar": 2,
-        "cache": 2,
-        "novas_tentativas": 9
+        "analisar": 1,
+        "explicar": 1,
+        "cache": 0,
+        "novas_tentativas": 0,
+        "tokens_entrada": 2442,
+        "tokens_saida": 1010,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2442,
+            "saida": 1010
+          }
+        }
       },
-      "ms": 7017,
+      "ms": 24275,
       "campos": {
         "orgao_autuador": {
           "esperado": "SMT Exemplópolis",
-          "obtido": "PREFEITURA MUNICIPAL DE EXEMPLÓPOLIS",
-          "certo": false,
+          "obtido": "SMT Exemplópolis",
+          "certo": true,
           "status": "ok",
           "confianca": 1
         },
@@ -1955,14 +2151,14 @@
           "obtido": "2026-08-19",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "554-12",
           "obtido": "554-12",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Estacionar em local proibido pela sinalização",
@@ -1990,19 +2186,19 @@
           "obtido": "2026-09-22",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "penalidade",
           "obtido": "penalidade",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 9,
+        "aceitas": 6,
         "omitidas": 0,
         "motivos": [],
         "via_templates": false
@@ -2019,81 +2215,90 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 2,
-        "explicar": 2,
+        "analisar": 0,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 2
+        "novas_tentativas": 0,
+        "tokens_entrada": 1600,
+        "tokens_saida": 522,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1600,
+            "saida": 522
+          }
+        }
       },
-      "ms": 11875,
+      "ms": 17843,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
           "obtido": "DETRAN-SP",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-08-01",
           "obtido": "2026-08-01",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-08-17",
           "obtido": "2026-08-17",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "554-12",
           "obtido": "554-12",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Estacionar em local proibido pela sinalização",
           "obtido": "Estacionar em local proibido pela sinalização",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "19523",
           "obtido": "19523",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Av. Contorno, 4200",
           "obtido": "Av. Contorno, 4200",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-09-30",
           "obtido": "2026-09-30",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "penalidade",
           "obtido": "penalidade",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
       "explicacao": {
-        "aceitas": 6,
+        "aceitas": 8,
         "omitidas": 0,
         "motivos": [],
         "via_templates": false
@@ -2110,34 +2315,43 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 6,
-        "explicar": 4,
+        "analisar": 1,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 8
+        "novas_tentativas": 0,
+        "tokens_entrada": 2289,
+        "tokens_saida": 1000,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2289,
+            "saida": 1000
+          }
+        }
       },
-      "ms": 137287,
+      "ms": 15835,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
           "obtido": "DETRAN-BA",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-09-29",
           "obtido": "2026-09-29",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-10-18",
           "obtido": "2026-10-18",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": null,
@@ -2151,35 +2365,35 @@
           "obtido": "Deixar de dar passagem pela esquerda quando solicitado",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "8838",
           "obtido": "8838",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Av. Contorno, 4200",
           "obtido": "Av. Contorno, 4200",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-11-26",
           "obtido": "2026-11-26",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
@@ -2201,62 +2415,71 @@
       "ocr_confianca": 0.95,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 1,
-        "explicar": 6,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 5
+        "novas_tentativas": 0,
+        "tokens_entrada": 2232,
+        "tokens_saida": 984,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2232,
+            "saida": 984
+          }
+        }
       },
-      "ms": 78802,
+      "ms": 26088,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-SP",
           "obtido": "DETRAN-SP",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-10-11",
           "obtido": "2026-10-11",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-10-21",
           "obtido": "2026-10-21",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "605-03",
           "obtido": "605-03",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Avançar o sinal vermelho do semáforo",
           "obtido": "Avançar o sinal vermelho do semáforo",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "29347",
           "obtido": "29347",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Rodovia SP-070, km 23,4",
           "obtido": "Rodovia SP-070, km 23,4",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": null,
@@ -2270,7 +2493,7 @@
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
@@ -2292,48 +2515,57 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 6,
+        "analisar": 1,
         "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 5
+        "novas_tentativas": 0,
+        "tokens_entrada": 2417,
+        "tokens_saida": 918,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 2417,
+            "saida": 918
+          }
+        }
       },
-      "ms": 70823,
+      "ms": 22543,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
           "obtido": "DETRAN-MG",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-07-04",
           "obtido": "2026-07-04",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-07-23",
           "obtido": "2026-07-23",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "554-12",
           "obtido": "554-12",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Estacionar em local proibido pela sinalização",
           "obtido": "Estacionar em local proibido pela sinalização",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": null,
@@ -2354,14 +2586,14 @@
           "obtido": "2026-08-22",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "penalidade",
           "obtido": "penalidade",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [],
@@ -2383,76 +2615,85 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 4,
+        "analisar": 0,
         "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 3
+        "novas_tentativas": 0,
+        "tokens_entrada": 1414,
+        "tokens_saida": 401,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1414,
+            "saida": 401
+          }
+        }
       },
-      "ms": 60467,
+      "ms": 11139,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-MG",
           "obtido": "DETRAN-MG",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-11-11",
           "obtido": "2026-11-11",
           "certo": true,
           "status": "inconsistente",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-10-19",
           "obtido": "2026-10-19",
           "certo": true,
           "status": "inconsistente",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "605-03",
           "obtido": "605-03",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Avançar o sinal vermelho do semáforo",
           "obtido": "Avançar o sinal vermelho do semáforo",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "29347",
           "obtido": "29347",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Av. Contorno, 4200",
           "obtido": "Av. Contorno, 4200",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-12-11",
           "obtido": "2026-12-11",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [
@@ -2483,76 +2724,85 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 2,
-        "explicar": 6,
+        "analisar": 0,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 6
+        "novas_tentativas": 0,
+        "tokens_entrada": 1418,
+        "tokens_saida": 424,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1418,
+            "saida": 424
+          }
+        }
       },
-      "ms": 109751,
+      "ms": 16843,
       "campos": {
         "orgao_autuador": {
           "esperado": "DER-PR",
           "obtido": "DER-PR",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-10-04",
           "obtido": "2026-10-04",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-10-11",
           "obtido": "2026-10-11",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "763-31",
           "obtido": "763-31",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Conduzir o veículo segurando o telefone celular",
           "obtido": "Conduzir o veículo segurando o telefone celular",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "29347",
           "obtido": "29347",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Rodovia SP-070, km 23,4",
           "obtido": "Rodovia SP-070, km 23,4",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2026-10-06",
           "obtido": "2026-10-06",
           "certo": true,
           "status": "inconsistente",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [
@@ -2579,76 +2829,85 @@
       "ocr_confianca": 0.93,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 1,
-        "explicar": 2,
+        "analisar": 0,
+        "explicar": 1,
         "cache": 0,
-        "novas_tentativas": 1
+        "novas_tentativas": 0,
+        "tokens_entrada": 1420,
+        "tokens_saida": 470,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1420,
+            "saida": 470
+          }
+        }
       },
-      "ms": 18118,
+      "ms": 6237,
       "campos": {
         "orgao_autuador": {
           "esperado": "DETRAN-BA",
           "obtido": "DETRAN-BA",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_infracao": {
           "esperado": "2026-12-03",
           "obtido": "2026-12-03",
           "certo": true,
           "status": "inconsistente",
-          "confianca": 1
+          "confianca": 0.8
         },
         "data_emissao": {
           "esperado": "2026-12-08",
           "obtido": "2026-12-08",
           "certo": true,
           "status": "inconsistente",
-          "confianca": 1
+          "confianca": 0.8
         },
         "codigo_infracao": {
           "esperado": "518-51",
           "obtido": "518-51",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "descricao": {
           "esperado": "Deixar de usar o cinto de segurança",
           "obtido": "Deixar de usar o cinto de segurança",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "valor": {
           "esperado": "19523",
           "obtido": "19523",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "local": {
           "esperado": "Rodovia BR-376, km 512, sentido norte",
           "obtido": "Rodovia BR-376, km 512, sentido norte",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.75
         },
         "prazo_defesa": {
           "esperado": "2027-01-12",
           "obtido": "2027-01-12",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.8
         },
         "tipo_documento": {
           "esperado": "autuacao",
           "obtido": "autuacao",
           "certo": true,
           "status": "ok",
-          "confianca": 1
+          "confianca": 0.9
         }
       },
       "inconsistencias_detectadas": [
@@ -2662,7 +2921,7 @@
         }
       ],
       "explicacao": {
-        "aceitas": 6,
+        "aceitas": 7,
         "omitidas": 0,
         "motivos": [],
         "via_templates": false
@@ -2679,13 +2938,22 @@
       "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 1,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 1016,
+        "tokens_saida": 43,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1016,
+            "saida": 43
+          }
+        }
       },
-      "ms": 32731
+      "ms": 18040
     },
     {
       "id": "outro-02-crlv",
@@ -2698,13 +2966,22 @@
       "ocr_confianca": 0.72,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 1,
+        "analisar": 2,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 1,
+        "tokens_entrada": 1024,
+        "tokens_saida": 55,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1024,
+            "saida": 55
+          }
+        }
       },
-      "ms": 10285
+      "ms": 19083
     },
     {
       "id": "outro-03-guia-ipva",
@@ -2717,13 +2994,22 @@
       "ocr_confianca": 1,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 1,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 995,
+        "tokens_saida": 46,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 995,
+            "saida": 46
+          }
+        }
       },
-      "ms": 6724
+      "ms": 15420
     },
     {
       "id": "outro-04-recibo-aluguel",
@@ -2733,16 +3019,25 @@
       "classificacao": "outro",
       "ocr_metodo": "tesseract",
       "ocr_variante": "padrao",
-      "ocr_confianca": 0.9,
+      "ocr_confianca": 0.94,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
-        "analisar": 2,
+        "analisar": 1,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 1
+        "novas_tentativas": 0,
+        "tokens_entrada": 959,
+        "tokens_saida": 44,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 959,
+            "saida": 44
+          }
+        }
       },
-      "ms": 9538
+      "ms": 7316
     },
     {
       "id": "outro-05-notificacao-extrajudicial",
@@ -2755,13 +3050,22 @@
       "ocr_confianca": 0.95,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 1,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 1006,
+        "tokens_saida": 52,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 1006,
+            "saida": 52
+          }
+        }
       },
-      "ms": 30457
+      "ms": 18138
     },
     {
       "id": "na-30",
@@ -2769,18 +3073,27 @@
       "tipo_esperado": "ilegivel",
       "resultado": "ilegivel",
       "classificacao": "ilegivel",
-      "ocr_metodo": "erro_ocr_tempo",
+      "ocr_metodo": "erro_ocr_ilegivel",
       "ocr_variante": null,
       "ocr_confianca": null,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 0,
+            "saida": 0
+          }
+        }
       },
-      "ms": 324455
+      "ms": 2990
     },
     {
       "id": "na-31",
@@ -2788,18 +3101,27 @@
       "tipo_esperado": "ilegivel",
       "resultado": "ilegivel",
       "classificacao": "ilegivel",
-      "ocr_metodo": "erro_ocr_tempo",
+      "ocr_metodo": "erro_ocr_ilegivel",
       "ocr_variante": null,
       "ocr_confianca": null,
       "vazamentos": [],
       "erros_llm": [],
+      "fallback": null,
       "chamadas": {
         "analisar": 0,
         "explicar": 0,
         "cache": 0,
-        "novas_tentativas": 0
+        "novas_tentativas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "tokens_por_modelo": {
+          "gemini-3.5-flash-lite": {
+            "entrada": 0,
+            "saida": 0
+          }
+        }
       },
-      "ms": 47476
+      "ms": 3232
     }
   ]
 }
