@@ -116,7 +116,7 @@ e [`docs/relatorio_final.md`](docs/relatorio_final.md).
 
 - OCR de foto ruim erra; por isso todo campo lido vai para confirmação e divergências antes da confirmação são "atenção", não "alerta".
 - Conferir os dígitos do código **não prova quem emitiu** o boleto: o app orienta a conferir o beneficiário no banco.
-- No campo 5 do boleto (fator + valor), ~6% das trocas de 1 dígito não mudam o DV geral (a especificação dá DV 1 para três restos);
+- No campo 5 do boleto (fator + valor), 5,5% das trocas de 1 dígito não mudam o DV geral (a especificação dá DV 1 para três restos);
   a comparação com o valor e o vencimento impressos cobre esse caso.
 - O fator de vencimento se repete a cada 9.000 dias; sem data impressa, o app escolhe o ciclo mais próximo de hoje.
 - Nomes e endereços sem rótulo podem escapar da redação (ver `eval:pii`); por isso a política é minimizar o que sai do servidor.

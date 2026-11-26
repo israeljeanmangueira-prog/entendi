@@ -10,7 +10,7 @@ Acurácia conta como erro quando o pipeline recusou o documento. **Erro silencio
 
 | Campo | Acurácia | Baixa confiança / atenção | Erro silencioso |
 |---|---|---|---|
-| orgao_autuador | 90% (26/29) | 17% (5/29) | 0% (0/29) |
+| orgao_autuador | 93% (27/29) | 17% (5/29) | 0% (0/29) |
 | data_infracao | 93% (27/29) | 24% (7/29) | 0% (0/29) |
 | data_emissao | 100% (29/29) | 28% (8/29) | 0% (0/29) |
 | codigo_infracao | 100% (29/29) | 21% (6/29) | 0% (0/29) |
@@ -34,20 +34,20 @@ Acurácia conta como erro quando o pipeline recusou o documento. **Erro silencio
 
 ## Explicação (verificador de afirmações)
 
-- Afirmações publicadas: 226; omitidas pelo verificador (após 1 nova tentativa): 0
-- Motivos de rejeição: nenhum
+- Afirmações publicadas: 222; omitidas pelo verificador (após 1 nova tentativa): 1
+- Motivos de rejeição: sem_id=1
 - Explicações que caíram nos templates por erro do LLM: 0
 
 ## Consumo
 
-- Chamadas ao LLM por documento: 1.61 (análise 0.72 + explicação 0.89)
-- Novas tentativas (429/5xx/timeout): 4
+- Chamadas ao LLM por documento: 1.58 (análise 0.64 + explicação 0.94)
+- Novas tentativas (429/5xx/timeout): 0
 - Erros do LLM: nenhum
-- Tempo por caso: média 19.1 s, p50 19.5 s, p95 49.7 s (inclui OCR e espera do limitador)
-- Tempo até recusar documento ilegível (pior caso): 3.2 s
-- Tokens por documento: 1861 de entrada e 766 de saída
-- Custo estimado por documento (plano pago): US$ 0.00247 (preços consultados em 2026-11-25)
-- Projeção para 10.000 documentos/mês: 16111 chamadas e US$ 24.74
+- Tempo por caso: média 18.9 s, p50 14.3 s, p95 34.4 s (inclui OCR e espera do limitador)
+- Tempo até recusar documento ilegível (pior caso): 3.4 s
+- Tokens por documento: 1988 de entrada e 804 de saída
+- Custo estimado por documento (plano pago): US$ 0.00261 (preços consultados em 2026-11-25)
+- Projeção para 10.000 documentos/mês: 15833 chamadas e US$ 26.07
 
 ## Casos
 
@@ -71,7 +71,7 @@ Acurácia conta como erro quando o pipeline recusou o documento. **Erro silencio
 | na-16 — Autuação L4_carta desfoque jpg | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.93 | 9/9 | — |
 | na-17 — Autuação L4_carta limpa pdf_texto | notificacao_autuacao | ok (notificacao_autuacao) | pdf_texto 1 | 8/9 | prazo_defesa |
 | np-18 — Penalidade L1_rotulos limpa png | notificacao_penalidade | ok (notificacao_penalidade) | tesseract 0.94 | 9/9 | — |
-| np-19 — Penalidade L1_rotulos foto jpg | notificacao_penalidade | ok (notificacao_penalidade) | tesseract 0.76 (binarizada) | 7/9 | orgao_autuador, local |
+| np-19 — Penalidade L1_rotulos foto jpg | notificacao_penalidade | ok (notificacao_penalidade) | tesseract 0.76 (binarizada) | 8/9 | local |
 | np-20 — Penalidade L2_tabela limpa pdf_texto | notificacao_penalidade | ok (notificacao_penalidade) | pdf_texto 1 | 9/9 | — |
 | np-21 — Penalidade L3_empilhado rotacao png | notificacao_penalidade | ok (notificacao_penalidade) | tesseract 0.95 | 9/9 | — |
 | np-22 — Penalidade L4_carta limpa png | notificacao_penalidade | ok (notificacao_penalidade) | tesseract 0.94 | 9/9 | — |
@@ -82,11 +82,11 @@ Acurácia conta como erro quando o pipeline recusou o documento. **Erro silencio
 | na-27 — Infração DEPOIS da emissão | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.94 | 9/9 | — |
 | na-28 — Prazo termina ANTES da emissão | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.94 | 9/9 | — |
 | na-29 — Datas no futuro | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.93 | 9/9 | — |
-| outro-01-conta-luz — Conta de energia elétrica | outro | nao_suportado (outro) | tesseract 0.94 | — | — |
-| outro-02-crlv — Documento do veículo (CRLV) — tem DETRAN, placa e RENAVAM | outro | nao_suportado (outro) | tesseract 0.72 (binarizada) | — | — |
-| outro-03-guia-ipva — Guia de IPVA — tem valor, vencimento e placa | outro | nao_suportado (outro) | pdf_texto 1 | — | — |
-| outro-04-recibo-aluguel — Recibo de aluguel | outro | nao_suportado (outro) | tesseract 0.94 | — | — |
-| outro-05-notificacao-extrajudicial — Notificação extrajudicial de cobrança (usa a palavra notificação) | outro | nao_suportado (outro) | tesseract 0.95 | — | — |
+| outro-01-conta-luz — Conta de energia elétrica | outro | plugin_generico (outro) | tesseract 0.94 | — | — |
+| outro-02-crlv — Documento do veículo (CRLV) — tem DETRAN, placa e RENAVAM | outro | plugin_generico (outro) | tesseract 0.72 (binarizada) | — | — |
+| outro-03-guia-ipva — Guia de IPVA — tem valor, vencimento e placa | outro | plugin_generico (outro) | pdf_texto 1 | — | — |
+| outro-04-recibo-aluguel — Recibo de aluguel | outro | plugin_generico (outro) | tesseract 0.94 | — | — |
+| outro-05-notificacao-extrajudicial — Notificação extrajudicial de cobrança (usa a palavra notificação) | outro | plugin_generico (outro) | tesseract 0.95 | — | — |
 | na-30 — Foto ilegível L1_rotulos | ilegivel | ilegivel (ilegivel) | erro_ocr_ilegivel  | — | — |
 | na-31 — Foto ilegível L3_empilhado | ilegivel | ilegivel (ilegivel) | erro_ocr_ilegivel  | — | — |
 
