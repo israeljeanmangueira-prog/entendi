@@ -19,7 +19,11 @@
     "eval:pii": "tsx eval/pii.ts",
     "eval:injecao": "tsx --env-file-if-exists=.env.local eval/injecao.ts",
     "seguranca:bundle": "node --env-file-if-exists=.env.local scripts/verificar-bundle.mjs",
-    "ci": "npm run lint && npm run typecheck && npm test && npm run base:revisar && npm audit --omit=dev && next build && npm run seguranca:bundle"
+    "ci": "npm run lint && npm run typecheck && npm test && npm run base:revisar && npm audit --omit=dev && next build && npm run seguranca:bundle",
+    "eval:plugins:gerar": "tsx eval/plugins/gerar.ts",
+    "eval:plugins": "tsx eval/plugins/run.ts",
+    "eval:plugins:a": "tsx --env-file-if-exists=.env.local eval/plugins/run.ts --a",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",
@@ -37,6 +41,8 @@
     "zxing-wasm": "3.1.6"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.2",
     "@types/react": "^19",
@@ -45,6 +51,7 @@
     "eslint-config-next": "16.4.6",
     "fast-check": "4.10.2",
     "pdf-lib": "^1.17.1",
+    "playwright-core": "1.65.0",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",

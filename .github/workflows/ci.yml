@@ -37,3 +37,7 @@ jobs:
         run: npx next build
       - name: Nenhum segredo no código do navegador
         run: npm run seguranca:bundle
+      - name: E2E (Playwright, celular, sem provedor de LLM)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e
