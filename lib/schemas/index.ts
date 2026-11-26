@@ -180,6 +180,9 @@ export type RespostaAnalisar =
       campos: CamposNormalizados;
       alertas: Alerta[];
       tipo: "notificacao_autuacao" | "notificacao_penalidade";
+      /** plugin que tratou o documento e seu nível de risco (seção 6) */
+      plugin: string;
+      risco: "verde" | "amarelo" | "vermelho" | "cinza";
       /** Aviso para a tela quando o modo de regras (sem Gemini) foi usado. */
       aviso_llm: string | null;
     }

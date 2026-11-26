@@ -1,14 +1,13 @@
+import { config } from "@/lib/config";
 import { carregarBase, type Base } from "@/lib/knowledge/base";
 import { avisoDeFallback, ErroLLM, type ClienteLLM, type MotivoFallback } from "@/lib/llm";
-import { config } from "@/lib/config";
-import { regrasLocais } from "@/lib/llm/heuristico";
 import { logEvento } from "@/lib/log";
-import { NOMES_CAMPOS, type CamposConfirmados, type CamposNormalizados, type ClassificacaoLLM, type ExtracaoLLM, type RespostaAnalisar } from "@/lib/schemas";
-import { normalizarExtracao, rebaixarPorQualidadeOCR, LIMIAR_CONFIANCA } from "./extract";
+import { classificarPorSinais, pluginsHabilitados, type PluginQualquer } from "@/lib/plugins/registro";
+import type { ParsedDocument, ResultadoExtracao } from "@/lib/plugins/tipos";
+import type { CamposNormalizados, RespostaAnalisar } from "@/lib/schemas";
 import { ingerir } from "./ingest";
 import { ErroOCRIlegivel, ErroOCRTempo, extrairTexto, type ResultadoOCR } from "./ocr";
-import { desmascarar, redigir, type ResultadoRedacao } from "./redact";
-import { alertasDeRegras, validarCampos } from "./validate";
+import { redigir, type ResultadoRedacao } from "./redact";
 
 export interface OpcoesAnalise {
   base?: Base;
@@ -26,10 +25,12 @@ export interface Diagnostico {
   textoOCR?: string;
   textoEnviado?: string;
   erroOCR?: "tempo" | "falha" | "ilegivel";
-  classificacao?: ClassificacaoLLM;
+  classificacao?: { tipo: string; motivo: string };
+  /** plugin que tratou o documento */
+  plugin?: string;
   /** de onde veio cada campo: regras locais ou LLM */
   origemCampos?: Record<string, "regras" | "llm">;
-  /** se o substituto determinístico entrou no lugar do Gemini, e por quê */
+  /** se o substituto determinístico entrou no lugar do LLM, e por quê */
   fallback?: MotivoFallback | null;
   etapaFinal: string;
 }
@@ -38,8 +39,10 @@ const LETRAS_MINIMAS = 40;
 const CONFIANCA_OCR_MINIMA = 0.3;
 
 /**
- * Pipeline até a tela de confirmação: ingest → OCR local → redação de PII → classify → extract → validate.
- * Só texto JÁ mascarado vai para o LLM. Nenhuma imagem sai do servidor. Nada é gravado.
+ * Pipeline até a tela de confirmação (seção 9):
+ * ingest → OCR local → redação de PII → classificação por SINAIS (regras) → plugin.extract (regras
+ * primeiro; LLM só para o que falta) → plugin.validate. Se nenhum sinal casar, cada plugin pode tentar
+ * reconhecer o documento com o LLM. Só texto JÁ mascarado vai ao LLM; nada é gravado.
  */
 export async function analisarDocumento(
   bytes: Uint8Array,
@@ -89,15 +92,9 @@ export async function analisarDocumento(
     // FAIL-CLOSED: redação com erro, texto grande demais ou dado pessoal residual => só regras locais
     logEvento("redact", `inseguro_${red.motivo}`, { residuos: red.residuos.length });
   }
-  // classificação/extração: provedor (texto mascarado) ou regras locais (quando a redação não é segura)
-  const viaLLM = {
-    classificarEExtrair: () => (red.seguro ? llm.classificarEExtrair(red.texto) : Promise.resolve(regrasLocais.classificarEExtrair(red.texto))),
-    classificar: () => (red.seguro ? llm.classificar(red.texto) : Promise.resolve(regrasLocais.classificar(red.texto))),
-    extrair: () => (red.seguro ? llm.extrair(red.texto) : Promise.resolve(regrasLocais.extrair(red.texto))),
-  };
   const motivoFallback = () => (red.seguro ? (llm.fallback?.() ?? null) : "privacidade");
 
-  // 4. classify (pré-checagem determinística de legibilidade, sem gastar cota)
+  // 4. pré-checagem determinística de legibilidade (sem gastar cota)
   diag.etapaFinal = "classify";
   const letras = red.texto.replace(/[^A-Za-zÀ-ú]/g, "").length;
   if (letras < LETRAS_MINIMAS || ocr.confianca < CONFIANCA_OCR_MINIMA) {
@@ -105,68 +102,53 @@ export async function analisarDocumento(
     logEvento("classify", "ilegivel_pre_checagem", { letras });
     return { resposta: respostaIlegivel(), diag };
   }
-  const combinado = opcoes.combinado ?? config().LLM_CLASSIFY_AND_EXTRACT_TOGETHER;
-  const ajustarOCR = (c: CamposNormalizados) =>
-    rebaixarPorQualidadeOCR(c, {
-      confianca: ocr.confianca,
-      linhasMascaradas: red.texto.split("\n"),
-      confiancasLinhas: ocr.linhas.map((l) => l.confianca),
-    });
-  // o "LLM" de LLM_PROVIDER=none é o próprio conjunto de regras: não há o que complementar
-  const temProvedor = red.seguro && llm.nome !== "heuristico";
 
-  // 4-5. REGRAS PRIMEIRO (locais, sem custo). O LLM só entra quando as regras não resolvem.
-  const regras = regrasLocais.classificarEExtrair(red.texto);
-  let cls: ClassificacaoLLM;
-  let campos: CamposNormalizados | null = null;
-  const origem: Record<string, "regras" | "llm"> = {};
+  const cfg = config();
+  const base = opcoes.base ?? carregarBase();
+  const ctx: ParsedDocument = {
+    red,
+    ocr,
+    hoje,
+    base,
+    prazoFinal: opcoes.prazoFinal,
+    combinado: opcoes.combinado ?? cfg.LLM_CLASSIFY_AND_EXTRACT_TOGETHER,
+  };
+  // o "LLM" de LLM_PROVIDER=none é o próprio conjunto de regras: não há o que complementar
+  const servicos = { llm, temProvedor: red.seguro && llm.nome !== "heuristico" };
+  const plugins = pluginsHabilitados(cfg);
+
+  // 5. classificação por SINAIS (regras) e extração pelo plugin
+  let escolhido: PluginQualquer | null = null;
+  let res: ResultadoExtracao<unknown> | null = null;
   try {
-    if (regras.tipo === "notificacao_autuacao" || regras.tipo === "notificacao_penalidade") {
-      // as regras reconheceram o título: a classificação delas vale
-      cls = { tipo: regras.tipo, motivo: regras.motivo };
+    for (const c of classificarPorSinais(red.texto, plugins)) {
       diag.etapaFinal = "extract";
-      const dasRegras = ajustarOCR(normalizarExtracao(regras.campos!, red.texto));
-      campos = dasRegras;
-      for (const n of NOMES_CAMPOS) origem[n] = "regras";
-      // campos vazios ou incertos nas regras: pede ao LLM (uma chamada) e usa o dele só onde for melhor
-      const precisam = NOMES_CAMPOS.filter((n) => dasRegras[n].status !== "ok");
-      if (temProvedor && precisam.length > 0) {
-        const doLLM = ajustarOCR(normalizarExtracao(await viaLLM.extrair(), red.texto));
-        for (const n of precisam) {
-          const l = doLLM[n];
-          // o LLM vale quando é confiável ou pelo menos tão seguro quanto as regras (foto ruim rebaixa os dois)
-          if (l.valor !== null && (l.status === "ok" || dasRegras[n].valor === null || l.confianca >= dasRegras[n].confianca)) {
-            dasRegras[n] = l;
-            origem[n] = "llm";
-          }
+      res = await c.plugin.extract(ctx, servicos);
+      if (res.reconhecido) {
+        escolhido = c.plugin;
+        break;
+      }
+    }
+    // nenhum sinal casou: o LLM decide (ambíguo), plugin a plugin
+    if (!escolhido && servicos.temProvedor) {
+      for (const p of plugins) {
+        if (!p.extractWithoutSignals) continue;
+        res = await p.extractWithoutSignals(ctx, servicos);
+        if (res.reconhecido) {
+          escolhido = p;
+          break;
         }
+        if (res.tipo === "ilegivel") break;
       }
-    } else if (temProvedor) {
-      // as regras não reconheceram (carta sem rótulos, layout novo, outro documento): o LLM decide
-      let extraido: ExtracaoLLM | null = null;
-      if (combinado) {
-        const r = await viaLLM.classificarEExtrair();
-        cls = { tipo: r.tipo, motivo: r.motivo };
-        extraido = r.campos;
-      } else {
-        cls = await viaLLM.classificar();
-      }
-      if (cls.tipo === "notificacao_autuacao" || cls.tipo === "notificacao_penalidade") {
-        diag.etapaFinal = "extract";
-        campos = ajustarOCR(normalizarExtracao(extraido ?? (await viaLLM.extrair()), red.texto));
-        for (const n of NOMES_CAMPOS) origem[n] = "llm";
-      }
-    } else {
-      cls = { tipo: regras.tipo, motivo: regras.motivo };
     }
   } catch (e) {
     return { resposta: erroLLM(e, diag.etapaFinal === "extract" ? "extract" : "classify"), diag };
   }
-  diag.classificacao = cls;
-  diag.origemCampos = origem;
+  diag.classificacao = res ? { tipo: res.tipo, motivo: res.motivo } : { tipo: "outro", motivo: "nenhum sinal de tipo conhecido" };
+  diag.origemCampos = res?.origemCampos ?? {};
   diag.fallback = motivoFallback();
-  if (cls.tipo === "ilegivel") return { resposta: respostaIlegivel(), diag };
-  if (cls.tipo === "outro" || !campos) {
+  if (res?.tipo === "ilegivel") return { resposta: respostaIlegivel(), diag };
+  if (!escolhido || !res?.dados) {
     logEvento("classify", "nao_suportado");
     return {
       resposta: {
@@ -178,51 +160,28 @@ export async function analisarDocumento(
       diag,
     };
   }
+  diag.plugin = escolhido.id;
 
-  // tipo do documento: compara extração x classificação
-  const tipoCls = cls.tipo === "notificacao_penalidade" ? "penalidade" : "autuacao";
-  const tc = campos.tipo_documento;
-  if (tc.valor === null) {
-    campos.tipo_documento = { valor: tipoCls, original: null, confianca: 0.6, trecho_origem: null, status: "baixa_confianca", motivos: ["Tipo deduzido pelo título do documento. Confira."] };
-  } else if (tc.valor !== tipoCls) {
-    tc.status = "inconsistente";
-    tc.motivos.push("Há sinais dos dois tipos de notificação no documento. Confira o título.");
-  } else if (tc.confianca < LIMIAR_CONFIANCA) {
-    tc.status = "baixa_confianca";
-  }
-
-  // 6. validate
+  // 6. validate (achados verificáveis, como fatos)
   diag.etapaFinal = "validate";
-  campos = validarCampos(campos, hoje);
-  const base = opcoes.base ?? carregarBase();
-  const alertas = alertasDeRegras(provisorios(campos), base);
-  const pendentes = Object.values(campos).filter((c) => c.status !== "ok").length;
+  const achados = escolhido.validate(res.dados, ctx);
+  const alertas = achados.filter((f) => f.base_ids).map((f) => ({ codigo: f.code, mensagem: f.message, base_ids: f.base_ids ?? [] }));
+  const dados = res.dados as { tipo: "notificacao_autuacao" | "notificacao_penalidade"; campos: CamposNormalizados };
+  const pendentes = Object.values(dados.campos).filter((c) => c.status !== "ok").length;
   logEvento("validate", "concluido", { pendentes, alertas: alertas.length, ms: Date.now() - t0 });
   diag.etapaFinal = "ok";
   diag.fallback = motivoFallback();
-  // valores reais para o próprio usuário conferir (os tokens só existem para o provedor)
-  for (const nome of ["orgao_autuador", "descricao", "local"] as const) {
-    const c = campos[nome];
-    if (c.valor) c.valor = desmascarar(c.valor, red.mapa);
-    if (c.original) c.original = desmascarar(c.original, red.mapa);
-  }
   return {
-    resposta: { ok: true, campos, alertas, tipo: cls.tipo, aviso_llm: avisoDeFallback(diag.fallback) },
+    resposta: {
+      ok: true,
+      plugin: escolhido.id,
+      risco: escolhido.risk,
+      campos: dados.campos,
+      alertas,
+      tipo: dados.tipo,
+      aviso_llm: avisoDeFallback(diag.fallback),
+    },
     diag,
-  };
-}
-
-function provisorios(c: CamposNormalizados): CamposConfirmados {
-  return {
-    orgao_autuador: c.orgao_autuador.valor,
-    data_infracao: c.data_infracao.valor,
-    data_emissao: c.data_emissao.valor,
-    codigo_infracao: c.codigo_infracao.valor,
-    descricao: c.descricao.valor,
-    valor_centavos: c.valor.valor ? Number(c.valor.valor) : null,
-    local: c.local.valor,
-    prazo_defesa: c.prazo_defesa.valor,
-    tipo_documento: c.tipo_documento.valor === "penalidade" ? "penalidade" : "autuacao",
   };
 }
 

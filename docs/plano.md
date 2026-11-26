@@ -30,7 +30,7 @@
 | C1 | **Base (seção 8)**: migração para `knowledge/<dominio>/`, ids com namespace e tabela de aliases, `verificado` → `verificado_fonte`, `reprovada` bloqueia, vigência, revisor. Verificação no CI: id duplicado, URL ausente, vigência vencida (falha); verificação antiga (aviso, `KB_STALE_DAYS`). Aviso "conteúdo ainda não revisado por profissional" junto de **cada** afirmação |
 | C2 | **Pesquisa das 9 pendências** nas fontes oficiais (Planalto, CONTRAN/Senatran): texto proposto com citação exata, URL e data, **tudo continua `a_verificar`**. Gera `docs/pacote_revisao.md` com perguntas objetivas para advogado/despachante. Nada é promovido sem fonte confirmada nesta sessão; nada vira "aprovada" |
 | C3 | **Arquitetura de plugins (seção 9)**: `DocumentPlugin`, registry, pipeline genérico (detectType → parse → barcode → redact → classify por sinais → extract → validate → confirmação → deadlines → retrieve → explain → verify → render), estado imutável por requisição, plugin `generico` como destino padrão |
-| C4 | **Multa como plugin**, sem mudar o comportamento observável; explicação no formato `afirmacoes[{texto, tipo, ref}]` com verificador atualizado |
+| C4 | **Multa como plugin**, sem mudar o comportamento observável. *(Alterado em 2026-11-26: o formato `afirmacoes[{texto, tipo, ref}]` passou para a Etapa D, junto com o plugin genérico — mudar prompt, schema e tela da explicação violaria "sem mudar o comportamento observável" da seção 12.1.)* |
 
 **Checkpoint C**: métricas iguais ou melhores que a linha de base. Se divergir, paro e reporto.
 
