@@ -3,8 +3,7 @@
  * sinal casa (ambíguo). Plugins podem ser desligados por FEATURE_<ID>=false.
  */
 import type { Config } from "@/lib/config";
-import { ehDecodificado } from "@/lib/documentos/febraban";
-import type { CodigoEncontrado } from "@/lib/pipeline/barcode";
+import { tipoDoCodigo, type CodigoEncontrado } from "@/lib/pipeline/barcode";
 import { normalizarTexto } from "@/lib/pipeline/extract";
 import { pluginBoleto } from "./boleto_bancario";
 import { pluginGenerico } from "./generico";
@@ -20,12 +19,8 @@ export const PLUGINS: PluginQualquer[] = [pluginMulta, pluginBoleto, pluginGuia,
 
 /** Destino quando nenhum plugin reconhece o documento (seção 9). Não tem sinais. */
 export const ID_GENERICO = pluginGenerico.id;
+export { tipoDoCodigo };
 
-/** boleto (47 dígitos ou código que não começa com 8) ou arrecadação (48, ou código com 8) */
-export function tipoDoCodigo(c: CodigoEncontrado): "boleto" | "arrecadacao" {
-  if (ehDecodificado(c.resultado)) return c.resultado.tipo === "boleto" ? "boleto" : "arrecadacao";
-  return c.digitos.length === 48 || (c.digitos.length === 44 && c.digitos[0] === "8") ? "arrecadacao" : "boleto";
-}
 
 export function pluginsHabilitados(cfg: Pick<Config, "features">): PluginQualquer[] {
   return PLUGINS.filter((p) => cfg.features[p.id] !== false);

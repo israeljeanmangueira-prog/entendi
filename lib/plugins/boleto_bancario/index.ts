@@ -6,8 +6,7 @@
  */
 import { dataValida, diferencaDias, formatarBR } from "@/lib/calendar/datas";
 import { datasDoFator, ehDecodificado, validarCodigo, type Boleto, type ErroCodigo } from "@/lib/documentos/febraban";
-import { melhorCodigo, type CodigoEncontrado } from "@/lib/pipeline/barcode";
-import { desmascarar } from "@/lib/pipeline/redact";
+import { melhorCodigo, tipoDoCodigo, type CodigoEncontrado } from "@/lib/pipeline/barcode";
 import { formatarReais } from "@/lib/pipeline/validadores";
 import type { AfirmacaoDocumento, CampoDocumento } from "@/lib/schemas";
 import { z } from "zod";
@@ -24,7 +23,7 @@ const soDigitos = (s: string | null | undefined) => (s ?? "").replace(/\D/g, "")
 /** valores confirmados chegam do navegador: só aceita o formato esperado */
 export const centavosOuNull = (s: string | null | undefined) => (s && /^\d{1,12}$/.test(s) ? Number(s) : null);
 export const dataOuNull = (s: string | null | undefined) => (s && /^\d{4}-\d{2}-\d{2}$/.test(s) && dataValida(s) ? s : null);
-const ehBoleto = (c: CodigoEncontrado) => ehDecodificado(c.resultado) && c.resultado.tipo === "boleto";
+const ehBoleto = (c: CodigoEncontrado) => tipoDoCodigo(c) === "boleto";
 
 export function descreverErros(erros: ErroCodigo[]): string {
   return erros
@@ -64,7 +63,9 @@ function camposDoCodigo(b: Boleto | null): Record<string, CampoDocumento> {
  * Análise pura, usada antes e depois da confirmação. `linha` é a linha digitável (ou código de barras) e
  * `linhaImpressa`, se houver, a do texto quando difere da lida no código de barras.
  */
-export function analisarBoleto(v: Record<string, string | null>, hoje: string) {
+export function analisarBoleto(v: Record<string, string | null>, hoje: string, origemLinha: "texto" | "confirmada" = "confirmada", etapaLeitura = false) {
+  // linha só lida pelo OCR (antes da confirmação): DV que não confere é mais provável erro de leitura que fraude
+  const leituraIncerta = origemLinha === "texto";
   const achados: Finding[] = [];
   const linha = soDigitos(v.linha_digitavel);
   const r = linha ? validarCodigo(linha, hoje) : null;
@@ -83,8 +84,10 @@ export function analisarBoleto(v: Record<string, string | null>, hoje: string) {
     const tamanho = r.erros.some((e) => e.codigo === "tamanho_invalido");
     achados.push({
       code: tamanho ? "tamanho_incorreto" : "dv_invalido",
-      severity: "alerta",
-      message: `A linha digitável não confere: ${descreverErros(r.erros)}.`,
+      severity: leituraIncerta ? "atencao" : "alerta",
+      message: leituraIncerta
+        ? `Não consegui ler a linha digitável com certeza (${descreverErros(r.erros)}). Confira os números com o papel.`
+        : `A linha digitável não confere: ${descreverErros(r.erros)}.`,
       fieldRefs: ["linha_digitavel"],
       base_ids: ["pagamentos.orientacao.codigo_nao_confere"],
     });
@@ -111,7 +114,7 @@ export function analisarBoleto(v: Record<string, string | null>, hoje: string) {
     if (vi !== null && b.valorCentavos !== null && vi !== b.valorCentavos) {
       achados.push({
         code: "valor_divergente",
-        severity: "alerta",
+        severity: etapaLeitura ? "atencao" : "alerta",
         message: `O valor no código (${formatarReais(b.valorCentavos)}) é diferente do valor impresso (${formatarReais(vi)}).`,
         fieldRefs: ["valor_codigo", "valor_impresso"],
         base_ids: ["pagamentos.orientacao.divergencia"],
@@ -121,7 +124,7 @@ export function analisarBoleto(v: Record<string, string | null>, hoje: string) {
     if (di && b.vencimento && di !== b.vencimento) {
       achados.push({
         code: "vencimento_divergente",
-        severity: "alerta",
+        severity: etapaLeitura ? "atencao" : "alerta",
         message: `O vencimento pelo código (${formatarBR(b.vencimento)}) é diferente do vencimento impresso (${formatarBR(di)}).`,
         fieldRefs: ["vencimento_codigo", "vencimento_impresso"],
         base_ids: ["pagamentos.orientacao.divergencia"],
@@ -131,7 +134,7 @@ export function analisarBoleto(v: Record<string, string | null>, hoje: string) {
     if (bi.length === 3 && bi !== b.banco) {
       achados.push({
         code: "banco_divergente",
-        severity: "alerta",
+        severity: etapaLeitura ? "atencao" : "alerta",
         message: `O banco no código (${b.banco}) é diferente do banco impresso no documento (${bi}).`,
         fieldRefs: ["banco_codigo", "banco_impresso"],
         base_ids: ["pagamentos.orientacao.divergencia"],
@@ -188,17 +191,19 @@ export const pluginBoleto: DocumentPlugin<DadosDocumento, Record<string, string 
       return { reconhecido: false, tipo: "outro", motivo: "sem código de boleto", dados: null, origemCampos: {} };
     }
     const principal = melhorCodigo(boletos);
-    const linha = principal && ehDecodificado(principal.resultado) ? principal.resultado.linhaDigitavel : null;
+    const linha = principal ? (ehDecodificado(principal.resultado) ? principal.resultado.linhaDigitavel : principal.digitos) : null;
     // linha do TEXTO, quando o código de barras foi lido da imagem e a impressa é outra
-    const doTexto = boletos.find((c) => c.fonte === "texto" && c !== principal);
+    // só linha impressa VÁLIDA: OCR que leu errado não vira "adulteração" (quem adultera calcula DVs válidos)
+    const doTexto = boletos.find((c) => c.fonte === "texto" && c.resultado.valido && c !== principal);
     const impressa = principal?.fonte === "imagem" && doTexto && ehDecodificado(doTexto.resultado) ? doTexto.resultado.linhaDigitavel : null;
 
-    const texto = ctx.red.texto || ctx.ocr.texto;
+    // leitura LOCAL dos valores impressos (nada sai do servidor): o texto mascarado esconderia números úteis
+    const texto = ctx.ocr.texto;
     const valor = valorImpresso(texto, ROTULO_VALOR);
     const venc = dataImpressa(texto, ROTULO_VENC);
     const banco = BANCO_IMPRESSO.exec(texto);
     const benef = aposRotulo(texto, ROTULO_BENEF, /\S[^\n]{2,90}/);
-    const nomeBenef = benef ? desmascarar(benef.bruto.trim(), ctx.red.mapa) : null;
+    const nomeBenef = benef ? benef.bruto.trim() : null;
 
     const valores: Record<string, string | null> = {
       linha_digitavel: linha,
@@ -208,7 +213,7 @@ export const pluginBoleto: DocumentPlugin<DadosDocumento, Record<string, string 
       banco_impresso: banco?.[1] ?? null,
       beneficiario: nomeBenef,
     };
-    const { boleto, resultado } = analisarBoleto(valores, ctx.hoje);
+    const { boleto, resultado } = analisarBoleto(valores, ctx.hoje, principal?.fonte === "texto" ? "texto" : "confirmada", true);
     const fonteLinha: CampoDocumento["fonte"] = principal?.fonte === "imagem" ? "codigo" : principal?.fonte === "usuario" ? "usuario" : "texto";
     const campos: Record<string, CampoDocumento> = {
       linha_digitavel: campo("Linha digitável", "digitos", fonteLinha, linha, {
@@ -235,7 +240,7 @@ export const pluginBoleto: DocumentPlugin<DadosDocumento, Record<string, string 
 
   validate(data, ctx) {
     const v = Object.fromEntries(Object.entries(data.campos).map(([k, c]) => [k, c.valor]));
-    return analisarBoleto(v, ctx.hoje).achados;
+    return analisarBoleto(v, ctx.hoje, data.campos.linha_digitavel?.fonte === "texto" ? "texto" : "confirmada", true).achados;
   },
 
   explicarDocumento(_tipo, confirmados, { hoje, base }) {

@@ -131,3 +131,36 @@ describe("pipeline com linha digitada e explicação", () => {
     expect(explicarDocumento({ plugin: "inexistente", tipo: "x", campos: {} }, HOJE, base)).toBeNull();
   });
 });
+
+describe("severidade antes e depois da confirmação", () => {
+  it("antes de confirmar, divergência com o impresso (lido por OCR) é atenção; depois, alerta", () => {
+    const l = boleto("2026-12-10", 15050);
+    const v = { linha_digitavel: l, valor_impresso: "15000" };
+    expect(analisarBoleto(v, HOJE, "confirmada", true).achados.find((a) => a.code === "valor_divergente")?.severity).toBe("atencao");
+    expect(analisarBoleto(v, HOJE).achados.find((a) => a.code === "valor_divergente")?.severity).toBe("alerta");
+  });
+  it("linha só lida do texto com DV errado: atenção, pedindo para conferir com o papel", () => {
+    const a = analisarBoleto({ linha_digitavel: trocar(boleto("2026-12-10", 1), 3) }, HOJE, "texto", true).achados[0];
+    expect(a).toMatchObject({ code: "dv_invalido", severity: "atencao" });
+    expect(a.message).toMatch(/Confira os números com o papel/);
+  });
+});
+
+describe("leitura da linha no texto (casos achados no eval)", () => {
+  it("código do banco impresso antes da linha ('001-9 …') não impede achar a linha", () => {
+    const l = boleto("2026-12-10", 15050, "001");
+    const impressa = `001-9 ${l.slice(0, 5)}.${l.slice(5, 10)} ${l.slice(10, 15)}.${l.slice(15, 21)} ${l.slice(21, 26)}.${l.slice(26, 32)} ${l[32]} ${l.slice(33)}`;
+    const r = codigosNoTexto(impressa, HOJE);
+    expect(r.find((c) => c.digitos === l)?.resultado.valido).toBe(true);
+  });
+  it("guia impressa em 4 blocos com um dígito perdido pelo OCR vira guia (tamanho), não boleto", () => {
+    const l = guia("5", 12345);
+    const blocos = [0, 12, 24, 36].map((i) => `${l.slice(i, i + 11)}-${l[i + 11]}`);
+    blocos[1] = blocos[1].slice(1); // OCR comeu um dígito
+    const r = codigosNoTexto(blocos.join(" "), HOJE);
+    const c = r.find((x) => x.digitos.length === 47)!;
+    expect(c.formato).toBe("arrecadacao");
+    expect(classificarPorSinais("x", PLUGINS, [c])[0].plugin.id).toBe("guia_arrecadacao");
+    expect(codigos(analisarGuia({ linha_digitavel: c.digitos }, HOJE, "texto", true))).toContain("tamanho_incorreto");
+  });
+});

@@ -56,7 +56,7 @@ export const MAX_CHARS_VERIFICAVEIS = 50_000;
 
 const ROTULOS: { re: RegExp; tipo: TipoPII }[] = [
   {
-    re: /^([^A-Za-zÀ-ú]{0,8}(?:nome(?:\s+do\s+(?:propriet[aá]rio|condutor|infrator|destinat[aá]rio))?|propriet[aá]rio(?:\s*\/\s*arrendat[aá]rio)?|arrendat[aá]rio|condutor(?:\s+infrator)?|infrator|destinat[aá]rio|respons[aá]vel|interessado|contribuinte|notificad[oa]|titular|sacado|pagador|ao\(?\s*a?\)?\s*sr\.?\(?a?\)?)(?:\s*[:\-–]|\s+(?!d[aoe]s?\s)(?=\S)|\s*$))(.*)$/i,
+    re: /^([^A-Za-zÀ-ú]{0,8}(?:nome(?:\s+do\s+(?:propriet[aá]rio|condutor|infrator|destinat[aá]rio))?|propriet[aá]rio(?:\s*\/\s*arrendat[aá]rio)?|arrendat[aá]rio|condutor(?:\s+infrator)?|infrator|destinat[aá]rio|respons[aá]vel|interessado|contribu[ií]nte|notificad[oa]|titular|sacado|pagador|cliente|paciente|segurad[oa]|locat[aá]ri[oa]|alun[oa]|associad[oa]|ao\(?\s*a?\)?\s*sr\.?\(?a?\)?)(?:\s*[:\-–]|\s+(?!d[aoe]s?\s)(?=\S)|\s*$))(.*)$/i,
     tipo: "NOME",
   },
   {
@@ -181,7 +181,7 @@ function redigirInterno(texto: string, contagem: Partial<Record<TipoPII, number>
     /(^|[^A-Za-zÀ-ú])((?:nome|endere[cç]o|logradouro|bairro|cpf[\w/.]{0,6}|cnpj|cnh|renavam|placa|cep|contribuinte|notificad[oa]|titular)\s*[:;])([^\n]*)/gi,
     (m, antes: string, rotulo: string, resto: string) => {
       if (!resto.trim() || /^\s*\[[A-Z_]+_\d+\]\s*$/.test(resto)) return m;
-      const tipo: TipoPII = /^nome|contribuinte|notificad|titular/i.test(rotulo) ? "NOME" : /^(endere|logradouro|bairro)/i.test(rotulo) ? "ENDERECO" : "DADO_PESSOAL";
+      const tipo: TipoPII = /^nome|contribu[ií]nte|notificad|titular|cliente|paciente|segurad|locat|alun|associad|sacado|pagador/i.test(rotulo) ? "NOME" : /^(endere|logradouro|bairro)/i.test(rotulo) ? "ENDERECO" : "DADO_PESSOAL";
       inc(tipo);
       return `${antes}${rotulo} ${tag(tipo, resto)}`;
     },

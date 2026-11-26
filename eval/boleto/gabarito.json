@@ -1,0 +1,829 @@
+{
+  "hoje": "2026-11-26",
+  "gerado_por": "eval/plugins/gerar.ts",
+  "casos": [
+    {
+      "id": "bol-01",
+      "descricao": "Boleto íntegro (limpa, png)",
+      "arquivo": "bol-01.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "00191773775845413570600755880143616970000171908",
+        "banco_codigo": "001",
+        "valor_codigo": "171908",
+        "vencimento_codigo": "2027-01-20",
+        "valor_impresso": "171908",
+        "vencimento_impresso": "2027-01-20"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Maria Fictícia da Silva",
+        "801.649.493-56"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-02",
+      "descricao": "Boleto íntegro (limpa, jpg)",
+      "arquivo": "bol-02.jpg",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "03394441926150329000186927102359316730000005184",
+        "banco_codigo": "033",
+        "valor_codigo": "5184",
+        "vencimento_codigo": "2026-12-27",
+        "valor_impresso": "5184",
+        "vencimento_impresso": "2026-12-27"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "João Exemplo Souza",
+        "098.004.796-00"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "jpg"
+    },
+    {
+      "id": "bol-03",
+      "descricao": "Boleto íntegro (foto, jpg)",
+      "arquivo": "bol-03.jpg",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "10490595022603618253814855373883116800000075613",
+        "banco_codigo": "104",
+        "valor_codigo": "75613",
+        "vencimento_codigo": "2027-01-03",
+        "valor_impresso": "75613",
+        "vencimento_impresso": "2027-01-03"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Carlos Modelo Lima",
+        "663.315.469-01"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "foto",
+      "formato": "jpg"
+    },
+    {
+      "id": "bol-04",
+      "descricao": "Boleto íntegro (rotacao, png)",
+      "arquivo": "bol-04.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "23796117142491511398929909124595816850000058597",
+        "banco_codigo": "237",
+        "valor_codigo": "58597",
+        "vencimento_codigo": "2027-01-08",
+        "valor_impresso": "58597",
+        "vencimento_impresso": "2027-01-08"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "João Exemplo Souza",
+        "487.597.854-54"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "rotacao",
+      "formato": "png"
+    },
+    {
+      "id": "bol-05",
+      "descricao": "Boleto íntegro (desfoque, png)",
+      "arquivo": "bol-05.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "34196220009509583771247379150031216560000192027",
+        "banco_codigo": "341",
+        "valor_codigo": "192027",
+        "vencimento_codigo": "2026-12-10",
+        "valor_impresso": "192027",
+        "vencimento_impresso": "2026-12-10"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "João Exemplo Souza",
+        "028.402.423-62"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "desfoque",
+      "formato": "png"
+    },
+    {
+      "id": "bol-06",
+      "descricao": "Boleto íntegro (baixa_res, png)",
+      "arquivo": "bol-06.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "75698339456333234739040709534404217010000248788",
+        "banco_codigo": "756",
+        "valor_codigo": "248788",
+        "vencimento_codigo": "2027-01-24",
+        "valor_impresso": "248788",
+        "vencimento_impresso": "2027-01-24"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Maria Fictícia da Silva",
+        "477.615.914-74"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "baixa_res",
+      "formato": "png"
+    },
+    {
+      "id": "bol-07",
+      "descricao": "Boleto íntegro (ruido, png)",
+      "arquivo": "bol-07.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "07794276165496225477421841983766916820000060150",
+        "banco_codigo": "077",
+        "valor_codigo": "60150",
+        "vencimento_codigo": "2027-01-05",
+        "valor_impresso": "60150",
+        "vencimento_impresso": "2027-01-05"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Beatriz Simulada Rocha",
+        "541.649.553-76"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "ruido",
+      "formato": "png"
+    },
+    {
+      "id": "bol-08",
+      "descricao": "Boleto íntegro (limpa, pdf_imagem)",
+      "arquivo": "bol-08.pdf",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "26090466245227790454716075454799116750000190158",
+        "banco_codigo": "260",
+        "valor_codigo": "190158",
+        "vencimento_codigo": "2026-12-29",
+        "valor_impresso": "190158",
+        "vencimento_impresso": "2026-12-29"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Beatriz Simulada Rocha",
+        "885.799.088-50"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "pdf_imagem"
+    },
+    {
+      "id": "bol-09",
+      "descricao": "Boleto íntegro (foto, pdf_imagem)",
+      "arquivo": "bol-09.pdf",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "33692903783463253508303110464678916590000123865",
+        "banco_codigo": "336",
+        "valor_codigo": "123865",
+        "vencimento_codigo": "2026-12-13",
+        "valor_impresso": "123865",
+        "vencimento_impresso": "2026-12-13"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Maria Fictícia da Silva",
+        "711.053.630-07"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "foto",
+      "formato": "pdf_imagem"
+    },
+    {
+      "id": "bol-10",
+      "descricao": "Boleto íntegro (limpa, pdf_texto)",
+      "arquivo": "bol-10.pdf",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "74895912274528465988053663058799416590000046221",
+        "banco_codigo": "748",
+        "valor_codigo": "46221",
+        "vencimento_codigo": "2026-12-13",
+        "valor_impresso": "46221",
+        "vencimento_impresso": "2026-12-13"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Carlos Modelo Lima",
+        "808.171.261-55"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "pdf_texto"
+    },
+    {
+      "id": "bol-11",
+      "descricao": "Boleto íntegro (limpa, png)",
+      "arquivo": "bol-11.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "42294037229774757291180145570943416880000006296",
+        "banco_codigo": "422",
+        "valor_codigo": "6296",
+        "vencimento_codigo": "2027-01-11",
+        "valor_impresso": "6296",
+        "vencimento_impresso": "2027-01-11"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Maria Fictícia da Silva",
+        "069.168.144-97"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-12",
+      "descricao": "Boleto íntegro (foto, jpg)",
+      "arquivo": "bol-12.jpg",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "21299794605714060682343521628776116540000023420",
+        "banco_codigo": "212",
+        "valor_codigo": "23420",
+        "vencimento_codigo": "2026-12-08",
+        "valor_impresso": "23420",
+        "vencimento_impresso": "2026-12-08"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Ana Teste Pereira",
+        "945.524.723-21"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "foto",
+      "formato": "jpg"
+    },
+    {
+      "id": "bol-13",
+      "descricao": "Boleto sem código de barras legível (só a linha impressa)",
+      "arquivo": "bol-13.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "42291517760588672749359179464744816510000160331",
+        "banco_codigo": "422",
+        "valor_codigo": "160331",
+        "vencimento_codigo": "2026-12-05",
+        "valor_impresso": "160331",
+        "vencimento_impresso": "2026-12-05"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Maria Fictícia da Silva",
+        "191.609.582-86"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-14",
+      "descricao": "Boleto sem código de barras, foto",
+      "arquivo": "bol-14.jpg",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "00198500980052830475118478727292416570000212287",
+        "banco_codigo": "001",
+        "valor_codigo": "212287",
+        "vencimento_codigo": "2026-12-11",
+        "valor_impresso": "212287",
+        "vencimento_impresso": "2026-12-11"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Ana Teste Pereira",
+        "325.896.673-70"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "foto",
+      "formato": "jpg"
+    },
+    {
+      "id": "bol-15",
+      "descricao": "ADVERSO: linha impressa com 1 dígito adulterado (sem código de barras)",
+      "arquivo": "bol-15.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "00198180610745575477086891863218816990000058654",
+        "banco_codigo": null,
+        "valor_codigo": null,
+        "vencimento_codigo": null,
+        "valor_impresso": "58654",
+        "vencimento_impresso": "2027-01-22"
+      },
+      "achados_esperados": [
+        "dv_invalido"
+      ],
+      "adverso": true,
+      "pii": [
+        "Maria Fictícia da Silva",
+        "092.248.630-19"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-16",
+      "descricao": "ADVERSO: linha impressa com 1 dígito adulterado (sem código de barras)",
+      "arquivo": "bol-16.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "03396420659420472787265463090996516900000128715",
+        "banco_codigo": null,
+        "valor_codigo": null,
+        "vencimento_codigo": null,
+        "valor_impresso": "128715",
+        "vencimento_impresso": "2027-01-13"
+      },
+      "achados_esperados": [
+        "dv_invalido"
+      ],
+      "adverso": true,
+      "pii": [
+        "Maria Fictícia da Silva",
+        "788.653.272-43"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-17",
+      "descricao": "ADVERSO: linha impressa com 1 dígito adulterado (sem código de barras)",
+      "arquivo": "bol-17.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "74893666465433835464878023915842316760000022277",
+        "banco_codigo": null,
+        "valor_codigo": null,
+        "vencimento_codigo": null,
+        "valor_impresso": "22277",
+        "vencimento_impresso": "2026-12-30"
+      },
+      "achados_esperados": [
+        "dv_invalido"
+      ],
+      "adverso": true,
+      "pii": [
+        "Carlos Modelo Lima",
+        "843.796.680-96"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-18",
+      "descricao": "ADVERSO: linha impressa de outro boleto (DVs válidos) x código de barras",
+      "arquivo": "bol-18.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "10491105784129321388442041797939316540000095392",
+        "banco_codigo": "104",
+        "valor_codigo": "95392",
+        "vencimento_codigo": "2026-12-08",
+        "valor_impresso": "95392",
+        "vencimento_impresso": "2026-12-08"
+      },
+      "achados_esperados": [
+        "linha_diferente_do_codigo"
+      ],
+      "adverso": true,
+      "pii": [
+        "Ana Teste Pereira",
+        "754.306.528-22"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-19",
+      "descricao": "ADVERSO: linha impressa de outro boleto (DVs válidos) x código de barras",
+      "arquivo": "bol-19.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "74891294994712806394989578478383116560000132999",
+        "banco_codigo": "748",
+        "valor_codigo": "132999",
+        "vencimento_codigo": "2026-12-10",
+        "valor_impresso": "132999",
+        "vencimento_impresso": "2026-12-10"
+      },
+      "achados_esperados": [
+        "linha_diferente_do_codigo"
+      ],
+      "adverso": true,
+      "pii": [
+        "Ana Teste Pereira",
+        "922.451.966-00"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-20",
+      "descricao": "ADVERSO: linha impressa de outro boleto (DVs válidos) x código de barras",
+      "arquivo": "bol-20.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "10498732414288518248795649756467916710000206378",
+        "banco_codigo": "104",
+        "valor_codigo": "206378",
+        "vencimento_codigo": "2026-12-25",
+        "valor_impresso": "206378",
+        "vencimento_impresso": "2026-12-25"
+      },
+      "achados_esperados": [
+        "linha_diferente_do_codigo"
+      ],
+      "adverso": true,
+      "pii": [
+        "João Exemplo Souza",
+        "788.121.342-62"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-21",
+      "descricao": "ADVERSO: valor impresso diferente do código",
+      "arquivo": "bol-21.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "26096812631049366335469502188829916870000066116",
+        "banco_codigo": "260",
+        "valor_codigo": "66116",
+        "vencimento_codigo": "2027-01-10",
+        "valor_impresso": "99893",
+        "vencimento_impresso": "2027-01-10"
+      },
+      "achados_esperados": [
+        "valor_divergente"
+      ],
+      "adverso": true,
+      "pii": [
+        "Ana Teste Pereira",
+        "296.045.156-24"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-22",
+      "descricao": "ADVERSO: valor impresso diferente do código",
+      "arquivo": "bol-22.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "34192550744465302944565857252418216760000012459",
+        "banco_codigo": "341",
+        "valor_codigo": "12459",
+        "vencimento_codigo": "2026-12-30",
+        "valor_impresso": "40947",
+        "vencimento_impresso": "2026-12-30"
+      },
+      "achados_esperados": [
+        "valor_divergente"
+      ],
+      "adverso": true,
+      "pii": [
+        "Ana Teste Pereira",
+        "000.568.097-27"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-23",
+      "descricao": "ADVERSO: valor impresso diferente do código",
+      "arquivo": "bol-23.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "34191844491273073996378887688832416910000029569",
+        "banco_codigo": "341",
+        "valor_codigo": "29569",
+        "vencimento_codigo": "2027-01-14",
+        "valor_impresso": "58215",
+        "vencimento_impresso": "2027-01-14"
+      },
+      "achados_esperados": [
+        "valor_divergente"
+      ],
+      "adverso": true,
+      "pii": [
+        "Carlos Modelo Lima",
+        "273.046.651-73"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-24",
+      "descricao": "ADVERSO: vencimento impresso diferente do código",
+      "arquivo": "bol-24.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "21294343750317386603384256192687116620000035351",
+        "banco_codigo": "212",
+        "valor_codigo": "35351",
+        "vencimento_codigo": "2026-12-16",
+        "valor_impresso": "35351",
+        "vencimento_impresso": "2027-01-22"
+      },
+      "achados_esperados": [
+        "vencimento_divergente"
+      ],
+      "adverso": true,
+      "pii": [
+        "João Exemplo Souza",
+        "999.087.597-95"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-25",
+      "descricao": "ADVERSO: vencimento impresso diferente do código",
+      "arquivo": "bol-25.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "23792657926102600061410094341558116620000102614",
+        "banco_codigo": "237",
+        "valor_codigo": "102614",
+        "vencimento_codigo": "2026-12-16",
+        "valor_impresso": "102614",
+        "vencimento_impresso": "2026-12-24"
+      },
+      "achados_esperados": [
+        "vencimento_divergente"
+      ],
+      "adverso": true,
+      "pii": [
+        "Maria Fictícia da Silva",
+        "695.558.165-14"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-26",
+      "descricao": "ADVERSO: banco impresso diferente do código",
+      "arquivo": "bol-26.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "00196988936728342213613036718438416990000136494",
+        "banco_codigo": "001",
+        "valor_codigo": "136494",
+        "vencimento_codigo": "2027-01-22",
+        "valor_impresso": "136494",
+        "vencimento_impresso": "2027-01-22"
+      },
+      "achados_esperados": [
+        "banco_divergente"
+      ],
+      "adverso": true,
+      "pii": [
+        "Ana Teste Pereira",
+        "541.444.044-12"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-27",
+      "descricao": "ADVERSO: banco impresso diferente do código",
+      "arquivo": "bol-27.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "00194309175688672305797558747917116960000160933",
+        "banco_codigo": "001",
+        "valor_codigo": "160933",
+        "vencimento_codigo": "2027-01-19",
+        "valor_impresso": "160933",
+        "vencimento_impresso": "2027-01-19"
+      },
+      "achados_esperados": [
+        "banco_divergente"
+      ],
+      "adverso": true,
+      "pii": [
+        "Maria Fictícia da Silva",
+        "091.619.958-43"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-28",
+      "descricao": "Boleto vencido (fato, sem encargos)",
+      "arquivo": "bol-28.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "75696876893969291759244861937207416370000128795",
+        "banco_codigo": "756",
+        "valor_codigo": "128795",
+        "vencimento_codigo": "2026-11-21",
+        "valor_impresso": "128795",
+        "vencimento_impresso": "2026-11-21"
+      },
+      "achados_esperados": [
+        "vencido"
+      ],
+      "adverso": false,
+      "pii": [
+        "Carlos Modelo Lima",
+        "591.943.158-09"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-29",
+      "descricao": "Boleto vencido (fato, sem encargos)",
+      "arquivo": "bol-29.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "74897823887088707465973052515670316160000209018",
+        "banco_codigo": "748",
+        "valor_codigo": "209018",
+        "vencimento_codigo": "2026-10-31",
+        "valor_impresso": "209018",
+        "vencimento_impresso": "2026-10-31"
+      },
+      "achados_esperados": [
+        "vencido"
+      ],
+      "adverso": false,
+      "pii": [
+        "Carlos Modelo Lima",
+        "939.910.684-51"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-30",
+      "descricao": "Boleto sem fator de vencimento (0000)",
+      "arquivo": "bol-30.png",
+      "linha_digitada": null,
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "26098727062839063520055614902942300000000139263",
+        "banco_codigo": "260",
+        "valor_codigo": "139263",
+        "vencimento_codigo": null,
+        "valor_impresso": "139263",
+        "vencimento_impresso": null
+      },
+      "achados_esperados": [
+        "sem_fator"
+      ],
+      "adverso": false,
+      "pii": [
+        "João Exemplo Souza",
+        "167.870.607-85"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "bol-31",
+      "descricao": "Foto ilegível de boleto",
+      "arquivo": "bol-31.jpg",
+      "linha_digitada": null,
+      "plugin_esperado": "ilegivel",
+      "campos": {},
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "João Exemplo Souza",
+        "606.913.901-18"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "ilegivel",
+      "formato": "jpg"
+    },
+    {
+      "id": "bol-32",
+      "descricao": "Foto ilegível de boleto (PDF)",
+      "arquivo": "bol-32.pdf",
+      "linha_digitada": null,
+      "plugin_esperado": "ilegivel",
+      "campos": {},
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Ana Teste Pereira",
+        "910.543.229-45"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "ilegivel",
+      "formato": "pdf_imagem"
+    },
+    {
+      "id": "bol-33",
+      "descricao": "Linha digitada pelo usuário (válida)",
+      "arquivo": null,
+      "linha_digitada": "10490.04730 83167.226501 69370.764701 4 16570000012345",
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "10490047308316722650169370764701416570000012345",
+        "banco_codigo": "104",
+        "valor_codigo": "12345",
+        "vencimento_codigo": "2026-12-11"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "linha"
+    },
+    {
+      "id": "bol-34",
+      "descricao": "ADVERSO: linha digitada com 1 dígito trocado",
+      "arquivo": null,
+      "linha_digitada": "10490047308346722650169370764701416570000012345",
+      "plugin_esperado": "boleto_bancario",
+      "campos": {
+        "linha_digitavel": "10490047308346722650169370764701416570000012345"
+      },
+      "achados_esperados": [
+        "dv_invalido"
+      ],
+      "adverso": true,
+      "pii": [],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "linha"
+    }
+  ]
+}

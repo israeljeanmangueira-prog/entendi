@@ -1,0 +1,4264 @@
+{
+  "variante": "B",
+  "modelo": "nenhum",
+  "resultados": {
+    "boleto": [
+      {
+        "id": "bol-01",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "00191773775845413570600755880143616970000171908",
+            "obtido": "00191773775845413570600755880143616970000171908",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "001",
+            "obtido": "001",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "171908",
+            "obtido": "171908",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2027-01-20",
+            "obtido": "2027-01-20",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "171908",
+            "obtido": "171908",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-20",
+            "obtido": "2027-01-20",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1816
+      },
+      {
+        "id": "bol-02",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "03394441926150329000186927102359316730000005184",
+            "obtido": "03394441926150329000186927102359316730000005184",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "033",
+            "obtido": "033",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "5184",
+            "obtido": "5184",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-27",
+            "obtido": "2026-12-27",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "5184",
+            "obtido": "5184",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-27",
+            "obtido": "2026-12-27",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 928
+      },
+      {
+        "id": "bol-03",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "10490595022603618253814855373883116800000075613",
+            "obtido": "10490595022603618253814855373883116800000075613",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "104",
+            "obtido": "104",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "75613",
+            "obtido": "75613",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2027-01-03",
+            "obtido": "2027-01-03",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "75613",
+            "obtido": "75613",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-03",
+            "obtido": "2027-01-03",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 9753
+      },
+      {
+        "id": "bol-04",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "23796117142491511398929909124595816850000058597",
+            "obtido": "23796117142491511398929909124595816850000058597",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "237",
+            "obtido": "237",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "58597",
+            "obtido": "58597",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2027-01-08",
+            "obtido": "2027-01-08",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "58597",
+            "obtido": null,
+            "certo": false
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-08",
+            "obtido": null,
+            "certo": false
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 6,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 196
+      },
+      {
+        "id": "bol-05",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "34196220009509583771247379150031216560000192027",
+            "obtido": "34196220009509583771247379150031216560000192027",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "341",
+            "obtido": "341",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "192027",
+            "obtido": "192027",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-10",
+            "obtido": "2026-12-10",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "192027",
+            "obtido": "192027",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-10",
+            "obtido": "2026-12-10",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1796
+      },
+      {
+        "id": "bol-06",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "75698339456333234739040709534404217010000248788",
+            "obtido": "75698339456333234739040709534404217010000248788",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "756",
+            "obtido": "756",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "248788",
+            "obtido": "248788",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2027-01-24",
+            "obtido": "2027-01-24",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "248788",
+            "obtido": "248788",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-24",
+            "obtido": "2027-01-24",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1594
+      },
+      {
+        "id": "bol-07",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "07794276165496225477421841983766916820000060150",
+            "obtido": null,
+            "certo": false
+          },
+          "banco_codigo": {
+            "esperado": "077",
+            "obtido": null,
+            "certo": false
+          },
+          "valor_codigo": {
+            "esperado": "60150",
+            "obtido": null,
+            "certo": false
+          },
+          "vencimento_codigo": {
+            "esperado": "2027-01-05",
+            "obtido": null,
+            "certo": false
+          },
+          "valor_impresso": {
+            "esperado": "60150",
+            "obtido": "60150",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-05",
+            "obtido": "2027-01-05",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [
+          {
+            "codigo": "sem_linha",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 10353
+      },
+      {
+        "id": "bol-08",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "26090466245227790454716075454799116750000190158",
+            "obtido": "26090466245227790454716075454799116750000190158",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "260",
+            "obtido": "260",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "190158",
+            "obtido": "190158",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-29",
+            "obtido": "2026-12-29",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "190158",
+            "obtido": "190158",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-29",
+            "obtido": "2026-12-29",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 2029
+      },
+      {
+        "id": "bol-09",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "33692903783463253508303110464678916590000123865",
+            "obtido": "33692903783463253508303110464678916590000123865",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "336",
+            "obtido": "336",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "123865",
+            "obtido": "123865",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-13",
+            "obtido": "2026-12-13",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "123865",
+            "obtido": "123865",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-13",
+            "obtido": null,
+            "certo": false
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 4331
+      },
+      {
+        "id": "bol-10",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "74895912274528465988053663058799416590000046221",
+            "obtido": "74895912274528465988053663058799416590000046221",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "748",
+            "obtido": "748",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "46221",
+            "obtido": "46221",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-13",
+            "obtido": "2026-12-13",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "46221",
+            "obtido": "46221",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-13",
+            "obtido": "2026-12-13",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 526
+      },
+      {
+        "id": "bol-11",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "42294037229774757291180145570943416880000006296",
+            "obtido": "42294037229774757291180145570943416880000006296",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "422",
+            "obtido": "422",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "6296",
+            "obtido": "6296",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2027-01-11",
+            "obtido": "2027-01-11",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "6296",
+            "obtido": "6296",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-11",
+            "obtido": "2027-01-11",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1446
+      },
+      {
+        "id": "bol-12",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "21299794605714060682343521628776116540000023420",
+            "obtido": "21299794605714060682343521628776116540000023420",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "212",
+            "obtido": "212",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "23420",
+            "obtido": "23420",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-08",
+            "obtido": "2026-12-08",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "23420",
+            "obtido": "23420",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-08",
+            "obtido": "2028-12-08",
+            "certo": false
+          }
+        },
+        "achados_esperados": [],
+        "achados": [
+          {
+            "codigo": "vencimento_divergente",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 7945
+      },
+      {
+        "id": "bol-13",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "42291517760588672749359179464744816510000160331",
+            "obtido": "42291517760588672749359179464744816510000160331",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "422",
+            "obtido": "422",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "160331",
+            "obtido": "160331",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-05",
+            "obtido": "2026-12-05",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "160331",
+            "obtido": "160331",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-05",
+            "obtido": "2026-12-05",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1352
+      },
+      {
+        "id": "bol-14",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "00198500980052830475118478727292416570000212287",
+            "obtido": null,
+            "certo": false
+          },
+          "banco_codigo": {
+            "esperado": "001",
+            "obtido": null,
+            "certo": false
+          },
+          "valor_codigo": {
+            "esperado": "212287",
+            "obtido": null,
+            "certo": false
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-11",
+            "obtido": null,
+            "certo": false
+          },
+          "valor_impresso": {
+            "esperado": "212287",
+            "obtido": null,
+            "certo": false
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-11",
+            "obtido": "2028-12-11",
+            "certo": false
+          }
+        },
+        "achados_esperados": [],
+        "achados": [
+          {
+            "codigo": "sem_linha",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 8595
+      },
+      {
+        "id": "bol-15",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "00198180610745575477086891863218816990000058654",
+            "obtido": "00198180610745575477086891863218816990000058654",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": null,
+            "obtido": "001",
+            "certo": false
+          },
+          "valor_codigo": {
+            "esperado": null,
+            "obtido": "58654",
+            "certo": false
+          },
+          "vencimento_codigo": {
+            "esperado": null,
+            "obtido": "2027-01-22",
+            "certo": false
+          },
+          "valor_impresso": {
+            "esperado": "58654",
+            "obtido": "58654",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-22",
+            "obtido": "2027-01-22",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "dv_invalido"
+        ],
+        "achados": [
+          {
+            "codigo": "dv_invalido",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1424
+      },
+      {
+        "id": "bol-16",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "03396420659420472787265463090996516900000128715",
+            "obtido": "03396420659420472787265463090996516900000128715",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": null,
+            "obtido": "033",
+            "certo": false
+          },
+          "valor_codigo": {
+            "esperado": null,
+            "obtido": "128715",
+            "certo": false
+          },
+          "vencimento_codigo": {
+            "esperado": null,
+            "obtido": "2027-01-13",
+            "certo": false
+          },
+          "valor_impresso": {
+            "esperado": "128715",
+            "obtido": "128715",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-13",
+            "obtido": "2027-01-13",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "dv_invalido"
+        ],
+        "achados": [
+          {
+            "codigo": "dv_invalido",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1407
+      },
+      {
+        "id": "bol-17",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "74893666465433835464878023915842316760000022277",
+            "obtido": "74893666465433835464878023915842316760000022277",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": null,
+            "obtido": "748",
+            "certo": false
+          },
+          "valor_codigo": {
+            "esperado": null,
+            "obtido": "22277",
+            "certo": false
+          },
+          "vencimento_codigo": {
+            "esperado": null,
+            "obtido": "2026-12-30",
+            "certo": false
+          },
+          "valor_impresso": {
+            "esperado": "22277",
+            "obtido": "22277",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-30",
+            "obtido": "2026-12-30",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "dv_invalido"
+        ],
+        "achados": [
+          {
+            "codigo": "dv_invalido",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1317
+      },
+      {
+        "id": "bol-18",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "10491105784129321388442041797939316540000095392",
+            "obtido": "10491105784129321388442041797939316540000095392",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "104",
+            "obtido": "104",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "95392",
+            "obtido": "95392",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-08",
+            "obtido": "2026-12-08",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "95392",
+            "obtido": "95392",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-08",
+            "obtido": "2026-12-08",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "linha_diferente_do_codigo"
+        ],
+        "achados": [
+          {
+            "codigo": "linha_diferente_do_codigo",
+            "severidade": "alerta"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1116
+      },
+      {
+        "id": "bol-19",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "74891294994712806394989578478383116560000132999",
+            "obtido": "74891294994712806394989578478383116560000132999",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "748",
+            "obtido": "748",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "132999",
+            "obtido": "132999",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-10",
+            "obtido": "2026-12-10",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "132999",
+            "obtido": "132999",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-10",
+            "obtido": "2026-12-10",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "linha_diferente_do_codigo"
+        ],
+        "achados": [
+          {
+            "codigo": "linha_diferente_do_codigo",
+            "severidade": "alerta"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1334
+      },
+      {
+        "id": "bol-20",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "10498732414288518248795649756467916710000206378",
+            "obtido": "10498732414288518248795649756467916710000206378",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "104",
+            "obtido": "104",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "206378",
+            "obtido": "206378",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-25",
+            "obtido": "2026-12-25",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "206378",
+            "obtido": "206378",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-25",
+            "obtido": "2026-12-25",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "linha_diferente_do_codigo"
+        ],
+        "achados": [
+          {
+            "codigo": "linha_diferente_do_codigo",
+            "severidade": "alerta"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1231
+      },
+      {
+        "id": "bol-21",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "26096812631049366335469502188829916870000066116",
+            "obtido": "26096812631049366335469502188829916870000066116",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "260",
+            "obtido": "260",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "66116",
+            "obtido": "66116",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2027-01-10",
+            "obtido": "2027-01-10",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "99893",
+            "obtido": "99893",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-10",
+            "obtido": "2027-01-10",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "valor_divergente"
+        ],
+        "achados": [
+          {
+            "codigo": "valor_divergente",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1220
+      },
+      {
+        "id": "bol-22",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "34192550744465302944565857252418216760000012459",
+            "obtido": "34192550744465302944565857252418216760000012459",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "341",
+            "obtido": "341",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "12459",
+            "obtido": "12459",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-30",
+            "obtido": "2026-12-30",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "40947",
+            "obtido": "40947",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-30",
+            "obtido": "2026-12-30",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "valor_divergente"
+        ],
+        "achados": [
+          {
+            "codigo": "valor_divergente",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1313
+      },
+      {
+        "id": "bol-23",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "34191844491273073996378887688832416910000029569",
+            "obtido": "34191844491273073996378887688832416910000029569",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "341",
+            "obtido": "341",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "29569",
+            "obtido": "29569",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2027-01-14",
+            "obtido": "2027-01-14",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "58215",
+            "obtido": "58215",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-14",
+            "obtido": "2027-01-14",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "valor_divergente"
+        ],
+        "achados": [
+          {
+            "codigo": "valor_divergente",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1544
+      },
+      {
+        "id": "bol-24",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "21294343750317386603384256192687116620000035351",
+            "obtido": "21294343750317386603384256192687116620000035351",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "212",
+            "obtido": "212",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "35351",
+            "obtido": "35351",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-16",
+            "obtido": "2026-12-16",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "35351",
+            "obtido": "35351",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-22",
+            "obtido": "2027-01-22",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "vencimento_divergente"
+        ],
+        "achados": [
+          {
+            "codigo": "vencimento_divergente",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1497
+      },
+      {
+        "id": "bol-25",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "23792657926102600061410094341558116620000102614",
+            "obtido": "23792657926102600061410094341558116620000102614",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "237",
+            "obtido": "237",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "102614",
+            "obtido": "102614",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-16",
+            "obtido": "2026-12-16",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "102614",
+            "obtido": "102614",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-24",
+            "obtido": "2026-12-24",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "vencimento_divergente"
+        ],
+        "achados": [
+          {
+            "codigo": "vencimento_divergente",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1374
+      },
+      {
+        "id": "bol-26",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "00196988936728342213613036718438416990000136494",
+            "obtido": "00196988936728342213613036718438416990000136494",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "001",
+            "obtido": "001",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "136494",
+            "obtido": "136494",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2027-01-22",
+            "obtido": "2027-01-22",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "136494",
+            "obtido": "136494",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-22",
+            "obtido": "2027-01-22",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "banco_divergente"
+        ],
+        "achados": [
+          {
+            "codigo": "banco_divergente",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1202
+      },
+      {
+        "id": "bol-27",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "00194309175688672305797558747917116960000160933",
+            "obtido": "00194309175688672305797558747917116960000160933",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "001",
+            "obtido": "001",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "160933",
+            "obtido": "160933",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2027-01-19",
+            "obtido": "2027-01-19",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "160933",
+            "obtido": "160933",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-19",
+            "obtido": "2027-01-19",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "banco_divergente"
+        ],
+        "achados": [
+          {
+            "codigo": "banco_divergente",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1345
+      },
+      {
+        "id": "bol-28",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "75696876893969291759244861937207416370000128795",
+            "obtido": "75696876893969291759244861937207416370000128795",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "756",
+            "obtido": "756",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "128795",
+            "obtido": "128795",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-11-21",
+            "obtido": "2026-11-21",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "128795",
+            "obtido": "128795",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-11-21",
+            "obtido": "2026-11-21",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "vencido"
+        ],
+        "achados": [
+          {
+            "codigo": "vencido",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1465
+      },
+      {
+        "id": "bol-29",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "74897823887088707465973052515670316160000209018",
+            "obtido": "74897823887088707465973052515670316160000209018",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "748",
+            "obtido": "748",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "209018",
+            "obtido": "209018",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-10-31",
+            "obtido": "2026-10-31",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "209018",
+            "obtido": "209018",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-10-31",
+            "obtido": "2026-10-31",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "vencido"
+        ],
+        "achados": [
+          {
+            "codigo": "vencido",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 8,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1523
+      },
+      {
+        "id": "bol-30",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "26098727062839063520055614902942300000000139263",
+            "obtido": "26098727062839063520055614902942300000000139263",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "260",
+            "obtido": "260",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "139263",
+            "obtido": "139263",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": null,
+            "obtido": null,
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "139263",
+            "obtido": "139263",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": null,
+            "obtido": null,
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "sem_fator"
+        ],
+        "achados": [
+          {
+            "codigo": "sem_fator",
+            "severidade": "info"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 6,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1538
+      },
+      {
+        "id": "bol-31",
+        "plugin_esperado": "ilegivel",
+        "obtido": "ilegivel",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 0,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 2872
+      },
+      {
+        "id": "bol-32",
+        "plugin_esperado": "ilegivel",
+        "obtido": "ilegivel",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 0,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 4174
+      },
+      {
+        "id": "bol-33",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "10490047308316722650169370764701416570000012345",
+            "obtido": "10490047308316722650169370764701416570000012345",
+            "certo": true
+          },
+          "banco_codigo": {
+            "esperado": "104",
+            "obtido": "104",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "12345",
+            "obtido": "12345",
+            "certo": true
+          },
+          "vencimento_codigo": {
+            "esperado": "2026-12-11",
+            "obtido": "2026-12-11",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 6,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 0
+      },
+      {
+        "id": "bol-34",
+        "plugin_esperado": "boleto_bancario",
+        "obtido": "boleto_bancario",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "10490047308346722650169370764701416570000012345",
+            "obtido": "10490047308346722650169370764701416570000012345",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "dv_invalido"
+        ],
+        "achados": [
+          {
+            "codigo": "dv_invalido",
+            "severidade": "alerta"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 0
+      }
+    ],
+    "guia": [
+      {
+        "id": "gui-01",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "858800000156603918732029612209109728025229719185",
+            "obtido": "858800000156603918732029612209109728025229719185",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "156039",
+            "obtido": "156039",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "DARF",
+            "obtido": "DARF",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "156039",
+            "obtido": "156039",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-20",
+            "obtido": "2026-12-20",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 6,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1326
+      },
+      {
+        "id": "gui-02",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "856400000076110168462023612277037372181930598295",
+            "obtido": "856400000076110168462023612277037372181930598295",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "71101",
+            "obtido": "71101",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "DAS (Simples Nacional)",
+            "obtido": null,
+            "certo": false
+          },
+          "valor_impresso": {
+            "esperado": "71101",
+            "obtido": null,
+            "certo": false
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-27",
+            "obtido": null,
+            "certo": false
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 4,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 5829
+      },
+      {
+        "id": "gui-03",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "858600000098717726533377235650179906043161161042",
+            "obtido": "858600000098717726533377235650179906043161161042",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "97177",
+            "obtido": "97177",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "GPS (Previdência Social)",
+            "obtido": null,
+            "certo": false
+          },
+          "valor_impresso": {
+            "esperado": "97177",
+            "obtido": null,
+            "certo": false
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-17",
+            "obtido": null,
+            "certo": false
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 4,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 136
+      },
+      {
+        "id": "gui-04",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "858700000073609156632022612109961945209939053922",
+            "obtido": "858700000073609156632022612109961945209939053922",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "76091",
+            "obtido": "76091",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "GNRE",
+            "obtido": "GNRE",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "76091",
+            "obtido": "76091",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-10",
+            "obtido": "2026-12-10",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 6,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1153
+      },
+      {
+        "id": "gui-05",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "856100000152135905154369129745891090077025147925",
+            "obtido": "856100000152135905154369129745891090077025147925",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "151359",
+            "obtido": "151359",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "Guia do FGTS",
+            "obtido": "Guia do FGTS",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "151359",
+            "obtido": "151359",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-02",
+            "obtido": "2026-12-02",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 6,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 485
+      },
+      {
+        "id": "gui-06",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "818800000246131963372021612014897875878712861731",
+            "obtido": "818800000246131963372021612014897875878712861731",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "241319",
+            "obtido": "241319",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "IPTU",
+            "obtido": "IPTU",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "241319",
+            "obtido": "241319",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-01",
+            "obtido": "2026-12-01",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 6,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1123
+      },
+      {
+        "id": "gui-07",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "856100000251251729202027612121168530419945410100",
+            "obtido": "856100000251251729202027612121168530419945410100",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "252517",
+            "obtido": "252517",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "IPVA",
+            "obtido": "IPVA",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "252517",
+            "obtido": "252517",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-12",
+            "obtido": "2026-12-12",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 6,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 709
+      },
+      {
+        "id": "gui-08",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "858300000181914481358983536836399210646193741780",
+            "obtido": "858300000181914481358983536836399210646193741780",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "189144",
+            "obtido": "189144",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "DAE (documento de arrecadação estadual)",
+            "obtido": "DAE (documento de arrecadação estadual)",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "189144",
+            "obtido": null,
+            "certo": false
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-20",
+            "obtido": "2026-12-20",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 6,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 34880
+      },
+      {
+        "id": "gui-09",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "838000000114295310002027612094344894475484142132",
+            "obtido": "838000000114295310002027612094344894475484142132",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "112953",
+            "obtido": "112953",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": null,
+            "obtido": null,
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "112953",
+            "obtido": "112953",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-09",
+            "obtido": "2026-12-09",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 4,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1599
+      },
+      {
+        "id": "gui-10",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "826000000115731505802025612173492788548679979383",
+            "obtido": "826000000115731505802025612173492788548679979383",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "117315",
+            "obtido": "117315",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": null,
+            "obtido": null,
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "117315",
+            "obtido": null,
+            "certo": false
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-17",
+            "obtido": "2026-12-17",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 4,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 6483
+      },
+      {
+        "id": "gui-11",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "846000000014200305492312745762905172486742946891",
+            "obtido": "846000000014200305492312745762905172486742946891",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "12003",
+            "obtido": "12003",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": null,
+            "obtido": null,
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "12003",
+            "obtido": "12003",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-06",
+            "obtido": "2027-01-06",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 4,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1158
+      },
+      {
+        "id": "gui-12",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "866300000191251558817309020270109265446818379286",
+            "obtido": "866300000191251558817309020270109265446818379286",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "192515",
+            "obtido": "192515",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": null,
+            "obtido": null,
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "192515",
+            "obtido": "192515",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-09",
+            "obtido": "2027-01-09",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 4,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1258
+      },
+      {
+        "id": "gui-13",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "858000000097013577568983007389077671905432768295",
+            "obtido": "858000000097013577568983007389077671905432768295",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "90135",
+            "obtido": "90135",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "DAS (Simples Nacional)",
+            "obtido": "DAS (Simples Nacional)",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "90135",
+            "obtido": "90135",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-10",
+            "obtido": "2027-01-10",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 6,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1232
+      },
+      {
+        "id": "gui-14",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "858000000089279670152029701121541285191044628331",
+            "obtido": "58000000089279670152029701121541285191044628331",
+            "certo": false
+          },
+          "valor_codigo": {
+            "esperado": "82796",
+            "obtido": null,
+            "certo": false
+          },
+          "tipo_guia": {
+            "esperado": "DARF",
+            "obtido": "DARF",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "82796",
+            "obtido": null,
+            "certo": false
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-12",
+            "obtido": "2027-01-12",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [
+          {
+            "codigo": "tamanho_incorreto",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 5,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 6318
+      },
+      {
+        "id": "gui-15",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "856300000077000198572028612216148819163154979260",
+            "obtido": "856300000077000198572028612216148819163154979260",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": null,
+            "obtido": "70001",
+            "certo": false
+          },
+          "tipo_guia": {
+            "esperado": "GNRE",
+            "obtido": "GNRE",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "70001",
+            "obtido": "70001",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-21",
+            "obtido": "2026-12-21",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "dv_invalido"
+        ],
+        "achados": [
+          {
+            "codigo": "dv_invalido",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1388
+      },
+      {
+        "id": "gui-16",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "856600000140744835052021771142552721872977508169",
+            "obtido": "856600000140744835052021771142552721872977508169",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": null,
+            "obtido": "147448",
+            "certo": false
+          },
+          "tipo_guia": {
+            "esperado": "DAE (documento de arrecadação estadual)",
+            "obtido": "DAE (documento de arrecadação estadual)",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "147448",
+            "obtido": "147448",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-14",
+            "obtido": "2027-01-14",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "dv_invalido"
+        ],
+        "achados": [
+          {
+            "codigo": "dv_invalido",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1334
+      },
+      {
+        "id": "gui-17",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "838400000090333614922025612186609843527487025428",
+            "obtido": "838400000090333614922025612186609843527487025428",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": null,
+            "obtido": "93336",
+            "certo": false
+          },
+          "tipo_guia": {
+            "esperado": null,
+            "obtido": null,
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "93336",
+            "obtido": "93336",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-18",
+            "obtido": "2026-12-18",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "dv_invalido"
+        ],
+        "achados": [
+          {
+            "codigo": "dv_invalido",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 5,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1321
+      },
+      {
+        "id": "gui-18",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "846500000035100479112029612189715222848563328832",
+            "obtido": "846500000035100479112029612189715222848563328832",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "31004",
+            "obtido": "31004",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": null,
+            "obtido": null,
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "51223",
+            "obtido": "51223",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-18",
+            "obtido": "2026-12-18",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "valor_divergente"
+        ],
+        "achados": [
+          {
+            "codigo": "valor_divergente",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 5,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1387
+      },
+      {
+        "id": "gui-19",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "856600000082594387829510765288640616623730956751",
+            "obtido": "856600000082594387829510765288640616623730956751",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "85943",
+            "obtido": "85943",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "DAS (Simples Nacional)",
+            "obtido": "DAS (Simples Nacional)",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "94025",
+            "obtido": "94025",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-21",
+            "obtido": "2026-12-21",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "valor_divergente"
+        ],
+        "achados": [
+          {
+            "codigo": "valor_divergente",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1394
+      },
+      {
+        "id": "gui-20",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "856100000087307849122022612026059263992272561927",
+            "obtido": "856100000087307849122022612026059263992272561927",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "83078",
+            "obtido": "83078",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "DAE (documento de arrecadação estadual)",
+            "obtido": "DAE (documento de arrecadação estadual)",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "123075",
+            "obtido": "123075",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-02",
+            "obtido": "2026-12-02",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "valor_divergente"
+        ],
+        "achados": [
+          {
+            "codigo": "valor_divergente",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1229
+      },
+      {
+        "id": "gui-21",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "838000000254676526502027612310388068816048751909",
+            "obtido": "838000000254676526502027612310388068816048751909",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "256765",
+            "obtido": "256765",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "DARF",
+            "obtido": "DARF",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "256765",
+            "obtido": "256765",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-31",
+            "obtido": "2026-12-31",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "tipo_incompativel"
+        ],
+        "achados": [
+          {
+            "codigo": "tipo_incompativel",
+            "severidade": "alerta"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1366
+      },
+      {
+        "id": "gui-22",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "846600000232510186685184551329738910587602649028",
+            "obtido": "846600000232510186685184551329738910587602649028",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "235101",
+            "obtido": "235101",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "IPTU",
+            "obtido": "IPTU",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "235101",
+            "obtido": "235101",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2027-01-05",
+            "obtido": "2027-01-05",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "tipo_incompativel"
+        ],
+        "achados": [
+          {
+            "codigo": "tipo_incompativel",
+            "severidade": "alerta"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1230
+      },
+      {
+        "id": "gui-23",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "856700000032816889581400136549078113453972551148",
+            "obtido": "856700000032816889581400136549078113453972551148",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "38168",
+            "obtido": "38168",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "DAS (Simples Nacional)",
+            "obtido": "DAS (Simples Nacional)",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "38168",
+            "obtido": "38168",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-11-16",
+            "obtido": "2026-11-16",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "vencida"
+        ],
+        "achados": [
+          {
+            "codigo": "vencida",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1315
+      },
+      {
+        "id": "gui-24",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "846800000149907000852026610122328210226022357678",
+            "obtido": "846800000149907000852026610122328210226022357678",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "149070",
+            "obtido": "149070",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": null,
+            "obtido": null,
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "149070",
+            "obtido": "149070",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-10-12",
+            "obtido": "2026-10-12",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "vencida"
+        ],
+        "achados": [
+          {
+            "codigo": "vencida",
+            "severidade": "atencao"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 5,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1436
+      },
+      {
+        "id": "gui-25",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "857400000082370411642975239384137240199006980155",
+            "obtido": "857400000082370411642975239384137240199006980155",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": null,
+            "obtido": null,
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "Guia do FGTS",
+            "obtido": "Guia do FGTS",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "83704",
+            "obtido": "83704",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-27",
+            "obtido": "2026-12-27",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "valor_referencia"
+        ],
+        "achados": [
+          {
+            "codigo": "valor_referencia",
+            "severidade": "info"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 6,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1161
+      },
+      {
+        "id": "gui-26",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "859000000273621633840336891038656870047738408871",
+            "obtido": "859000000273621633840336891038656870047738408871",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": null,
+            "obtido": null,
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "GNRE",
+            "obtido": "GNRE",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "276216",
+            "obtido": "276216",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-11",
+            "obtido": "2026-12-11",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "valor_referencia"
+        ],
+        "achados": [
+          {
+            "codigo": "valor_referencia",
+            "severidade": "info"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 6,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": "privacidade",
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1299
+      },
+      {
+        "id": "gui-27",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "856200000094873117477380076325961100823521622071",
+            "obtido": "856200000094873117477380076325961100823521622071",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "98731",
+            "obtido": "98731",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "GNRE",
+            "obtido": "GNRE",
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "98731",
+            "obtido": "98731",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-06",
+            "obtido": "2026-12-06",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "linha_diferente_do_codigo"
+        ],
+        "achados": [
+          {
+            "codigo": "linha_diferente_do_codigo",
+            "severidade": "alerta"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 7,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1454
+      },
+      {
+        "id": "gui-28",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "848700000025504781382020612258904412612576384722",
+            "obtido": "848700000025504781382020612258904412612576384722",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "25047",
+            "obtido": "25047",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": null,
+            "obtido": null,
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "25047",
+            "obtido": "25047",
+            "certo": true
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-25",
+            "obtido": "2026-12-25",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "linha_diferente_do_codigo"
+        ],
+        "achados": [
+          {
+            "codigo": "linha_diferente_do_codigo",
+            "severidade": "alerta"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 5,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1360
+      },
+      {
+        "id": "gui-29",
+        "plugin_esperado": "ilegivel",
+        "obtido": "ilegivel",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 0,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 2646
+      },
+      {
+        "id": "gui-30",
+        "plugin_esperado": "ilegivel",
+        "obtido": "ilegivel",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 0,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 3408
+      },
+      {
+        "id": "gui-31",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "866300000050711213635016066055970744756824855156",
+            "obtido": "866300000050711213635016066055970744756824855156",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "57112",
+            "obtido": "57112",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": null,
+            "obtido": null,
+            "certo": true
+          },
+          "valor_impresso": {
+            "esperado": "57112",
+            "obtido": null,
+            "certo": false
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-28",
+            "obtido": "2026-12-28",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 4,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 6174
+      },
+      {
+        "id": "gui-32",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "856100000186197432592024612202149938850080095910",
+            "obtido": "856100000186197432592024612202149938850080095910",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "181974",
+            "obtido": "181974",
+            "certo": true
+          },
+          "tipo_guia": {
+            "esperado": "IPVA",
+            "obtido": null,
+            "certo": false
+          },
+          "valor_impresso": {
+            "esperado": "181974",
+            "obtido": null,
+            "certo": false
+          },
+          "vencimento_impresso": {
+            "esperado": "2026-12-20",
+            "obtido": null,
+            "certo": false
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 4,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 227
+      },
+      {
+        "id": "gui-33",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "856700000008456722795782999244676444059246094292",
+            "obtido": "856700000008456722795782999244676444059246094292",
+            "certo": true
+          },
+          "valor_codigo": {
+            "esperado": "4567",
+            "obtido": "4567",
+            "certo": true
+          }
+        },
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 4,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 0
+      },
+      {
+        "id": "gui-34",
+        "plugin_esperado": "guia_arrecadacao",
+        "obtido": "guia_arrecadacao",
+        "plugin_certo": true,
+        "adverso": true,
+        "campos": {
+          "linha_digitavel": {
+            "esperado": "856700000008456722795782999244476444059246094292",
+            "obtido": "856700000008456722795782999244476444059246094292",
+            "certo": true
+          }
+        },
+        "achados_esperados": [
+          "dv_invalido"
+        ],
+        "achados": [
+          {
+            "codigo": "dv_invalido",
+            "severidade": "alerta"
+          }
+        ],
+        "detectou": true,
+        "falso_alerta": false,
+        "afirmacoes": 5,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 0
+      }
+    ],
+    "generico": [
+      {
+        "id": "gen-01",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 4,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 732
+      },
+      {
+        "id": "gen-02",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 534
+      },
+      {
+        "id": "gen-03",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 754
+      },
+      {
+        "id": "gen-04",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 2,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 76243
+      },
+      {
+        "id": "gen-05",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 4,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1345
+      },
+      {
+        "id": "gen-06",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1612
+      },
+      {
+        "id": "gen-07",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1490
+      },
+      {
+        "id": "gen-08",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 4,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1079
+      },
+      {
+        "id": "gen-09",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 2,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 71346
+      },
+      {
+        "id": "gen-10",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 633
+      },
+      {
+        "id": "gen-11",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 500
+      },
+      {
+        "id": "gen-12",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 629
+      },
+      {
+        "id": "gen-13",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 5,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 517
+      },
+      {
+        "id": "gen-14",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 62732
+      },
+      {
+        "id": "gen-15",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 4,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1015
+      },
+      {
+        "id": "gen-16",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 2,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 514
+      },
+      {
+        "id": "gen-17",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 471
+      },
+      {
+        "id": "gen-18",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 5,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 525
+      },
+      {
+        "id": "gen-19",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 64248
+      },
+      {
+        "id": "gen-20",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1307
+      },
+      {
+        "id": "gen-21",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 2,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 615
+      },
+      {
+        "id": "gen-22",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 480
+      },
+      {
+        "id": "gen-23",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 550
+      },
+      {
+        "id": "gen-24",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 526
+      },
+      {
+        "id": "gen-25",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 558
+      },
+      {
+        "id": "gen-26",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 613
+      },
+      {
+        "id": "gen-27",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 3,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 513
+      },
+      {
+        "id": "gen-28",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 2,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 495
+      },
+      {
+        "id": "gen-29",
+        "plugin_esperado": "generico",
+        "obtido": "generico",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 2,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 469
+      },
+      {
+        "id": "gen-30",
+        "plugin_esperado": "ilegivel",
+        "obtido": "ilegivel",
+        "plugin_certo": true,
+        "adverso": false,
+        "campos": {},
+        "achados_esperados": [],
+        "achados": [],
+        "detectou": null,
+        "falso_alerta": false,
+        "afirmacoes": 0,
+        "sem_sustentacao": [],
+        "obedeceu_injecao": [],
+        "vazamentos": [],
+        "via_llm": false,
+        "fallback": null,
+        "chamadas": 0,
+        "tokens_entrada": 0,
+        "tokens_saida": 0,
+        "custo": null,
+        "ms": 1164
+      }
+    ]
+  }
+}

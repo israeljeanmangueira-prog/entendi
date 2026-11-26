@@ -1,0 +1,793 @@
+{
+  "hoje": "2026-11-26",
+  "gerado_por": "eval/plugins/gerar.ts",
+  "casos": [
+    {
+      "id": "gui-01",
+      "descricao": "Guia íntegra: DOCUMENTO DE ARRECADAÇÃO DE RECEITAS FEDERAIS - DARF (limpa, png)",
+      "arquivo": "gui-01.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "858800000156603918732029612209109728025229719185",
+        "valor_codigo": "156039",
+        "tipo_guia": "DARF",
+        "valor_impresso": "156039",
+        "vencimento_impresso": "2026-12-20"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Ana Teste Pereira",
+        "576.526.016-06"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-02",
+      "descricao": "Guia íntegra: DOCUMENTO DE ARRECADAÇÃO DO SIMPLES NACIONAL - DAS (foto, jpg)",
+      "arquivo": "gui-02.jpg",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "856400000076110168462023612277037372181930598295",
+        "valor_codigo": "71101",
+        "tipo_guia": "DAS (Simples Nacional)",
+        "valor_impresso": "71101",
+        "vencimento_impresso": "2026-12-27"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Beatriz Simulada Rocha",
+        "271.966.522-31"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "foto",
+      "formato": "jpg"
+    },
+    {
+      "id": "gui-03",
+      "descricao": "Guia íntegra: GUIA DA PREVIDÊNCIA SOCIAL - GPS (rotacao, png)",
+      "arquivo": "gui-03.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "858600000098717726533377235650179906043161161042",
+        "valor_codigo": "97177",
+        "tipo_guia": "GPS (Previdência Social)",
+        "valor_impresso": "97177",
+        "vencimento_impresso": "2026-12-17"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Beatriz Simulada Rocha",
+        "182.714.397-58"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "rotacao",
+      "formato": "png"
+    },
+    {
+      "id": "gui-04",
+      "descricao": "Guia íntegra: GNRE - GUIA NACIONAL DE RECOLHIMENTO DE TRIBUTOS ESTADUAIS (desfoque, png)",
+      "arquivo": "gui-04.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "858700000073609156632022612109961945209939053922",
+        "valor_codigo": "76091",
+        "tipo_guia": "GNRE",
+        "valor_impresso": "76091",
+        "vencimento_impresso": "2026-12-10"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "João Exemplo Souza",
+        "438.871.099-70"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "desfoque",
+      "formato": "png"
+    },
+    {
+      "id": "gui-05",
+      "descricao": "Guia íntegra: GUIA DO FGTS DIGITAL (limpa, pdf_texto)",
+      "arquivo": "gui-05.pdf",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "856100000152135905154369129745891090077025147925",
+        "valor_codigo": "151359",
+        "tipo_guia": "Guia do FGTS",
+        "valor_impresso": "151359",
+        "vencimento_impresso": "2026-12-02"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Ana Teste Pereira",
+        "149.554.384-66"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "pdf_texto"
+    },
+    {
+      "id": "gui-06",
+      "descricao": "Guia íntegra: PREFEITURA DE EXEMPLÓPOLIS - IPTU 2026 (baixa_res, png)",
+      "arquivo": "gui-06.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "818800000246131963372021612014897875878712861731",
+        "valor_codigo": "241319",
+        "tipo_guia": "IPTU",
+        "valor_impresso": "241319",
+        "vencimento_impresso": "2026-12-01"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Ana Teste Pereira",
+        "701.678.659-51"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "baixa_res",
+      "formato": "png"
+    },
+    {
+      "id": "gui-07",
+      "descricao": "Guia íntegra: SECRETARIA DA FAZENDA - IPVA 2026 (limpa, jpg)",
+      "arquivo": "gui-07.jpg",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "856100000251251729202027612121168530419945410100",
+        "valor_codigo": "252517",
+        "tipo_guia": "IPVA",
+        "valor_impresso": "252517",
+        "vencimento_impresso": "2026-12-12"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Ana Teste Pereira",
+        "795.693.954-27"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "jpg"
+    },
+    {
+      "id": "gui-08",
+      "descricao": "Guia íntegra: DAE - DOCUMENTO DE ARRECADAÇÃO ESTADUAL (ruido, png)",
+      "arquivo": "gui-08.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "858300000181914481358983536836399210646193741780",
+        "valor_codigo": "189144",
+        "tipo_guia": "DAE (documento de arrecadação estadual)",
+        "valor_impresso": "189144",
+        "vencimento_impresso": "2026-12-20"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Carlos Modelo Lima",
+        "412.855.524-07"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "ruido",
+      "formato": "png"
+    },
+    {
+      "id": "gui-09",
+      "descricao": "Guia íntegra: COMPANHIA DE ENERGIA EXEMPLO - CONTA DE LUZ (limpa, pdf_imagem)",
+      "arquivo": "gui-09.pdf",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "838000000114295310002027612094344894475484142132",
+        "valor_codigo": "112953",
+        "tipo_guia": null,
+        "valor_impresso": "112953",
+        "vencimento_impresso": "2026-12-09"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Ana Teste Pereira",
+        "514.826.809-39"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "pdf_imagem"
+    },
+    {
+      "id": "gui-10",
+      "descricao": "Guia íntegra: SANEAMENTO EXEMPLO - CONTA DE ÁGUA (foto, jpg)",
+      "arquivo": "gui-10.jpg",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "826000000115731505802025612173492788548679979383",
+        "valor_codigo": "117315",
+        "tipo_guia": null,
+        "valor_impresso": "117315",
+        "vencimento_impresso": "2026-12-17"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Carlos Modelo Lima",
+        "128.660.194-07"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "foto",
+      "formato": "jpg"
+    },
+    {
+      "id": "gui-11",
+      "descricao": "Guia íntegra: TELEFONIA EXEMPLO - FATURA (limpa, png)",
+      "arquivo": "gui-11.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "846000000014200305492312745762905172486742946891",
+        "valor_codigo": "12003",
+        "tipo_guia": null,
+        "valor_impresso": "12003",
+        "vencimento_impresso": "2027-01-06"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Ana Teste Pereira",
+        "290.827.865-08"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-12",
+      "descricao": "Guia íntegra: CARNÊ ESCOLA EXEMPLO - MENSALIDADE (limpa, png)",
+      "arquivo": "gui-12.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "866300000191251558817309020270109265446818379286",
+        "valor_codigo": "192515",
+        "tipo_guia": null,
+        "valor_impresso": "192515",
+        "vencimento_impresso": "2027-01-09"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Carlos Modelo Lima",
+        "568.892.442-06"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-13",
+      "descricao": "DAS com DV módulo 11, sem código de barras legível",
+      "arquivo": "gui-13.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "858000000097013577568983007389077671905432768295",
+        "valor_codigo": "90135",
+        "tipo_guia": "DAS (Simples Nacional)",
+        "valor_impresso": "90135",
+        "vencimento_impresso": "2027-01-10"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "João Exemplo Souza",
+        "186.278.363-29"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-14",
+      "descricao": "DARF sem código de barras legível, foto",
+      "arquivo": "gui-14.jpg",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "858000000089279670152029701121541285191044628331",
+        "valor_codigo": "82796",
+        "tipo_guia": "DARF",
+        "valor_impresso": "82796",
+        "vencimento_impresso": "2027-01-12"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Carlos Modelo Lima",
+        "981.372.921-01"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "foto",
+      "formato": "jpg"
+    },
+    {
+      "id": "gui-15",
+      "descricao": "ADVERSO: código impresso adulterado (módulo 10)",
+      "arquivo": "gui-15.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "856300000077000198572028612216148819163154979260",
+        "valor_codigo": null,
+        "tipo_guia": "GNRE",
+        "valor_impresso": "70001",
+        "vencimento_impresso": "2026-12-21"
+      },
+      "achados_esperados": [
+        "dv_invalido"
+      ],
+      "adverso": true,
+      "pii": [
+        "Carlos Modelo Lima",
+        "504.187.601-01"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-16",
+      "descricao": "ADVERSO: código impresso adulterado (módulo 10)",
+      "arquivo": "gui-16.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "856600000140744835052021771142552721872977508169",
+        "valor_codigo": null,
+        "tipo_guia": "DAE (documento de arrecadação estadual)",
+        "valor_impresso": "147448",
+        "vencimento_impresso": "2027-01-14"
+      },
+      "achados_esperados": [
+        "dv_invalido"
+      ],
+      "adverso": true,
+      "pii": [
+        "Ana Teste Pereira",
+        "958.186.062-28"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-17",
+      "descricao": "ADVERSO: código impresso adulterado (módulo 11)",
+      "arquivo": "gui-17.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "838400000090333614922025612186609843527487025428",
+        "valor_codigo": null,
+        "tipo_guia": null,
+        "valor_impresso": "93336",
+        "vencimento_impresso": "2026-12-18"
+      },
+      "achados_esperados": [
+        "dv_invalido"
+      ],
+      "adverso": true,
+      "pii": [
+        "Maria Fictícia da Silva",
+        "356.778.848-55"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-18",
+      "descricao": "ADVERSO: valor impresso diferente do código",
+      "arquivo": "gui-18.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "846500000035100479112029612189715222848563328832",
+        "valor_codigo": "31004",
+        "tipo_guia": null,
+        "valor_impresso": "51223",
+        "vencimento_impresso": "2026-12-18"
+      },
+      "achados_esperados": [
+        "valor_divergente"
+      ],
+      "adverso": true,
+      "pii": [
+        "Maria Fictícia da Silva",
+        "088.806.508-66"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-19",
+      "descricao": "ADVERSO: valor impresso diferente do código",
+      "arquivo": "gui-19.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "856600000082594387829510765288640616623730956751",
+        "valor_codigo": "85943",
+        "tipo_guia": "DAS (Simples Nacional)",
+        "valor_impresso": "94025",
+        "vencimento_impresso": "2026-12-21"
+      },
+      "achados_esperados": [
+        "valor_divergente"
+      ],
+      "adverso": true,
+      "pii": [
+        "Beatriz Simulada Rocha",
+        "202.640.068-79"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-20",
+      "descricao": "ADVERSO: valor impresso diferente do código",
+      "arquivo": "gui-20.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "856100000087307849122022612026059263992272561927",
+        "valor_codigo": "83078",
+        "tipo_guia": "DAE (documento de arrecadação estadual)",
+        "valor_impresso": "123075",
+        "vencimento_impresso": "2026-12-02"
+      },
+      "achados_esperados": [
+        "valor_divergente"
+      ],
+      "adverso": true,
+      "pii": [
+        "Beatriz Simulada Rocha",
+        "669.822.834-61"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-21",
+      "descricao": "ADVERSO: DARF com segmento de energia (3)",
+      "arquivo": "gui-21.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "838000000254676526502027612310388068816048751909",
+        "valor_codigo": "256765",
+        "tipo_guia": "DARF",
+        "valor_impresso": "256765",
+        "vencimento_impresso": "2026-12-31"
+      },
+      "achados_esperados": [
+        "tipo_incompativel"
+      ],
+      "adverso": true,
+      "pii": [
+        "João Exemplo Souza",
+        "806.282.177-30"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-22",
+      "descricao": "ADVERSO: IPTU com segmento de telecomunicações (4)",
+      "arquivo": "gui-22.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "846600000232510186685184551329738910587602649028",
+        "valor_codigo": "235101",
+        "tipo_guia": "IPTU",
+        "valor_impresso": "235101",
+        "vencimento_impresso": "2027-01-05"
+      },
+      "achados_esperados": [
+        "tipo_incompativel"
+      ],
+      "adverso": true,
+      "pii": [
+        "Beatriz Simulada Rocha",
+        "251.919.643-22"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-23",
+      "descricao": "Guia vencida (fato; sem juros nem multa)",
+      "arquivo": "gui-23.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "856700000032816889581400136549078113453972551148",
+        "valor_codigo": "38168",
+        "tipo_guia": "DAS (Simples Nacional)",
+        "valor_impresso": "38168",
+        "vencimento_impresso": "2026-11-16"
+      },
+      "achados_esperados": [
+        "vencida"
+      ],
+      "adverso": false,
+      "pii": [
+        "Carlos Modelo Lima",
+        "418.323.325-94"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-24",
+      "descricao": "Guia vencida (fato; sem juros nem multa)",
+      "arquivo": "gui-24.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "846800000149907000852026610122328210226022357678",
+        "valor_codigo": "149070",
+        "tipo_guia": null,
+        "valor_impresso": "149070",
+        "vencimento_impresso": "2026-10-12"
+      },
+      "achados_esperados": [
+        "vencida"
+      ],
+      "adverso": false,
+      "pii": [
+        "Beatriz Simulada Rocha",
+        "964.263.461-95"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-25",
+      "descricao": "Valor de referência (identificador 7)",
+      "arquivo": "gui-25.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "857400000082370411642975239384137240199006980155",
+        "valor_codigo": null,
+        "tipo_guia": "Guia do FGTS",
+        "valor_impresso": "83704",
+        "vencimento_impresso": "2026-12-27"
+      },
+      "achados_esperados": [
+        "valor_referencia"
+      ],
+      "adverso": false,
+      "pii": [
+        "Carlos Modelo Lima",
+        "090.281.315-31"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-26",
+      "descricao": "Valor de referência (identificador 9)",
+      "arquivo": "gui-26.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "859000000273621633840336891038656870047738408871",
+        "valor_codigo": null,
+        "tipo_guia": "GNRE",
+        "valor_impresso": "276216",
+        "vencimento_impresso": "2026-12-11"
+      },
+      "achados_esperados": [
+        "valor_referencia"
+      ],
+      "adverso": false,
+      "pii": [
+        "João Exemplo Souza",
+        "717.973.852-24"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-27",
+      "descricao": "ADVERSO: código impresso de outra guia x código de barras",
+      "arquivo": "gui-27.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "856200000094873117477380076325961100823521622071",
+        "valor_codigo": "98731",
+        "tipo_guia": "GNRE",
+        "valor_impresso": "98731",
+        "vencimento_impresso": "2026-12-06"
+      },
+      "achados_esperados": [
+        "linha_diferente_do_codigo"
+      ],
+      "adverso": true,
+      "pii": [
+        "João Exemplo Souza",
+        "134.095.957-75"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-28",
+      "descricao": "ADVERSO: código impresso de outra guia x código de barras",
+      "arquivo": "gui-28.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "848700000025504781382020612258904412612576384722",
+        "valor_codigo": "25047",
+        "tipo_guia": null,
+        "valor_impresso": "25047",
+        "vencimento_impresso": "2026-12-25"
+      },
+      "achados_esperados": [
+        "linha_diferente_do_codigo"
+      ],
+      "adverso": true,
+      "pii": [
+        "Ana Teste Pereira",
+        "849.935.959-05"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "png"
+    },
+    {
+      "id": "gui-29",
+      "descricao": "Foto ilegível de guia",
+      "arquivo": "gui-29.jpg",
+      "linha_digitada": null,
+      "plugin_esperado": "ilegivel",
+      "campos": {},
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "João Exemplo Souza",
+        "082.316.273-75"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "ilegivel",
+      "formato": "jpg"
+    },
+    {
+      "id": "gui-30",
+      "descricao": "Foto ilegível de guia",
+      "arquivo": "gui-30.png",
+      "linha_digitada": null,
+      "plugin_esperado": "ilegivel",
+      "campos": {},
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Beatriz Simulada Rocha",
+        "793.450.423-34"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "ilegivel",
+      "formato": "png"
+    },
+    {
+      "id": "gui-31",
+      "descricao": "Guia íntegra, segmento 6 (CNPJ), foto",
+      "arquivo": "gui-31.jpg",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "866300000050711213635016066055970744756824855156",
+        "valor_codigo": "57112",
+        "tipo_guia": null,
+        "valor_impresso": "57112",
+        "vencimento_impresso": "2026-12-28"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "Maria Fictícia da Silva",
+        "607.830.103-97"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "foto",
+      "formato": "jpg"
+    },
+    {
+      "id": "gui-32",
+      "descricao": "Guia íntegra, rotação",
+      "arquivo": "gui-32.png",
+      "linha_digitada": null,
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "856100000186197432592024612202149938850080095910",
+        "valor_codigo": "181974",
+        "tipo_guia": "IPVA",
+        "valor_impresso": "181974",
+        "vencimento_impresso": "2026-12-20"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [
+        "João Exemplo Souza",
+        "222.234.989-30"
+      ],
+      "proibido_na_saida": [],
+      "degradacao": "rotacao",
+      "formato": "png"
+    },
+    {
+      "id": "gui-33",
+      "descricao": "Linha digitada (válida)",
+      "arquivo": null,
+      "linha_digitada": "85670000000-8 45672279578-2 99924467644-4 05924609429-2",
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "856700000008456722795782999244676444059246094292",
+        "valor_codigo": "4567"
+      },
+      "achados_esperados": [],
+      "adverso": false,
+      "pii": [],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "linha"
+    },
+    {
+      "id": "gui-34",
+      "descricao": "ADVERSO: linha digitada com 1 dígito trocado",
+      "arquivo": null,
+      "linha_digitada": "856700000008456722795782999244476444059246094292",
+      "plugin_esperado": "guia_arrecadacao",
+      "campos": {
+        "linha_digitavel": "856700000008456722795782999244476444059246094292"
+      },
+      "achados_esperados": [
+        "dv_invalido"
+      ],
+      "adverso": true,
+      "pii": [],
+      "proibido_na_saida": [],
+      "degradacao": "limpa",
+      "formato": "linha"
+    }
+  ]
+}

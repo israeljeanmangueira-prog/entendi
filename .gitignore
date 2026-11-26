@@ -47,3 +47,10 @@ next-env.d.ts
 
 # checkpoints do eval (retomada)
 /eval/resultados/checkpoint-*.json
+
+# Fotos REAIS autorizadas para avaliação: NUNCA versionar (LGPD). Ver docs/runbook.md.
+/eval/real/
+
+# Playwright
+/test-results/
+/playwright-report/

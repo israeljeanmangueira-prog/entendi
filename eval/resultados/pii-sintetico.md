@@ -1,6 +1,6 @@
 # Redação de PII — casos sintéticos
 
-- Data: 2026-11-25
+- Data: 2026-11-26
 - Casos: 104 (gerador determinístico em `eval/pii/casos.ts`; dados inventados)
 - **Mascarado**: o dado virou token. **Bloqueado**: a segunda varredura achou resíduo e nada iria ao provedor (o documento usa só regras locais). **Vazou**: o dado (ou 6 dígitos seguidos dele) seguiria para o provedor.
 

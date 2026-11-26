@@ -43,8 +43,8 @@ Acurácia conta como erro quando o pipeline recusou o documento. **Erro silencio
 - Chamadas ao LLM por documento: 0.00 (análise 0.00 + explicação 0.00)
 - Novas tentativas (429/5xx/timeout): 0
 - Erros do LLM: nenhum
-- Tempo por caso: média 3.4 s, p50 3.1 s, p95 8.5 s (inclui OCR e espera do limitador)
-- Tempo até recusar documento ilegível (pior caso): 3.5 s
+- Tempo por caso: média 4.2 s, p50 3.8 s, p95 9.3 s (inclui OCR e espera do limitador)
+- Tempo até recusar documento ilegível (pior caso): 4.2 s
 - Tokens por documento: 0 de entrada e 0 de saída
 - Custo estimado por documento (plano pago): US$ 0.00000
 - Projeção para 10.000 documentos/mês: 0 chamadas e US$ 0.00
@@ -82,11 +82,11 @@ Acurácia conta como erro quando o pipeline recusou o documento. **Erro silencio
 | na-27 — Infração DEPOIS da emissão | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.94 | 9/9 | — |
 | na-28 — Prazo termina ANTES da emissão | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.94 | 9/9 | — |
 | na-29 — Datas no futuro | notificacao_autuacao | ok (notificacao_autuacao) | tesseract 0.93 | 9/9 | — |
-| outro-01-conta-luz — Conta de energia elétrica | outro | nao_suportado (outro) | tesseract 0.94 | — | — |
-| outro-02-crlv — Documento do veículo (CRLV) — tem DETRAN, placa e RENAVAM | outro | nao_suportado (outro) | tesseract 0.72 (binarizada) | — | — |
-| outro-03-guia-ipva — Guia de IPVA — tem valor, vencimento e placa | outro | nao_suportado (outro) | pdf_texto 1 | — | — |
-| outro-04-recibo-aluguel — Recibo de aluguel | outro | nao_suportado (outro) | tesseract 0.94 | — | — |
-| outro-05-notificacao-extrajudicial — Notificação extrajudicial de cobrança (usa a palavra notificação) | outro | nao_suportado (outro) | tesseract 0.95 | — | — |
+| outro-01-conta-luz — Conta de energia elétrica | outro | plugin_generico (outro) | tesseract 0.94 | — | — |
+| outro-02-crlv — Documento do veículo (CRLV) — tem DETRAN, placa e RENAVAM | outro | plugin_generico (outro) | tesseract 0.72 (binarizada) | — | — |
+| outro-03-guia-ipva — Guia de IPVA — tem valor, vencimento e placa | outro | plugin_generico (outro) | pdf_texto 1 | — | — |
+| outro-04-recibo-aluguel — Recibo de aluguel | outro | plugin_generico (outro) | tesseract 0.94 | — | — |
+| outro-05-notificacao-extrajudicial — Notificação extrajudicial de cobrança (usa a palavra notificação) | outro | plugin_generico (outro) | tesseract 0.95 | — | — |
 | na-30 — Foto ilegível L1_rotulos | ilegivel | ilegivel (ilegivel) | erro_ocr_ilegivel  | — | — |
 | na-31 — Foto ilegível L3_empilhado | ilegivel | ilegivel (ilegivel) | erro_ocr_ilegivel  | — | — |
 

@@ -69,24 +69,28 @@ export async function analisarDocumento(
     return { resposta: { ok: false, motivo: "arquivo_invalido", mensagem: ing.mensagem }, diag };
   }
 
-  // 2. código de barras na imagem (antes do OCR: um boleto com OCR ruim ainda pode ter código legível)
-  diag.etapaFinal = "barcode";
-  const restante = opcoes.prazoFinal ? opcoes.prazoFinal - Date.now() : 30_000;
-  const leitura =
-    opcoes.lerCodigos === false ? { codigos: [], temPix: false } : await lerCodigosDaImagem(ing.tipo, ing.bytes, hoje, Math.max(500, Math.min(4000, restante / 4)));
-  const codigoValidoNaImagem = leitura.codigos.some((c) => c.resultado.valido);
-  logEvento("barcode", "concluido", { ms: Date.now() - t0, codigos: leitura.codigos.length, validos: leitura.codigos.filter((c) => c.resultado.valido).length });
-
-  // 3. OCR local
+  // 2+3. código de barras da imagem EM PARALELO com o OCR local (um boleto com OCR ruim ainda pode ter
+  // código legível; e a leitura do código não atrasa a recusa de um documento ilegível)
   diag.etapaFinal = "ocr";
+  const restante = opcoes.prazoFinal ? opcoes.prazoFinal - Date.now() : 30_000;
+  const leituraP =
+    opcoes.lerCodigos === false
+      ? Promise.resolve({ codigos: [], temPix: false })
+      : lerCodigosDaImagem(ing.tipo, ing.bytes, hoje, Math.max(500, Math.min(4000, restante / 4))).then((l) => {
+          logEvento("barcode", "concluido", { ms: Date.now() - t0, codigos: l.codigos.length, validos: l.codigos.filter((c) => c.resultado.valido).length });
+          return l;
+        });
   let ocr: ResultadoOCR;
+  let leitura: Awaited<typeof leituraP>;
   try {
     ocr = await extrairTexto(ing.tipo, ing.bytes, opcoes.prazoFinal);
+    leitura = await leituraP;
   } catch (e) {
     const motivo = e instanceof ErroOCRIlegivel ? "ilegivel" : e instanceof ErroOCRTempo ? "tempo" : "falha";
     logEvento("ocr", motivo === "ilegivel" ? "ilegivel_sondagem" : motivo === "tempo" ? "tempo_esgotado" : "falha", { ms: Date.now() - t0 });
     diag.erroOCR = motivo;
-    if (!codigoValidoNaImagem) {
+    leitura = await leituraP;
+    if (!leitura.codigos.some((c) => c.resultado.valido)) {
       diag.classificacao = { tipo: "ilegivel", motivo: motivo === "ilegivel" ? "sondagem do OCR" : "falha no OCR" };
       return { resposta: respostaIlegivel(), diag };
     }

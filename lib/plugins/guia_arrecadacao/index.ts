@@ -5,8 +5,8 @@
  * descreve os campos e marca "tipo reconhecido sem base". NUNCA calcula juros nem multa de mora.
  */
 import { diferencaDias, formatarBR } from "@/lib/calendar/datas";
-import { ehDecodificado, validarCodigo, type Arrecadacao } from "@/lib/documentos/febraban";
-import { melhorCodigo, type CodigoEncontrado } from "@/lib/pipeline/barcode";
+import { ehDecodificado, validarCodigo, validarLinhaArrecadacao, validarLinhaBoleto, type Arrecadacao } from "@/lib/documentos/febraban";
+import { melhorCodigo, tipoDoCodigo, type CodigoEncontrado } from "@/lib/pipeline/barcode";
 import { normalizarTexto } from "@/lib/pipeline/extract";
 import { formatarReais } from "@/lib/pipeline/validadores";
 import type { AfirmacaoDocumento, CampoDocumento } from "@/lib/schemas";
@@ -36,7 +36,7 @@ const ROTULO_VALOR = /valor\s+(?:total|a\s+pagar|do\s+documento|cobrado|principa
 const ROTULO_VENC = /venc(?:imento|to)?\b|pagar\s+at[eé]|data\s+limite/i;
 
 const soDigitos = (s: string | null | undefined) => (s ?? "").replace(/\D/g, "");
-const ehArrecadacao = (c: CodigoEncontrado) => ehDecodificado(c.resultado) && c.resultado.tipo === "arrecadacao";
+const ehArrecadacao = (c: CodigoEncontrado) => tipoDoCodigo(c) === "arrecadacao";
 /** segmentos de concessionárias: um tributo não deveria vir com eles */
 const SEGMENTOS_CONCESSIONARIA = new Set(["2", "3", "4"]);
 
@@ -53,10 +53,12 @@ function camposDoCodigo(a: Arrecadacao | null): Record<string, CampoDocumento> {
   };
 }
 
-export function analisarGuia(v: Record<string, string | null>, hoje: string) {
+export function analisarGuia(v: Record<string, string | null>, hoje: string, origemLinha: "texto" | "confirmada" = "confirmada", etapaLeitura = false) {
   const achados: Finding[] = [];
+  const leituraIncerta = origemLinha === "texto";
   const linha = soDigitos(v.linha_digitavel);
-  const r = linha ? validarCodigo(linha, hoje) : null;
+  // 44/48: código ou linha de arrecadação. 47 só é "boleto" se for um boleto VÁLIDO; senão é guia lida com dígito a menos
+  const r = !linha ? null : linha.length === 44 || linha.length === 48 || (linha.length === 47 && validarLinhaBoleto(linha, hoje).valido) ? validarCodigo(linha, hoje) : validarLinhaArrecadacao(linha);
   const a = r && ehDecodificado(r) && r.tipo === "arrecadacao" ? r : null;
   if (!linha) {
     achados.push({ code: "sem_linha", severity: "atencao", message: "Não encontrei o código da guia. Digite os números para o Entendi conferir.", fieldRefs: ["linha_digitavel"], base_ids: [] });
@@ -66,8 +68,10 @@ export function analisarGuia(v: Record<string, string | null>, hoje: string) {
     const tamanho = r.erros.some((e) => e.codigo === "tamanho_invalido");
     achados.push({
       code: tamanho ? "tamanho_incorreto" : "dv_invalido",
-      severity: "alerta",
-      message: `O código da guia não confere: ${descreverErros(r.erros)}.`,
+      severity: leituraIncerta ? "atencao" : "alerta",
+      message: leituraIncerta
+        ? `Não consegui ler o código da guia com certeza (${descreverErros(r.erros)}). Confira os números com o papel.`
+        : `O código da guia não confere: ${descreverErros(r.erros)}.`,
       fieldRefs: ["linha_digitavel"],
       base_ids: ["pagamentos.orientacao.codigo_nao_confere"],
     });
@@ -87,7 +91,7 @@ export function analisarGuia(v: Record<string, string | null>, hoje: string) {
     if (vi !== null && a.valorCentavos !== null && vi !== a.valorCentavos) {
       achados.push({
         code: "valor_divergente",
-        severity: "alerta",
+        severity: etapaLeitura ? "atencao" : "alerta",
         message: `O valor no código (${formatarReais(a.valorCentavos)}) é diferente do valor impresso (${formatarReais(vi)}).`,
         fieldRefs: ["valor_codigo", "valor_impresso"],
         base_ids: ["pagamentos.orientacao.divergencia"],
@@ -140,10 +144,10 @@ export const pluginGuia: DocumentPlugin<DadosDocumento, Record<string, string | 
     // só é guia com código de arrecadação; o nome do tributo sozinho (ex.: carta sobre IPVA) não basta
     if (codigos.length === 0) return { reconhecido: false, tipo: "outro", motivo: "sem código de arrecadação", dados: null, origemCampos: {} };
     const principal = melhorCodigo(codigos)!;
-    const linha = ehDecodificado(principal.resultado) ? principal.resultado.linhaDigitavel : null;
-    const doTexto = codigos.find((c) => c.fonte === "texto" && c !== principal);
+    const linha = ehDecodificado(principal.resultado) ? principal.resultado.linhaDigitavel : principal.digitos;
+    const doTexto = codigos.find((c) => c.fonte === "texto" && c.resultado.valido && c !== principal);
     const impressa = principal.fonte === "imagem" && doTexto && ehDecodificado(doTexto.resultado) ? doTexto.resultado.linhaDigitavel : null;
-    const texto = ctx.red.texto || ctx.ocr.texto;
+    const texto = ctx.ocr.texto; // leitura local; o texto mascarado esconderia números úteis
     const valor = valorImpresso(texto, ROTULO_VALOR);
     const venc = dataImpressa(texto, ROTULO_VENC);
     const valores: Record<string, string | null> = {
@@ -153,7 +157,7 @@ export const pluginGuia: DocumentPlugin<DadosDocumento, Record<string, string | 
       valor_impresso: valor ? String(valor.centavos) : null,
       vencimento_impresso: venc?.iso ?? null,
     };
-    const { arrecadacao, resultado } = analisarGuia(valores, ctx.hoje);
+    const { arrecadacao, resultado } = analisarGuia(valores, ctx.hoje, principal.fonte === "texto" ? "texto" : "confirmada", true);
     const campos: Record<string, CampoDocumento> = {
       linha_digitavel: campo("Código (linha digitável)", "digitos", principal.fonte === "imagem" ? "codigo" : principal.fonte === "usuario" ? "usuario" : "texto", linha, {
         confianca: principal.fonte === "texto" ? 0.85 : 1,
@@ -177,7 +181,7 @@ export const pluginGuia: DocumentPlugin<DadosDocumento, Record<string, string | 
   },
 
   validate(data, ctx) {
-    return analisarGuia(Object.fromEntries(Object.entries(data.campos).map(([k, c]) => [k, c.valor])), ctx.hoje).achados;
+    return analisarGuia(Object.fromEntries(Object.entries(data.campos).map(([k, c]) => [k, c.valor])), ctx.hoje, data.campos.linha_digitavel?.fonte === "texto" ? "texto" : "confirmada", true).achados;
   },
 
   explicarDocumento(_tipo, confirmados, { hoje, base }) {
