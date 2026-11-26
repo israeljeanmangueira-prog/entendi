@@ -67,13 +67,13 @@ export function explicarLocal(tipoDocumento: string | null, trechos: EntradaExpl
   // o caso chega como "notificação de penalidade" / "notificação de autuação" (ver explicarCaso)
   const penalidade = /penalidade/i.test(e.caso.tipo_documento ?? "");
   return {
-    o_que_e: pegar(penalidade ? ["ctb-282-penalidade-depois-da-defesa", "ctb-258-valores"] : ["ctb-280-auto-infracao", "ctb-282-penalidade-depois-da-defesa"]),
+    o_que_e: pegar(penalidade ? ["transito.penalidade.quando_aplicada", "transito.multa.valores_por_gravidade"] : ["transito.auto_infracao.o_que_e", "transito.penalidade.quando_aplicada"]),
     opcoes: pegar(
       penalidade
-        ? ["ctb-282-recurso-prazo-minimo", "ctb-286-recurso-sem-pagar", "ctb-284-pagamento-80", "ctb-284-pagar-nao-impede-contestar"]
-        : ["ctb-281a-defesa-previa-prazo-minimo", "ctb-257-indicacao-condutor"],
+        ? ["transito.recurso_penalidade.prazo_minimo", "transito.recurso_penalidade.sem_pagar", "transito.pagamento.valor_80_por_cento", "transito.pagamento.nao_impede_contestar"]
+        : ["transito.defesa_autuacao.prazo_minimo", "transito.indicacao_condutor.prazo"],
     ),
-    quando_buscar_ajuda: pegar(["orient-procurar-orgao", "orient-profissional"]),
+    quando_buscar_ajuda: pegar(["geral.orientacao.procurar_orgao", "geral.orientacao.profissional"]),
   };
 }
 

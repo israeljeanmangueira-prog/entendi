@@ -72,7 +72,8 @@ function linhasDados(r: Ok): [string, string][] {
   return linhas.map(([k, v]) => [k, v ?? "não informado"]);
 }
 
-function ListaAfirmacoes({ itens, num }: { itens: Afirmacao[]; num: Map<string, number> }) {
+function ListaAfirmacoes({ itens, num, fontes }: { itens: Afirmacao[]; num: Map<string, number>; fontes: FonteUsada[] }) {
+  const porId = new Map(fontes.map((f) => [f.id, f]));
   if (itens.length === 0) {
     return <p>Não tenho informação verificada sobre isso. Procure o órgão autuador ou um profissional.</p>;
   }
@@ -88,9 +89,24 @@ function ListaAfirmacoes({ itens, num }: { itens: Afirmacao[]; num: Map<string, 
               </a>
             ))}
           </span>
+          <NaoRevisado fontes={a.base_ids.map((id) => porId.get(id)).filter((f): f is FonteUsada => !!f)} />
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Junto de cada afirmação cuja fonte ainda não teve revisão profissional aprovada (seção 8). */
+function NaoRevisado({ fontes }: { fontes: FonteUsada[] }) {
+  const pendentes = fontes.filter((f) => f.revisao_humana !== "aprovada");
+  if (pendentes.length === 0) return null;
+  return (
+    <span className="mt-1 block text-sm text-slate-700">
+      Conteúdo ainda não revisado por profissional.{" "}
+      {pendentes
+        .map((f) => `Fonte: ${f.referencia ?? f.titulo}${f.data_verificacao ? `, verificada em ${formatarBR(f.data_verificacao)}` : ""}.`)
+        .join(" ")}
+    </span>
   );
 }
 
@@ -132,7 +148,7 @@ export function Resultado({ r, onReiniciar }: { r: Ok; onReiniciar: () => void }
       </div>
 
       <Secao titulo="O que é este documento" id="s-oque">
-        <ListaAfirmacoes itens={r.explicacao.o_que_e} num={num} />
+        <ListaAfirmacoes itens={r.explicacao.o_que_e} num={num} fontes={r.fontes} />
       </Secao>
 
       <Secao titulo="Dados que você confirmou" id="s-dados">
@@ -219,10 +235,10 @@ export function Resultado({ r, onReiniciar }: { r: Ok; onReiniciar: () => void }
 
       <Secao titulo="Opções possíveis" id="s-opcoes">
         <p className="mb-2 text-slate-800">Estas são as possibilidades que a lei descreve. A decisão é sua.</p>
-        <ListaAfirmacoes itens={r.explicacao.opcoes} num={num} />
+        <ListaAfirmacoes itens={r.explicacao.opcoes} num={num} fontes={r.fontes} />
         <h3 className="mt-4 font-semibold">Quando buscar ajuda</h3>
         <div className="mt-1">
-          <ListaAfirmacoes itens={r.explicacao.quando_buscar_ajuda} num={num} />
+          <ListaAfirmacoes itens={r.explicacao.quando_buscar_ajuda} num={num} fontes={r.fontes} />
         </div>
       </Secao>
 

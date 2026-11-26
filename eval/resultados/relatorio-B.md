@@ -43,8 +43,8 @@ Acurácia conta como erro quando o pipeline recusou o documento. **Erro silencio
 - Chamadas ao LLM por documento: 0.00 (análise 0.00 + explicação 0.00)
 - Novas tentativas (429/5xx/timeout): 0
 - Erros do LLM: nenhum
-- Tempo por caso: média 4.6 s, p50 3.4 s, p95 15.8 s (inclui OCR e espera do limitador)
-- Tempo até recusar documento ilegível (pior caso): 4.2 s
+- Tempo por caso: média 6.4 s, p50 6.0 s, p95 17.0 s (inclui OCR e espera do limitador)
+- Tempo até recusar documento ilegível (pior caso): 9.4 s
 - Tokens por documento: 0 de entrada e 0 de saída
 - Custo estimado por documento (plano pago): US$ 0.00000
 - Projeção para 10.000 documentos/mês: 0 chamadas e US$ 0.00

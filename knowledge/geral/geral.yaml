@@ -1,0 +1,253 @@
+# Base curada: geral (feriados e orientações do app) — schema da seção 8 (migrado em 2026-11-26)
+# Orientações (natureza: orientacao) são textos do próprio Entendi, não conteúdo jurídico: fonte.url é null.
+
+- id: geral.feriados.nacionais_fixos
+  id_antigo: lei-662-feriados-nacionais
+  dominio: geral
+  topico: feriados
+  natureza: legal
+  uso:
+    - calendario
+  titulo: Feriados nacionais (Lei 662/1949)
+  texto: "São feriados nacionais: 1º de janeiro, 21 de abril, 1º de maio, 7 de setembro, 2 de novembro, 15 de
+    novembro e 25 de dezembro."
+  condicoes:
+    tipo_documento:
+      - autuacao
+      - penalidade
+    codigos_infracao: []
+  fonte:
+    titulo: Lei 662/1949 — Planalto
+    url: https://www.planalto.gov.br/ccivil_03/leis/l0662.htm
+    trecho_referencia: Lei 662/1949, art. 1º (redação da Lei 10.607/2002)
+    citacao: '"São feriados nacionais os dias 1º de janeiro, 21 de abril, 1º de maio, 7 de setembro, 2 de
+      novembro" [...] "15 de novembro e 25 de dezembro."'
+  data_verificacao: 2026-11-13
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  dados:
+    feriados_fixos:
+      - 01-01
+      - 04-21
+      - 05-01
+      - 09-07
+      - 11-02
+      - 11-15
+      - 12-25
+  notas: ""
+
+- id: geral.feriados.doze_de_outubro
+  id_antigo: lei-6802-12-outubro
+  dominio: geral
+  topico: feriados
+  natureza: legal
+  uso:
+    - calendario
+  titulo: Feriado de 12 de outubro
+  texto: 12 de outubro é feriado nacional.
+  condicoes:
+    tipo_documento:
+      - autuacao
+      - penalidade
+    codigos_infracao: []
+  fonte:
+    titulo: Lei 6.802/1980 — Planalto
+    url: https://www.planalto.gov.br/ccivil_03/leis/l6802.htm
+    trecho_referencia: Lei 6.802/1980, art. 1º
+    citacao: '"É declarado feriado nacional o dia 12 de outubro" [...]'
+  data_verificacao: 2026-11-13
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  dados:
+    feriados_fixos:
+      - 10-12
+  notas: ""
+
+- id: geral.feriados.vinte_de_novembro
+  id_antigo: lei-14759-20-novembro
+  dominio: geral
+  topico: feriados
+  natureza: legal
+  uso:
+    - calendario
+  titulo: Feriado de 20 de novembro
+  texto: 20 de novembro (Dia Nacional de Zumbi e da Consciência Negra) é feriado nacional.
+  condicoes:
+    tipo_documento:
+      - autuacao
+      - penalidade
+    codigos_infracao: []
+  fonte:
+    titulo: Lei 14.759/2023 — Planalto
+    url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14759.htm
+    trecho_referencia: Lei 14.759/2023, art. 1º
+    citacao: '"Fica declarado feriado nacional o dia 20 de novembro" [...] "para a celebração do Dia Nacional de
+      Zumbi e da Consciência Negra."'
+  data_verificacao: 2026-11-13
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  dados:
+    feriados_fixos:
+      - 11-20
+  notas: ""
+
+- id: geral.feriados.sexta_da_paixao
+  id_antigo: lei-9093-sexta-da-paixao
+  dominio: geral
+  topico: feriados
+  natureza: legal
+  uso:
+    - calendario
+  titulo: Sexta-feira da Paixão (feriado religioso municipal)
+  texto: A Sexta-feira da Paixão é feriado religioso declarado por lei municipal. Por isso o app a trata como
+    "provável feriado", e não como feriado nacional.
+  condicoes:
+    tipo_documento:
+      - autuacao
+      - penalidade
+    codigos_infracao: []
+  fonte:
+    titulo: Lei 9.093/1995 — Planalto
+    url: https://www.planalto.gov.br/ccivil_03/leis/l9093.htm
+    trecho_referencia: Lei 9.093/1995, art. 2º
+    citacao: '"São feriados religiosos os dias de guarda, declarados em lei municipal, de acordo com a tradição
+      local" [...] "em número não superior a quatro, neste incluída a Sexta-Feira da Paixão."'
+  data_verificacao: 2026-11-13
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  dados:
+    sexta_da_paixao_provavel: true
+  notas: ""
+
+- id: geral.orientacao.procurar_orgao
+  id_antigo: orient-procurar-orgao
+  dominio: geral
+  topico: orientacao
+  natureza: orientacao
+  uso:
+    - explicacao
+  titulo: Falar com o órgão autuador
+  texto: Para tirar dúvidas sobre esta notificação, o caminho mais seguro é falar com o órgão que aparece como
+    autuador, usando os canais oficiais dele (site oficial, aplicativo oficial ou atendimento presencial).
+  condicoes:
+    tipo_documento:
+      - autuacao
+      - penalidade
+    codigos_infracao: []
+  fonte:
+    titulo: Texto do Entendi (orientação, não jurídica)
+    url: null
+    trecho_referencia: null
+    citacao: null
+  data_verificacao: 2026-11-13
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: ""
+
+- id: geral.orientacao.profissional
+  id_antigo: orient-profissional
+  dominio: geral
+  topico: orientacao
+  natureza: orientacao
+  uso:
+    - explicacao
+  titulo: Quando buscar um profissional
+  texto: Se você pensa em apresentar defesa ou recurso, se algum dado do documento parece errado, ou se você não
+    entendeu alguma parte, um advogado ou um despachante de trânsito pode analisar o seu caso.
+  condicoes:
+    tipo_documento:
+      - autuacao
+      - penalidade
+    codigos_infracao: []
+  fonte:
+    titulo: Texto do Entendi (orientação, não jurídica)
+    url: null
+    trecho_referencia: null
+    citacao: null
+  data_verificacao: 2026-11-13
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: ""
+
+- id: geral.orientacao.golpe
+  id_antigo: orient-golpe
+  dominio: geral
+  topico: orientacao
+  natureza: orientacao
+  uso:
+    - explicacao
+  titulo: Cuidado com golpes
+  texto: Existem boletos, mensagens e links falsos de multa. Antes de pagar qualquer valor, confira a multa no
+    site ou aplicativo oficial do órgão autuador, digitando o endereço você mesmo. Não use links recebidos por
+    mensagem, e-mail ou SMS.
+  condicoes:
+    tipo_documento:
+      - autuacao
+      - penalidade
+    codigos_infracao: []
+  fonte:
+    titulo: Texto do Entendi (orientação, não jurídica)
+    url: null
+    trecho_referencia: null
+    citacao: null
+  data_verificacao: 2026-11-13
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: ""
+
+- id: geral.orientacao.sem_informacao
+  id_antigo: orient-sem-informacao
+  dominio: geral
+  topico: orientacao
+  natureza: orientacao
+  uso:
+    - explicacao
+  titulo: Quando não há informação verificada
+  texto: Não tenho informação verificada sobre isso. Procure o órgão autuador ou um profissional (advogado ou
+    despachante de trânsito).
+  condicoes:
+    tipo_documento:
+      - autuacao
+      - penalidade
+    codigos_infracao: []
+  fonte:
+    titulo: Texto do Entendi (orientação, não jurídica)
+    url: null
+    trecho_referencia: null
+    citacao: null
+  data_verificacao: 2026-11-13
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: ""

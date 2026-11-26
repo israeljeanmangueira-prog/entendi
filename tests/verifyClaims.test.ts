@@ -20,10 +20,10 @@ const verificar = (texto: string, ids: string[]) => verificarExplicacao(um(texto
 
 describe("verificador de afirmações", () => {
   it("aceita afirmação sustentada pelo trecho citado", () => {
-    expect(verificar("O prazo da defesa prévia não pode ser menor que 30 dias.", ["ctb-281a-defesa-previa-prazo-minimo"])).toBeNull();
+    expect(verificar("O prazo da defesa prévia não pode ser menor que 30 dias.", ["transito.defesa_autuacao.prazo_minimo"])).toBeNull();
   });
   it("aceita números vindos dos dados do caso", () => {
-    expect(verificar("A data limite no documento é 27/11/2026.", ["orient-procurar-orgao"])).toBeNull();
+    expect(verificar("A data limite no documento é 27/11/2026.", ["geral.orientacao.procurar_orgao"])).toBeNull();
   });
   it("rejeita afirmação sem id", () => {
     expect(verificar("Isto é uma notificação.", [])).toBe("sem_id");
@@ -31,24 +31,24 @@ describe("verificador de afirmações", () => {
   it("rejeita id que não existe ou não foi recuperado para o caso", () => {
     expect(verificar("Texto qualquer.", ["inventado-123"])).toBe("id_invalido");
     // existe na base, mas é de penalidade -> não foi recuperado para autuação
-    expect(verificar("Pode pagar com desconto.", ["ctb-284-pagamento-80"])).toBe("id_invalido");
+    expect(verificar("Pode pagar com desconto.", ["transito.pagamento.valor_80_por_cento"])).toBe("id_invalido");
     // existe, mas está a_verificar
-    expect(verificar("Pode pagar por 60%.", ["ctb-284-sne-60"])).toBe("id_invalido");
+    expect(verificar("Pode pagar por 60%.", ["transito.pagamento.desconto_sne"])).toBe("id_invalido");
   });
   it("rejeita número que não está na fonte nem no caso", () => {
-    expect(verificar("O prazo é de 15 dias.", ["ctb-281a-defesa-previa-prazo-minimo"])).toBe("numero_sem_fonte");
-    expect(verificar("O prazo é de quinze dias.", ["ctb-281a-defesa-previa-prazo-minimo"])).toBe("numero_sem_fonte");
+    expect(verificar("O prazo é de 15 dias.", ["transito.defesa_autuacao.prazo_minimo"])).toBe("numero_sem_fonte");
+    expect(verificar("O prazo é de quinze dias.", ["transito.defesa_autuacao.prazo_minimo"])).toBe("numero_sem_fonte");
   });
   it("rejeita referência legal que não está no trecho citado", () => {
-    expect(verificar("Conforme a Resolução do CONTRAN, há prazo.", ["ctb-281a-defesa-previa-prazo-minimo"])).toBe(
+    expect(verificar("Conforme a Resolução do CONTRAN, há prazo.", ["transito.defesa_autuacao.prazo_minimo"])).toBe(
       "referencia_legal_sem_fonte",
     );
-    expect(verificar("Isso está no art. 281-A do CTB.", ["ctb-281a-defesa-previa-prazo-minimo"])).toBeNull();
-    expect(verificar("Isso está no art. 999 do CTB.", ["ctb-281a-defesa-previa-prazo-minimo"])).toBe("numero_sem_fonte");
+    expect(verificar("Isso está no art. 281-A do CTB.", ["transito.defesa_autuacao.prazo_minimo"])).toBeNull();
+    expect(verificar("Isso está no art. 999 do CTB.", ["transito.defesa_autuacao.prazo_minimo"])).toBe("numero_sem_fonte");
   });
   it("rejeita frases que mandam pagar/recorrer ou recomendam uma opção", () => {
     for (const t of ["Você deve pagar a multa.", "Recorra o quanto antes.", "Recomendo apresentar defesa.", "O melhor é pagar logo."]) {
-      expect(verificar(t, ["ctb-281a-defesa-previa-prazo-minimo"])).toBe("imperativo_proibido");
+      expect(verificar(t, ["transito.defesa_autuacao.prazo_minimo"])).toBe("imperativo_proibido");
     }
   });
   it("a base rejeita entrada 'verificado' sem fonte oficial", () => {
@@ -85,9 +85,9 @@ describe("explicarCaso (ponta a ponta com LLM falso)", () => {
     const { resposta } = await explicarCaso(c, criarClienteHeuristico(), "2026-11-13", base);
     if (!resposta.ok) throw new Error("falhou");
     expect(resposta.afirmacoes_omitidas).toBe(0);
-    const ids = new Set(base.entradas.filter((e) => e.status === "verificado").map((e) => e.id));
+    const ids = new Set(base.entradas.filter((e) => e.status === "verificado_fonte").map((e) => e.id));
     for (const sec of Object.values(resposta.explicacao)) for (const a of sec) for (const id of a.base_ids) expect(ids.has(id)).toBe(true);
-    expect(resposta.fontes.some((f) => f.id === "orient-golpe")).toBe(true);
+    expect(resposta.fontes.some((f) => f.id === "geral.orientacao.golpe")).toBe(true);
   });
 
   it("omite afirmações inventadas mesmo depois da segunda tentativa", async () => {
@@ -105,10 +105,10 @@ describe("explicarCaso (ponta a ponta com LLM falso)", () => {
         chamadas++;
         return {
           o_que_e: [
-            { texto: "Esta é uma notificação de autuação.", base_ids: ["ctb-280-auto-infracao"] },
-            { texto: "Pelo art. 999 você tem 45 dias.", base_ids: ["ctb-280-auto-infracao"] },
+            { texto: "Esta é uma notificação de autuação.", base_ids: ["transito.auto_infracao.o_que_e"] },
+            { texto: "Pelo art. 999 você tem 45 dias.", base_ids: ["transito.auto_infracao.o_que_e"] },
           ],
-          opcoes: [{ texto: "Você deve pagar logo.", base_ids: ["ctb-281a-defesa-previa-prazo-minimo"] }],
+          opcoes: [{ texto: "Você deve pagar logo.", base_ids: ["transito.defesa_autuacao.prazo_minimo"] }],
           quando_buscar_ajuda: [],
         };
       },
@@ -120,7 +120,7 @@ describe("explicarCaso (ponta a ponta com LLM falso)", () => {
     expect(resposta.explicacao.o_que_e.map((a) => a.texto)).toEqual(["Esta é uma notificação de autuação."]);
     expect(resposta.explicacao.opcoes).toHaveLength(0);
     // garantias mínimas de "quando buscar ajuda" vindas da base
-    expect(resposta.explicacao.quando_buscar_ajuda.map((a) => a.base_ids[0])).toEqual(["orient-procurar-orgao", "orient-profissional"]);
+    expect(resposta.explicacao.quando_buscar_ajuda.map((a) => a.base_ids[0])).toEqual(["geral.orientacao.procurar_orgao", "geral.orientacao.profissional"]);
   });
 
   it("sem cobertura na base, responde 'não tenho informação verificada'", async () => {

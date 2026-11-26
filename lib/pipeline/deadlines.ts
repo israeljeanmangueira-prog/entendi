@@ -67,8 +67,8 @@ export function calcularPrazos(c: CamposConfirmados, hoje: string, base: Base): 
       : "Data limite informada no documento (recurso e vencimento da multa)";
 
   const extras: string[] = [];
-  if (c.tipo_documento === "penalidade" && entradaVerificada(base, "ctb-282-vencimento-igual-recurso")) {
-    extras.push("ctb-282-vencimento-igual-recurso");
+  if (c.tipo_documento === "penalidade" && entradaVerificada(base, "transito.recurso_penalidade.vencimento_igual_prazo")) {
+    extras.push("transito.recurso_penalidade.vencimento_igual_prazo");
   }
 
   if (c.prazo_defesa) {
@@ -85,19 +85,19 @@ export function calcularPrazos(c: CamposConfirmados, hoje: string, base: Base): 
       ],
       formula: "Sem data no documento: nenhum cálculo feito.",
       origem: "documento",
-      base_ids: ["orient-procurar-orgao"],
+      base_ids: ["geral.orientacao.procurar_orgao"],
     });
   }
 
   // Pagamento por 80% até o vencimento (só notificação de penalidade, art. 284 verificado)
-  const p80 = dadosVerificados(base, "ctb-284-pagamento-80", z.object({ percentual_pagamento: z.number() }));
+  const p80 = dadosVerificados(base, "transito.pagamento.valor_80_por_cento", z.object({ percentual_pagamento: z.number() }));
   if (p80 && c.tipo_documento === "penalidade" && c.valor_centavos !== null) {
     const v = Math.round((c.valor_centavos * p80.percentual_pagamento) / 100);
     valores.push({
       nome: `Valor para pagamento até o vencimento (${p80.percentual_pagamento}%)`,
       valor_centavos: v,
       formula: `${formatarReais(c.valor_centavos)} × ${p80.percentual_pagamento}% = ${formatarReais(v)} (arredondado ao centavo)`,
-      base_ids: ["ctb-284-pagamento-80"],
+      base_ids: ["transito.pagamento.valor_80_por_cento"],
     });
   }
 

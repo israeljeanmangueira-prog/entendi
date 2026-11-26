@@ -57,20 +57,20 @@ export function alertasDeRegras(c: CamposConfirmados, base: Base): Alerta[] {
   const alertas: Alerta[] = [];
 
   // Valor x valores básicos da lei (art. 258)
-  const tabela = dadosVerificados(base, "ctb-258-valores", ValoresSchema);
+  const tabela = dadosVerificados(base, "transito.multa.valores_por_gravidade", ValoresSchema);
   if (tabela && c.valor_centavos !== null) {
     const achou = Object.entries(tabela.valores_centavos).find(([, cent]) => cent === c.valor_centavos);
     if (achou) {
       alertas.push({
         codigo: "valor_corresponde_gravidade",
         mensagem: `O valor de ${formatarReais(c.valor_centavos)} é o valor que a lei define para infração de natureza ${NOMES_GRAVIDADE[achou[0]]}.`,
-        base_ids: ["ctb-258-valores"],
+        base_ids: ["transito.multa.valores_por_gravidade"],
       });
     } else {
       alertas.push({
         codigo: "valor_fora_da_tabela_basica",
         mensagem: `O valor de ${formatarReais(c.valor_centavos)} não é um dos quatro valores básicos da lei. Algumas infrações têm valor diferente; não tenho informação verificada sobre este caso. Confira com o órgão autuador.`,
-        base_ids: ["ctb-258-valores"],
+        base_ids: ["transito.multa.valores_por_gravidade"],
       });
     }
   }
@@ -78,26 +78,26 @@ export function alertasDeRegras(c: CamposConfirmados, base: Base): Alerta[] {
   if (c.tipo_documento === "autuacao") {
     // Prazo de defesa impresso x mínimo legal (art. 281-A). Checagem de um lado só:
     // se o prazo é menor que 30 dias CORRIDOS, é menor em qualquer forma de contagem.
-    const min = dadosVerificados(base, "ctb-281a-defesa-previa-prazo-minimo", DiasMin);
+    const min = dadosVerificados(base, "transito.defesa_autuacao.prazo_minimo", DiasMin);
     if (min && c.data_emissao && c.prazo_defesa) {
       const d = diferencaDias(c.data_emissao, c.prazo_defesa);
       if (d < min.dias_minimos) {
         alertas.push({
           codigo: "prazo_defesa_menor_que_minimo",
           mensagem: `Entre a data de emissão (${formatarBR(c.data_emissao)}) e o prazo informado (${formatarBR(c.prazo_defesa)}) há ${d} dias. A lei diz que o prazo da defesa prévia não pode ser menor que ${min.dias_minimos} dias, contados da expedição da notificação. A data de emissão pode não ser a data de expedição. Vale confirmar com o órgão autuador ou com um profissional.`,
-          base_ids: ["ctb-281a-defesa-previa-prazo-minimo", "orient-profissional"],
+          base_ids: ["transito.defesa_autuacao.prazo_minimo", "geral.orientacao.profissional"],
         });
       }
     }
     // Expedição (art. 281, §1º, II). Só um ponto de atenção, nunca uma conclusão.
-    const max = dadosVerificados(base, "ctb-281-expedicao-30-dias", DiasMax);
+    const max = dadosVerificados(base, "transito.autuacao.prazo_expedicao", DiasMax);
     if (max && c.data_infracao && c.data_emissao) {
       const d = diferencaDias(c.data_infracao, c.data_emissao);
       if (d > max.dias_maximos) {
         alertas.push({
           codigo: "emissao_distante_da_infracao",
           mensagem: `A data de emissão é ${d} dias depois da data da infração. A lei fala em prazo máximo de ${max.dias_maximos} dias para a notificação da autuação ser expedida. Como esse prazo se aplica ao seu caso é uma questão para um advogado ou despachante.`,
-          base_ids: ["ctb-281-expedicao-30-dias", "orient-profissional"],
+          base_ids: ["transito.autuacao.prazo_expedicao", "geral.orientacao.profissional"],
         });
       }
     }

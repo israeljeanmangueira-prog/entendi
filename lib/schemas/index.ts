@@ -160,9 +160,13 @@ export const FonteUsada = z.object({
   id: z.string(),
   titulo: z.string(),
   referencia: z.string().nullable(),
+  /** URL oficial, ou "interna" para orientações do app */
   fonte: z.string(),
+  fonte_titulo: z.string().nullable(),
   natureza: z.enum(["legal", "orientacao"]),
   data_verificacao: DataISO.nullable(),
+  /** enquanto não for "aprovada", a tela mostra "conteúdo ainda não revisado por profissional" */
+  revisao_humana: z.enum(["pendente", "aprovada", "reprovada"]),
 });
 export type FonteUsada = z.infer<typeof FonteUsada>;
 

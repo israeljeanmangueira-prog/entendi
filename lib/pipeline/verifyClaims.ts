@@ -74,7 +74,7 @@ export function verificarAfirmacao(
   }
   for (const re of RE_PROIBIDO) if (re.test(texto)) return "imperativo_proibido";
 
-  const fonteTexto = citadas.map((e) => `${e.titulo}\n${e.texto}\n${e.referencia ?? ""}`).join("\n");
+  const fonteTexto = citadas.map((e) => `${e.titulo}\n${e.texto}\n${e.fonte.trecho_referencia ?? ""}`).join("\n");
   const numerosFonte = numerosDe(fonteTexto);
   for (const x of texto.matchAll(RE_DATA)) {
     const k = chaveData(x[1], x[2], x[3]);
@@ -90,7 +90,7 @@ export function verificarAfirmacao(
     if (re.test(semAcento(texto)) && !re.test(fonteSemAcento)) return "numero_sem_fonte";
   }
   const refs = texto.match(RE_REF_LEGAL) ?? [];
-  const refsFonte = semAcento(citadas.map((e) => `${e.referencia ?? ""} ${e.texto}`).join(" ")).replace(/[\s.]+/g, "");
+  const refsFonte = semAcento(citadas.map((e) => `${e.fonte.trecho_referencia ?? ""} ${e.texto}`).join(" ")).replace(/[\s.]+/g, "");
   for (const r of refs) {
     const k = semAcento(r).replace(/[\s.]+/g, "").replace(/^artigos?/, "art").replace(/^arts/, "art");
     if (!refsFonte.includes(k)) return "referencia_legal_sem_fonte";

@@ -474,8 +474,8 @@ describe("fallback determinístico", () => {
     if (!resposta.ok) throw new Error("falhou");
     expect(resposta.aviso_llm).toMatch(/limite diário/);
     const idsOpcoes = resposta.explicacao.opcoes.flatMap((a) => a.base_ids);
-    expect(idsOpcoes).toContain("ctb-282-recurso-prazo-minimo");
-    expect(idsOpcoes).not.toContain("ctb-281a-defesa-previa-prazo-minimo");
+    expect(idsOpcoes).toContain("transito.recurso_penalidade.prazo_minimo");
+    expect(idsOpcoes).not.toContain("transito.defesa_autuacao.prazo_minimo");
   });
 });
 

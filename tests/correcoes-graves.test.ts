@@ -57,7 +57,7 @@ describe("(i) PII não pode chegar ao LLM pelos campos que o usuário confirma/c
 describe("(ii) data montada pelo LLM não pode passar pelo verificador", () => {
   const caso = numerosDe("hoje 13/11/2026; data da infração 01/10/2026; data limite 27/11/2026; valor R$ 195,23");
   const recuperadas = new Map(base.entradas.map((e) => [e.id, e]));
-  const id = "ctb-281a-defesa-previa-prazo-minimo";
+  const id = "transito.defesa_autuacao.prazo_minimo";
 
   it("rejeita uma data que não está nos dados do caso, mesmo se dia, mês e ano aparecem separados em outras datas", () => {
     // 10, 11 e 2026 existem no caso (em 01/10, 13/11, 2026), mas a data 10/11/2026 não
@@ -98,8 +98,8 @@ describe("(i) PII estruturada que escapava da redação (sondagem da auditoria)"
 });
 
 describe("base: entradas com dúvida sobre contagem de prazo foram rebaixadas (seção 8 do pedido)", () => {
-  it("ctb-281-expedicao-30-dias e ctb-288-segunda-instancia estão a_verificar e não alimentam regras", () => {
-    for (const id of ["ctb-281-expedicao-30-dias", "ctb-288-segunda-instancia"]) {
+  it("expedição (art. 281) e segunda instância (art. 288) estão a_verificar e não alimentam regras", () => {
+    for (const id of ["transito.autuacao.prazo_expedicao", "transito.recurso_penalidade.segunda_instancia"]) {
       expect(base.porId.get(id)?.status).toBe("a_verificar");
     }
   });

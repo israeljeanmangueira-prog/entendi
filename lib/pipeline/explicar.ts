@@ -1,5 +1,5 @@
 import { formatarBR } from "@/lib/calendar/datas";
-import { carregarBase, recuperarParaExplicacao, type Base, type EntradaBase } from "@/lib/knowledge/base";
+import { carregarBase, recuperarParaExplicacao, utilizavel, type Base, type EntradaBase } from "@/lib/knowledge/base";
 import { avisoDeFallback, type ClienteLLM, type MotivoFallback } from "@/lib/llm";
 import { explicarLocal } from "@/lib/llm/heuristico";
 import { logEvento } from "@/lib/log";
@@ -101,29 +101,32 @@ export async function explicarCaso(
   // garantias mínimas, sempre a partir de textos verificados da base
   const garantir = (sec: keyof Explicacao, id: string) => {
     const e = base.porId.get(id);
-    if (e && e.status === "verificado" && !explicacao[sec].some((a) => a.base_ids.includes(id))) {
-      explicacao[sec].push({ texto: e.texto, base_ids: [id] } satisfies Afirmacao);
+    if (e && utilizavel(e, hoje) && !explicacao[sec].some((a) => a.base_ids.includes(e.id))) {
+      explicacao[sec].push({ texto: e.texto, base_ids: [e.id] } satisfies Afirmacao);
     }
   };
   const semCobertura = explicacao.o_que_e.length === 0;
-  if (semCobertura) garantir("o_que_e", "orient-sem-informacao");
-  garantir("quando_buscar_ajuda", "orient-procurar-orgao");
-  garantir("quando_buscar_ajuda", "orient-profissional");
+  if (semCobertura) garantir("o_que_e", "geral.orientacao.sem_informacao");
+  garantir("quando_buscar_ajuda", "geral.orientacao.procurar_orgao");
+  garantir("quando_buscar_ajuda", "geral.orientacao.profissional");
 
   const ids = new Set<string>();
   for (const sec of Object.values(explicacao)) for (const a of sec) a.base_ids.forEach((i) => ids.add(i));
   for (const x of [...prazos, ...valores, ...alertas]) x.base_ids.forEach((i) => ids.add(i));
-  ids.add("orient-golpe");
+  ids.add("geral.orientacao.golpe");
   const fontes: FonteUsada[] = [...ids]
     .map((id) => base.porId.get(id))
-    .filter((e): e is EntradaBase => !!e && e.status === "verificado")
+    .filter((e): e is EntradaBase => !!e && utilizavel(e, hoje))
+    .filter((e, i, arr) => arr.findIndex((x) => x.id === e.id) === i)
     .map((e) => ({
       id: e.id,
       titulo: e.titulo,
-      referencia: e.referencia,
-      fonte: e.fonte,
+      referencia: e.fonte.trecho_referencia,
+      fonte: e.fonte.url ?? "interna",
+      fonte_titulo: e.fonte.titulo,
       natureza: e.natureza,
       data_verificacao: e.data_verificacao,
+      revisao_humana: e.revisao_humana,
     }));
 
   return {
@@ -138,7 +141,7 @@ export async function explicarCaso(
       afirmacoes_omitidas: rejeicoes.length,
       fontes,
       sem_cobertura: semCobertura,
-      revisao_pendente: fontes.some((f) => base.porId.get(f.id)?.revisao_humana !== "aprovada"),
+      revisao_pendente: fontes.some((f) => f.revisao_humana !== "aprovada"),
       aviso_llm: avisoDeFallback(fallback),
     },
     rejeicoes,

@@ -53,11 +53,11 @@ describe("feriados", () => {
     expect(regras.incluirSextaDaPaixaoComoProvavel).toBe(true);
   });
   it("ignora feriado cuja entrada está a_verificar", () => {
-    const txt = readFileSync("knowledge/geral.yaml", "utf8").replace(
-      /(id: lei-14759-20-novembro[\s\S]*?status: )verificado/,
+    const txt = readFileSync("knowledge/geral/geral.yaml", "utf8").replace(
+      /(id: geral\.feriados\.vinte_de_novembro[\s\S]*?status: )verificado_fonte/,
       "$1a_verificar",
     );
-    const b = carregarBaseDeTextos([{ nome: "geral.yaml", conteudo: txt }]);
+    const b = carregarBaseDeTextos([{ nome: "geral/geral.yaml", conteudo: txt, dominio: "geral" }]);
     expect(regrasFeriadosDaBase(b).regras.fixos).not.toContain("11-20");
   });
   it("classifica dias", () => {
@@ -117,6 +117,6 @@ describe("calcularPrazos", () => {
     expect(calcularPrazos(caso({}), hoje, base).valores).toHaveLength(0);
     const { valores } = calcularPrazos(caso({ tipo_documento: "penalidade" }), hoje, base);
     expect(valores[0].valor_centavos).toBe(15618); // 195,23 x 0,8 = 156,184
-    expect(valores[0].base_ids).toEqual(["ctb-284-pagamento-80"]);
+    expect(valores[0].base_ids).toEqual(["transito.pagamento.valor_80_por_cento"]);
   });
 });
