@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261184538869000184550010000130191397512037" versao="4.00">
+<ide><cUF>35</cUF><cNF>39751203</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>13019</nNF><dhEmi>2026-11-24T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-24T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>7</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>84538869000184</CNPJ><xNome>Comércio Inventado Zeta LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>686</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>61465959000197</CNPJ><xNome>Academia Teste Gama LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Caneta fictícia</xProd><qCom>4.0000</qCom><vUnCom>32.08</vUnCom><vProd>128.32</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Caneta fictícia</xProd><qCom>2.0000</qCom><vUnCom>189.77</vUnCom><vProd>379.54</vProd></prod></det>
+<total><ICMSTot><vProd>507.86</vProd><vNF>507.86</vNF></ICMSTot></total>
+
+</infNFe></NFe></nfeProc>

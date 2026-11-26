@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261148071688000127550010000395471237111926" versao="4.00">
+<ide><cUF>35</cUF><cNF>23711192</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>39547</nNF><dhEmi>2026-11-22T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-22T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>6</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>48071688000127</CNPJ><xNome>Comércio Inventado Zeta LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>489</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>69354842000148</CNPJ><xNome>Serviços Simulados Épsilon LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Cabo de teste</xProd><qCom>5.0000</qCom><vUnCom>111.09</vUnCom><vProd>555.45</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Lâmpada exemplo</xProd><qCom>6.0000</qCom><vUnCom>56.42</vUnCom><vProd>338.52</vProd></prod></det><det nItem="3"><prod><cProd>1002</cProd><xProd>Cabo de teste</xProd><qCom>10.0000</qCom><vUnCom>89.79</vUnCom><vProd>897.90</vProd></prod></det><det nItem="4"><prod><cProd>1003</cProd><xProd>Caderno modelo</xProd><qCom>10.0000</qCom><vUnCom>133.53</vUnCom><vProd>1335.30</vProd></prod></det>
+<total><ICMSTot><vProd>3127.17</vProd><vNF>3127.17</vNF></ICMSTot></total>
+<cobr><fat><nFat>39547</nFat><vOrig>3127.17</vOrig><vLiq>3127.17</vLiq></fat><dup><nDup>001</nDup><dVenc>2026-12-21</dVenc><vDup>3127.17</vDup></dup></cobr>
+</infNFe></NFe></nfeProc>

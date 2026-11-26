@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261125954746000165550010000533011461897495" versao="4.00">
+<ide><cUF>35</cUF><cNF>46189749</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>53301</nNF><dhEmi>2026-11-16T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-16T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>5</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>25954746000165</CNPJ><xNome>Comércio Inventado Zeta LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>489</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>98678083000177</CNPJ><xNome>Academia Teste Gama LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Cabo de teste</xProd><qCom>8.0000</qCom><vUnCom>199.65</vUnCom><vProd>1597.20</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Caderno modelo</xProd><qCom>4.0000</qCom><vUnCom>28.20</vUnCom><vProd>112.80</vProd></prod></det><det nItem="3"><prod><cProd>1002</cProd><xProd>Lâmpada exemplo</xProd><qCom>6.0000</qCom><vUnCom>28.68</vUnCom><vProd>172.08</vProd></prod></det>
+<total><ICMSTot><vProd>1882.08</vProd><vNF>1882.08</vNF></ICMSTot></total>
+<cobr><fat><nFat>53301</nFat><vOrig>1882.08</vOrig><vLiq>1882.08</vLiq></fat><dup><nDup>001</nDup><dVenc>2026-12-06</dVenc><vDup>1882.08</vDup></dup></cobr>
+</infNFe></NFe></nfeProc>

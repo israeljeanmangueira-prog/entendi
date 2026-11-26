@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261153122734000100550010000277361841659960" versao="4.00">
+<ide><cUF>35</cUF><cNF>84165996</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>27736</nNF><dhEmi>2026-11-16T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-16T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>0</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>53122734000100</CNPJ><xNome>Escola Exemplo Beta LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>49</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>04496843000181</CNPJ><xNome>Escola Exemplo Beta LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Caderno modelo</xProd><qCom>10.0000</qCom><vUnCom>155.80</vUnCom><vProd>1558.00</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Caneta fictícia</xProd><qCom>2.0000</qCom><vUnCom>184.03</vUnCom><vProd>368.06</vProd></prod></det><det nItem="3"><prod><cProd>1002</cProd><xProd>Cabo de teste</xProd><qCom>6.0000</qCom><vUnCom>29.48</vUnCom><vProd>176.88</vProd></prod></det><det nItem="4"><prod><cProd>1003</cProd><xProd>Cabo de teste</xProd><qCom>3.0000</qCom><vUnCom>169.94</vUnCom><vProd>509.82</vProd></prod></det>
+<total><ICMSTot><vProd>2612.76</vProd><vNF>2612.76</vNF></ICMSTot></total>
+
+</infNFe></NFe></nfeProc>

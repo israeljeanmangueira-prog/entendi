@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261130849725000110550010000636981424704453" versao="4.00">
+<ide><cUF>35</cUF><cNF>42470445</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>63698</nNF><dhEmi>2026-11-25T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-25T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>3</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>30849725000110</CNPJ><xNome>Loja Fictícia Alfa LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>940</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>41325734000128</CNPJ><xNome>Comércio Inventado Zeta LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Caneta fictícia</xProd><qCom>7.0000</qCom><vUnCom>31.62</vUnCom><vProd>221.34</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Caneta fictícia</xProd><qCom>9.0000</qCom><vUnCom>66.81</vUnCom><vProd>601.29</vProd></prod></det>
+<total><ICMSTot><vProd>862.81</vProd><vNF>862.81</vNF></ICMSTot></total>
+
+</infNFe></NFe></nfeProc>

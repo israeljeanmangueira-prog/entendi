@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261160950353000184550010000289481828074343" versao="4.00">
+<ide><cUF>35</cUF><cNF>82807434</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>28948</nNF><dhEmi>2026-11-16T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-16T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>3</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>60950353000184</CNPJ><xNome>Academia Teste Gama LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>578</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>96060333000185</CNPJ><xNome>Serviços Simulados Épsilon LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Lâmpada exemplo</xProd><qCom>7.0000</qCom><vUnCom>167.86</vUnCom><vProd>1175.02</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Lâmpada exemplo</xProd><qCom>4.0000</qCom><vUnCom>153.02</vUnCom><vProd>612.08</vProd></prod></det><det nItem="3"><prod><cProd>1002</cProd><xProd>Caneta fictícia</xProd><qCom>7.0000</qCom><vUnCom>43.49</vUnCom><vProd>304.43</vProd></prod></det><det nItem="4"><prod><cProd>1003</cProd><xProd>Caneta fictícia</xProd><qCom>4.0000</qCom><vUnCom>177.82</vUnCom><vProd>711.28</vProd></prod></det>
+<total><ICMSTot><vProd>2802.81</vProd><vNF>2802.81</vNF></ICMSTot></total>
+
+</infNFe></NFe></nfeProc>

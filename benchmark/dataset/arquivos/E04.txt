@@ -1,0 +1,3 @@
+Banco Exemplo: sua fatura de novembro fecha dia 05/12.
+Consulte os detalhes no aplicativo do banco.
+Não enviamos links por SMS.

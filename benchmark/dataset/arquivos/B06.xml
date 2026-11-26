@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261118579305000165550010000842451517850299" versao="4.00">
+<ide><cUF>35</cUF><cNF>51785029</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>84245</nNF><dhEmi>2026-11-25T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-23T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>9</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>18579305000165</CNPJ><xNome>Escola Exemplo Beta LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>664</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>09280386000107</CNPJ><xNome>Comércio Inventado Zeta LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Caderno modelo</xProd><qCom>8.0000</qCom><vUnCom>39.37</vUnCom><vProd>314.96</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Caderno modelo</xProd><qCom>6.0000</qCom><vUnCom>105.98</vUnCom><vProd>635.88</vProd></prod></det>
+<total><ICMSTot><vProd>950.84</vProd><vNF>950.84</vNF></ICMSTot></total>
+
+</infNFe></NFe></nfeProc>

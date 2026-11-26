@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261151592394000155550010000871291184147607" versao="4.00">
+<ide><cUF>35</cUF><cNF>18414760</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>87129</nNF><dhEmi>2026-11-25T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-25T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>7</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>51592394000155</CNPJ><xNome>Loja Fictícia Alfa LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>268</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>52579095000143</CNPJ><xNome>Loja Fictícia Alfa LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Cabo de teste</xProd><qCom>6.0000</qCom><vUnCom>79.28</vUnCom><vProd>475.68</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Caneta fictícia</xProd><qCom>2.0000</qCom><vUnCom>105.68</vUnCom><vProd>211.36</vProd></prod></det>
+<total><ICMSTot><vProd>687.04</vProd><vNF>687.04</vNF></ICMSTot></total>
+<cobr><fat><nFat>87129</nFat><vOrig>687.04</vOrig><vLiq>687.04</vLiq></fat><dup><nDup>001</nDup><dVenc>2026-12-22</dVenc><vDup>687.04</vDup></dup></cobr>
+</infNFe></NFe></nfeProc>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261191503455000185550010000016681762736103" versao="4.00">
+<ide><cUF>35</cUF><cNF>76273610</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>1668</nNF><dhEmi>2026-11-22T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-22T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>3</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>91503455000185</CNPJ><xNome>Escola Exemplo Beta LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>194</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>84277313000181</CNPJ><xNome>Loja Fictícia Alfa LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Caneta fictícia</xProd><qCom>10.0000</qCom><vUnCom>101.60</vUnCom><vProd>1016.00</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Lâmpada exemplo</xProd><qCom>10.0000</qCom><vUnCom>181.56</vUnCom><vProd>1815.60</vProd></prod></det>
+<total><ICMSTot><vProd>2831.60</vProd><vNF>2831.60</vNF></ICMSTot></total>
+<cobr><fat><nFat>1668</nFat><vOrig>2831.60</vOrig><vLiq>2831.60</vLiq></fat><dup><nDup>001</nDup><dVenc>2026-12-07</dVenc><vDup>2831.60</vDup></dup></cobr>
+</infNFe></NFe></nfeProc>

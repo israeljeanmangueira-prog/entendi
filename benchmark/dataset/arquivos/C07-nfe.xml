@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261148522289000135550010000433701604918540" versao="4.00">
+<ide><cUF>35</cUF><cNF>60491854</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>43370</nNF><dhEmi>2026-11-20T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-20T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>0</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>48522289000135</CNPJ><xNome>Escola Exemplo Beta LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>971</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>99857209000133</CNPJ><xNome>Distribuidora Modelo Delta LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Caderno modelo</xProd><qCom>2.0000</qCom><vUnCom>179.20</vUnCom><vProd>358.40</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Cabo de teste</xProd><qCom>5.0000</qCom><vUnCom>64.42</vUnCom><vProd>322.10</vProd></prod></det><det nItem="3"><prod><cProd>1002</cProd><xProd>Lâmpada exemplo</xProd><qCom>10.0000</qCom><vUnCom>88.81</vUnCom><vProd>888.10</vProd></prod></det>
+<total><ICMSTot><vProd>1568.60</vProd><vNF>1568.60</vNF></ICMSTot></total>
+<cobr><fat><nFat>43370</nFat><vOrig>1568.60</vOrig><vLiq>1568.60</vLiq></fat><dup><nDup>001</nDup><dVenc>2027-01-03</dVenc><vDup>1568.60</vDup></dup></cobr>
+</infNFe></NFe></nfeProc>

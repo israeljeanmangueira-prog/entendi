@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261178078883000140550010000793481637426585" versao="4.00">
+<ide><cUF>35</cUF><cNF>63742658</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>79348</nNF><dhEmi>2026-11-24T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-24T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>5</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>78078883000140</CNPJ><xNome>Comércio Inventado Zeta LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>624</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>76575252000100</CNPJ><xNome>Escola Exemplo Beta LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Caneta fictícia</xProd><qCom>10.0000</qCom><vUnCom>58.01</vUnCom><vProd>580.10</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Caderno modelo</xProd><qCom>6.0000</qCom><vUnCom>180.82</vUnCom><vProd>1084.92</vProd></prod></det><det nItem="3"><prod><cProd>1002</cProd><xProd>Caneta fictícia</xProd><qCom>4.0000</qCom><vUnCom>66.63</vUnCom><vProd>266.52</vProd></prod></det><det nItem="4"><prod><cProd>1003</cProd><xProd>Caneta fictícia</xProd><qCom>6.0000</qCom><vUnCom>134.92</vUnCom><vProd>809.52</vProd></prod></det>
+<total><ICMSTot><vProd>2741.06</vProd><vNF>2741.06</vNF></ICMSTot></total>
+
+</infNFe></NFe></nfeProc>

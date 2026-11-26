@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261119650341000110550010000685551402615444" versao="4.00">
+<ide><cUF>35</cUF><cNF>40261544</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>68555</nNF><dhEmi>2026-11-20T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-20T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>4</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>19650341000110</CNPJ><xNome>Academia Teste Gama LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>592</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>48325539000147</CNPJ><xNome>Escola Exemplo Beta LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Cabo de teste</xProd><qCom>2.0000</qCom><vUnCom>69.18</vUnCom><vProd>138.36</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Caneta fictícia</xProd><qCom>4.0000</qCom><vUnCom>41.33</vUnCom><vProd>165.32</vProd></prod></det>
+<total><ICMSTot><vProd>303.68</vProd><vNF>303.68</vNF></ICMSTot></total>
+
+</infNFe></NFe></nfeProc>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261183619164000129550010000273081379049779" versao="4.00">
+<ide><cUF>35</cUF><cNF>37904977</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>27308</nNF><dhEmi>2026-11-18T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-18T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>9</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>83619164000129</CNPJ><xNome>Escola Exemplo Beta LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>731</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>40943660000120</CNPJ><xNome>Distribuidora Modelo Delta LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Caderno modelo</xProd><qCom>10.0000</qCom><vUnCom>141.68</vUnCom><vProd>1416.80</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Caneta fictícia</xProd><qCom>3.0000</qCom><vUnCom>21.50</vUnCom><vProd>64.50</vProd></prod></det>
+<total><ICMSTot><vProd>1481.30</vProd><vNF>1481.30</vNF></ICMSTot></total>
+<cobr><fat><nFat>27308</nFat><vOrig>1481.30</vOrig><vLiq>1481.30</vLiq></fat><dup><nDup>001</nDup><dVenc>2026-12-30</dVenc><vDup>1481.30</vDup></dup></cobr>
+</infNFe></NFe></nfeProc>

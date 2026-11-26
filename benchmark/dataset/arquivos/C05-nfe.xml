@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261182883894000170550010000117131046264913" versao="4.00">
+<ide><cUF>35</cUF><cNF>04626491</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>11713</nNF><dhEmi>2026-11-20T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-20T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>3</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>82883894000170</CNPJ><xNome>Comércio Inventado Zeta LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>297</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>34839646000189</CNPJ><xNome>Distribuidora Modelo Delta LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Caderno modelo</xProd><qCom>1.0000</qCom><vUnCom>149.87</vUnCom><vProd>149.87</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Lâmpada exemplo</xProd><qCom>4.0000</qCom><vUnCom>134.46</vUnCom><vProd>537.84</vProd></prod></det><det nItem="3"><prod><cProd>1002</cProd><xProd>Caneta fictícia</xProd><qCom>3.0000</qCom><vUnCom>10.53</vUnCom><vProd>31.59</vProd></prod></det><det nItem="4"><prod><cProd>1003</cProd><xProd>Caderno modelo</xProd><qCom>6.0000</qCom><vUnCom>196.90</vUnCom><vProd>1181.40</vProd></prod></det>
+<total><ICMSTot><vProd>1900.70</vProd><vNF>1900.70</vNF></ICMSTot></total>
+<cobr><fat><nFat>11713</nFat><vOrig>1900.70</vOrig><vLiq>1900.70</vLiq></fat><dup><nDup>001</nDup><dVenc>2027-01-01</dVenc><vDup>1900.70</vDup></dup></cobr>
+</infNFe></NFe></nfeProc>

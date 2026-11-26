@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261177479860000184550010000853451440031423" versao="4.00">
+<ide><cUF>35</cUF><cNF>44003142</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>85345</nNF><dhEmi>2026-11-21T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-21T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>3</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>77479860000184</CNPJ><xNome>Loja Fictícia Alfa LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>241</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>71199739000112</CNPJ><xNome>Academia Teste Gama LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Caneta fictícia</xProd><qCom>6.0000</qCom><vUnCom>162.82</vUnCom><vProd>976.92</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Caneta fictícia</xProd><qCom>3.0000</qCom><vUnCom>88.09</vUnCom><vProd>264.27</vProd></prod></det><det nItem="3"><prod><cProd>1002</cProd><xProd>Caneta fictícia</xProd><qCom>5.0000</qCom><vUnCom>138.20</vUnCom><vProd>691.00</vProd></prod></det>
+<total><ICMSTot><vProd>1974.11</vProd><vNF>1974.11</vNF></ICMSTot></total>
+
+</infNFe></NFe></nfeProc>

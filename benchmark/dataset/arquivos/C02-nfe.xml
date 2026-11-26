@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261126543483000164550010000911341316327961" versao="4.00">
+<ide><cUF>35</cUF><cNF>31632796</cNF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie><nNF>91134</nNF><dhEmi>2026-11-23T10:00:00-03:00</dhEmi><dhSaiEnt>2026-11-23T15:00:00-03:00</dhSaiEnt><tpNF>1</tpNF><tpEmis>1</tpEmis><cDV>1</cDV><tpAmb>2</tpAmb></ide>
+<emit><CNPJ>26543483000164</CNPJ><xNome>Academia Teste Gama LTDA</xNome><enderEmit><xLgr>Rua Fictícia</xLgr><nro>527</nro><xMun>Exemplópolis</xMun><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>39673610000191</CNPJ><xNome>Academia Teste Gama LTDA</xNome></dest>
+<det nItem="1"><prod><cProd>1000</cProd><xProd>Caderno modelo</xProd><qCom>2.0000</qCom><vUnCom>77.37</vUnCom><vProd>154.74</vProd></prod></det><det nItem="2"><prod><cProd>1001</cProd><xProd>Caneta fictícia</xProd><qCom>9.0000</qCom><vUnCom>197.50</vUnCom><vProd>1777.50</vProd></prod></det>
+<total><ICMSTot><vProd>1932.24</vProd><vNF>1932.24</vNF></ICMSTot></total>
+<cobr><fat><nFat>91134</nFat><vOrig>1932.24</vOrig><vLiq>1932.24</vLiq></fat><dup><nDup>001</nDup><dVenc>2026-12-19</dVenc><vDup>1932.24</vDup></dup></cobr>
+</infNFe></NFe></nfeProc>
