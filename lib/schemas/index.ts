@@ -163,12 +163,77 @@ export const FonteUsada = z.object({
   /** URL oficial, ou "interna" para orientações do app */
   fonte: z.string(),
   fonte_titulo: z.string().nullable(),
-  natureza: z.enum(["legal", "orientacao"]),
+  natureza: z.enum(["legal", "tecnica", "orientacao"]),
   data_verificacao: DataISO.nullable(),
   /** enquanto não for "aprovada", a tela mostra "conteúdo ainda não revisado por profissional" */
   revisao_humana: z.enum(["pendente", "aprovada", "reprovada"]),
 });
 export type FonteUsada = z.infer<typeof FonteUsada>;
+
+
+/* ------------------------------------------------------------------ */
+/* Plugins de documento (boleto, guia, genérico): formato da seção 11  */
+/* ------------------------------------------------------------------ */
+
+export const CampoDocumento = CampoNormalizado.extend({
+  rotulo: z.string(),
+  formato: z.enum(["texto", "data", "centavos", "digitos"]),
+  /** codigo: calculado do código de barras/linha digitável; texto: lido do documento; usuario: digitado */
+  fonte: z.enum(["codigo", "texto", "llm", "usuario"]),
+  /** campos do código são recalculados no servidor a partir da linha confirmada; não se editam direto */
+  editavel: z.boolean(),
+});
+export type CampoDocumento = z.infer<typeof CampoDocumento>;
+
+export const AfirmacaoDocumento = z.object({
+  texto: z.string().min(1),
+  tipo: z.enum(["campo", "calculo", "base", "trecho"]),
+  /** campo: nome do campo; calculo: nome do cálculo; base: id da base; trecho: trecho literal do documento */
+  ref: z.string().min(1),
+});
+export type AfirmacaoDocumento = z.infer<typeof AfirmacaoDocumento>;
+
+/** Achado verificável, apresentado como fato. */
+export const Achado = z.object({
+  codigo: z.string(),
+  severidade: z.enum(["info", "atencao", "alerta"]),
+  mensagem: z.string(),
+  campos: z.array(z.string()),
+  base_ids: z.array(z.string()),
+});
+export type Achado = z.infer<typeof Achado>;
+
+export type NivelRisco = "verde" | "amarelo" | "vermelho" | "cinza";
+
+/** Entrada de /api/explicar para plugins de documento (os campos editáveis, como texto). */
+export const ConfirmacaoDocumento = z
+  .object({
+    plugin: z.string().regex(/^[a-z_]{1,40}$/),
+    tipo: z.string().regex(/^[a-z_]{1,40}$/),
+    campos: z.record(z.string().regex(/^[a-z_]{1,40}$/), z.string().trim().max(300).nullable()).refine((r) => Object.keys(r).length <= 20, "campos demais"),
+  })
+  .strict();
+export type ConfirmacaoDocumento = z.infer<typeof ConfirmacaoDocumento>;
+
+export interface ResultadoDocumento {
+  ok: true;
+  fluxo: "documento";
+  plugin: string;
+  risco: NivelRisco;
+  /** explicação curta do nível de risco (selo) */
+  selo: string;
+  hoje: DataISO;
+  tipo: string;
+  descricao_tipo: string;
+  campos: Record<string, CampoDocumento>;
+  achados: Achado[];
+  afirmacoes: AfirmacaoDocumento[];
+  afirmacoes_omitidas: number;
+  fontes: FonteUsada[];
+  revisao_pendente: boolean;
+  tem_pix: boolean;
+  aviso_llm: string | null;
+}
 
 /* ------------------------------------------------------------------ */
 /* Respostas da API                                                    */
@@ -177,6 +242,7 @@ export type FonteUsada = z.infer<typeof FonteUsada>;
 export type RespostaAnalisar =
   | {
       ok: true;
+      fluxo: "multa";
       campos: CamposNormalizados;
       alertas: Alerta[];
       tipo: "notificacao_autuacao" | "notificacao_penalidade";
@@ -187,8 +253,23 @@ export type RespostaAnalisar =
       aviso_llm: string | null;
     }
   | {
+      ok: true;
+      fluxo: "documento";
+      plugin: string;
+      risco: NivelRisco;
+      selo: string;
+      tipo: string;
+      descricao_tipo: string;
+      campos: Record<string, CampoDocumento>;
+      achados: Achado[];
+      tem_pix: boolean;
+      aviso_llm: string | null;
+      /** genérico (CINZA): não há confirmação; o resultado já vem pronto */
+      resultado?: ResultadoDocumento;
+    }
+  | {
       ok: false;
-      motivo: "nao_suportado" | "ilegivel" | "arquivo_invalido" | "erro_interno" | "declaracao_obrigatoria" | "limite_requisicoes" | "origem_invalida";
+      motivo: "nao_suportado" | "ilegivel" | "arquivo_invalido" | "erro_interno" | "declaracao_obrigatoria" | "limite_requisicoes" | "origem_invalida" | "linha_invalida";
       mensagem: string;
     };
 
@@ -196,8 +277,10 @@ export type RespostaAnalisar =
 export const DECLARACAO_TESTE = "sintetico_ou_autorizado";
 
 export type RespostaExplicar =
+  | ResultadoDocumento
   | {
       ok: true;
+      fluxo?: "multa";
       hoje: DataISO;
       campos: CamposConfirmados;
       prazos: Prazo[];
@@ -213,3 +296,6 @@ export type RespostaExplicar =
       aviso_llm: string | null;
     }
   | { ok: false; motivo: "entrada_invalida" | "erro_interno" | "limite_requisicoes" | "origem_invalida"; mensagem: string };
+
+/** Resposta da explicação da multa (fluxo antigo, com seções e base_ids). */
+export type RespostaExplicarMulta = Exclude<RespostaExplicar, ResultadoDocumento>;

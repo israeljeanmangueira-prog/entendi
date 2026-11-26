@@ -1,0 +1,259 @@
+# Base curada: pagamentos (boleto de cobrança e documentos de arrecadação) — schema da seção 8.
+# Criada em 2026-11-26. As entradas técnicas citam literalmente as especificações lidas nesta data.
+# Nenhuma revisão humana foi feita: revisao_humana = pendente em todas.
+
+- id: pagamentos.boleto.linha_digitavel
+  dominio: pagamentos
+  topico: boleto
+  natureza: legal
+  uso:
+    - explicacao
+  titulo: Linha digitável do boleto
+  texto: "A linha digitável do boleto tem 47 números em 5 campos. Os três primeiros campos terminam com um dígito
+    verificador cada; o quarto campo é o dígito verificador geral do código de barras; o quinto traz o fator de
+    vencimento e o valor."
+  condicoes:
+    tipo_documento:
+      - boleto
+    codigos_infracao: []
+  fonte:
+    titulo: Banco Central do Brasil — Carta-Circular nº 2.926, de 24/07/2000
+    url: https://www.bcb.gov.br/pre/normativos/c_circ/2000/pdf/c_circ_2926_v1_O.pdf
+    trecho_referencia: Carta-Circular 2.926, anexo, instruções de preenchimento, item II
+    citacao: '"4º Campo - digito verificador geral do codigo de barras (posição 5 do código de barras); e 5º Campo
+      - composto pelo "fator de vencimento" (posições 6 a 9 do código de barras) e pelo valor nominal do
+      documento"'
+  data_verificacao: 2026-11-26
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: ""
+
+- id: pagamentos.boleto.sem_fator
+  dominio: pagamentos
+  topico: boleto
+  natureza: legal
+  uso:
+    - explicacao
+  titulo: Boleto sem fator de vencimento
+  texto: Quando o fator de vencimento da linha digitável é 0000, o código de barras não traz a data de vencimento.
+  condicoes:
+    tipo_documento:
+      - boleto
+    codigos_infracao: []
+  fonte:
+    titulo: Banco Central do Brasil — Carta-Circular nº 2.926, de 24/07/2000
+    url: https://www.bcb.gov.br/pre/normativos/c_circ/2000/pdf/c_circ_2926_v1_O.pdf
+    trecho_referencia: Carta-Circular 2.926, item 2
+    citacao: '"A existência de "0000" no campo "fator de vencimento" da linha digitável do bloqueto de cobrança e
+      indicativo de que o código de barras não contem o fator de vencimento."'
+  data_verificacao: 2026-11-26
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: ""
+
+- id: pagamentos.boleto.fator_vencimento
+  dominio: pagamentos
+  topico: boleto
+  natureza: tecnica
+  uso:
+    - explicacao
+  titulo: Fator de vencimento
+  texto: "O fator de vencimento é um número de 4 dígitos que indica a data de vencimento: ele conta os dias a partir
+    de 07/10/1997, e a contagem recomeçou em 1000 no dia 22/02/2025."
+  condicoes:
+    tipo_documento:
+      - boleto
+    codigos_infracao: []
+  fonte:
+    titulo: Banco Santander — Código de Barras, Cobrança, versão 36 (abril de 2025)
+    url: https://cms.santander.com.br/sites/WPS/documentos/arq-cobranca-barras-port-jul22/25-05-06_134319_codigo-de+barras-santander-abril-2025-v36-ptbr.pdf
+    trecho_referencia: Instruções de preenchimento, 5º campo, págs. 5
+    citacao: '"Fator vencimento: Quantidade de dias entre 07/10/1997 até a data de vencimento" [...] "A partir de
+      22/02/2025, o fator de vencimento retornará para "1000" devendo ser adicionando "1" a cada dia subsequente"'
+  data_verificacao: 2026-11-26
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: Especificação de um banco que reproduz a regra da FEBRABAN. O manual da FEBRABAN em si não foi lido.
+
+- id: pagamentos.arrecadacao.estrutura
+  dominio: pagamentos
+  topico: arrecadacao
+  natureza: tecnica
+  uso:
+    - explicacao
+  titulo: Código de arrecadação
+  texto: "Contas de consumo, tributos e taxas usam um código de 44 números que começa com 8. A linha digitável
+    mostra esse código em 4 blocos de 11 números, cada um seguido de um dígito verificador. O segundo número
+    indica o segmento (por exemplo, prefeituras, saneamento, energia, órgãos governamentais)."
+  condicoes:
+    tipo_documento:
+      - guia
+    codigos_infracao: []
+  fonte:
+    titulo: FEBRABAN — Layout Padrão de Arrecadação/Recebimento com Utilização do Código de Barras, versão 08
+    url: https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Layout%20-%20C%C3%B3digo%20de%20Barras%20-%20Vers%C3%A3o%208%20-%2011_05_2026.pdf
+    trecho_referencia: Seções 03 e 04
+    citacao: '"Deverá haver uma representação numérica do conteúdo, logo acima do Código de Barras, ela deverá
+      estar distribuída em campos de 11 posições dentro de boxes, acrescido de 1 dígito verificador"'
+  data_verificacao: 2026-11-26
+  vigencia_inicio: 2026-06-01
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: ""
+
+- id: pagamentos.orientacao.conferir_beneficiario
+  dominio: pagamentos
+  topico: orientacao
+  natureza: orientacao
+  uso:
+    - explicacao
+  titulo: Conferir quem recebe
+  texto: O Entendi confere os números do código, mas não sabe dizer se quem emitiu o documento é quem realmente
+    cobra de você. Antes de pagar, veja no aplicativo do seu banco o nome de quem vai receber e o valor, e compare
+    com o que você espera pagar.
+  condicoes:
+    tipo_documento:
+      - boleto
+      - guia
+    codigos_infracao: []
+  fonte:
+    titulo: Texto do Entendi (orientação, não jurídica)
+    url: null
+    trecho_referencia: null
+    citacao: null
+  data_verificacao: 2026-11-26
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: ""
+
+- id: pagamentos.orientacao.codigo_nao_confere
+  dominio: pagamentos
+  topico: orientacao
+  natureza: orientacao
+  uso:
+    - explicacao
+  titulo: Código que não confere
+  texto: Um dígito verificador que não confere significa que a linha foi lida ou digitada com erro, ou que o
+    documento foi alterado. Confira os números com calma. Se o erro continuar, não pague e procure quem emitiu o
+    documento pelo canal oficial, digitando você mesmo o endereço do site.
+  condicoes:
+    tipo_documento:
+      - boleto
+      - guia
+    codigos_infracao: []
+  fonte:
+    titulo: Texto do Entendi (orientação, não jurídica)
+    url: null
+    trecho_referencia: null
+    citacao: null
+  data_verificacao: 2026-11-26
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: ""
+
+- id: pagamentos.orientacao.vencido
+  dominio: pagamentos
+  topico: orientacao
+  natureza: orientacao
+  uso:
+    - explicacao
+  titulo: Documento vencido
+  texto: O Entendi não calcula juros nem multa por atraso. Para pagar um documento vencido, peça ou emita um
+    documento atualizado no canal oficial de quem o emitiu.
+  condicoes:
+    tipo_documento:
+      - boleto
+      - guia
+    codigos_infracao: []
+  fonte:
+    titulo: Texto do Entendi (orientação, não jurídica)
+    url: null
+    trecho_referencia: null
+    citacao: null
+  data_verificacao: 2026-11-26
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: ""
+
+- id: pagamentos.orientacao.divergencia
+  dominio: pagamentos
+  topico: orientacao
+  natureza: orientacao
+  uso:
+    - explicacao
+  titulo: Código diferente do impresso
+  texto: Quando o valor, a data ou o banco do código são diferentes do que está impresso, o documento pode ter
+    sido alterado (golpe) ou lido com erro. Não pague antes de conferir com quem emitiu o documento pelo canal
+    oficial.
+  condicoes:
+    tipo_documento:
+      - boleto
+      - guia
+    codigos_infracao: []
+  fonte:
+    titulo: Texto do Entendi (orientação, não jurídica)
+    url: null
+    trecho_referencia: null
+    citacao: null
+  data_verificacao: 2026-11-26
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: ""
+
+- id: pagamentos.orientacao.tipo_sem_base
+  dominio: pagamentos
+  topico: orientacao
+  natureza: orientacao
+  uso:
+    - explicacao
+  titulo: Tipo de guia sem conteúdo revisado
+  texto: O Entendi reconheceu o tipo desta guia, mas ainda não tem conteúdo revisado sobre ela. Por isso, mostra só
+    os dados do código e do documento. Para dúvidas sobre o tributo, procure o órgão emissor ou um contador.
+  condicoes:
+    tipo_documento:
+      - guia
+    codigos_infracao: []
+  fonte:
+    titulo: Texto do Entendi (orientação, não jurídica)
+    url: null
+    trecho_referencia: null
+    citacao: null
+  data_verificacao: 2026-11-26
+  vigencia_inicio: null
+  vigencia_fim: null
+  status: verificado_fonte
+  revisao_humana: pendente
+  revisado_por: null
+  data_revisao: null
+  notas: ""

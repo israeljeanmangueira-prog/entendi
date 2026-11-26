@@ -3,7 +3,7 @@ import { carregarBase, recuperarParaExplicacao, utilizavel, type Base, type Entr
 import { avisoDeFallback, type ClienteLLM, type MotivoFallback } from "@/lib/llm";
 import { explicarLocal } from "@/lib/llm/heuristico";
 import { logEvento } from "@/lib/log";
-import type { Afirmacao, CamposConfirmados, Explicacao, FonteUsada, RespostaExplicar } from "@/lib/schemas";
+import type { Afirmacao, CamposConfirmados, Explicacao, FonteUsada, RespostaExplicarMulta } from "@/lib/schemas";
 import { calcularPrazos } from "./deadlines";
 import type { MaskedText } from "@/lib/providers/tipos";
 import { redigir } from "./redact";
@@ -25,7 +25,7 @@ export async function explicarCaso(
   llm: ClienteLLM,
   hoje: string,
   baseOpt?: Base,
-): Promise<{ resposta: RespostaExplicar; rejeicoes: Rejeicao[] }> {
+): Promise<{ resposta: RespostaExplicarMulta; rejeicoes: Rejeicao[] }> {
   const base = baseOpt ?? carregarBase();
   const alertas = alertasDeRegras(c, base);
   const { prazos, valores } = calcularPrazos(c, hoje, base);

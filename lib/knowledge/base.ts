@@ -26,12 +26,14 @@ export const EntradaBase = z
     id_antigo: z.string().nullable().optional(),
     dominio: z.string().regex(/^[a-z][a-z0-9_]*$/),
     topico: z.string().min(1),
-    natureza: z.enum(["legal", "orientacao"]),
+    /** legal: norma oficial (.gov.br); tecnica: especificação técnica publicada (FEBRABAN, banco); orientacao: texto do app */
+    natureza: z.enum(["legal", "tecnica", "orientacao"]),
     uso: z.array(z.enum(["explicacao", "regra", "calendario"])).min(1),
     titulo: z.string().min(1),
     texto: z.string().min(1),
     condicoes: z.object({
-      tipo_documento: z.array(TipoDocumento).min(1),
+      /** tipos de documento a que a entrada se aplica (autuacao, penalidade, boleto, guia, generico…) */
+      tipo_documento: z.array(z.string().regex(/^[a-z_]+$/)).min(1),
       codigos_infracao: z.array(z.string()).default([]),
     }),
     fonte: z.object({
@@ -66,6 +68,9 @@ export const EntradaBase = z
         ctx.addIssue({ code: "custom", message: `${e.id}: fonte legal precisa de URL oficial (.gov.br)` });
       }
       if (!e.fonte.citacao) ctx.addIssue({ code: "custom", message: `${e.id}: fonte legal verificada exige fonte.citacao` });
+    }
+    if (e.natureza === "tecnica" && (!e.fonte.url?.startsWith("https://") || !e.fonte.citacao)) {
+      ctx.addIssue({ code: "custom", message: `${e.id}: fonte técnica verificada exige URL https e fonte.citacao` });
     }
   });
 export type EntradaBase = z.infer<typeof EntradaBase>;
@@ -208,7 +213,7 @@ export function entradaVerificada(base: Base, id: string): EntradaBase | undefin
 }
 
 /** Recupera entradas UTILIZÁVEIS para explicação, por tipo de documento e código de infração. */
-export function recuperarParaExplicacao(base: Base, tipo: TipoDocumento, codigoInfracao: string | null): EntradaBase[] {
+export function recuperarParaExplicacao(base: Base, tipo: TipoDocumento | string, codigoInfracao: string | null): EntradaBase[] {
   return base.entradas.filter((e) => {
     if (!utilizavel(e)) return false;
     if (!e.uso.includes("explicacao")) return false;

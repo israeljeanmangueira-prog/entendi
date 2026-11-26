@@ -4,7 +4,8 @@ import { config } from "@/lib/config";
 import { obterClienteLLM } from "@/lib/llm";
 import { logEvento } from "@/lib/log";
 import { explicarCaso } from "@/lib/pipeline/explicar";
-import { CamposConfirmados, type RespostaExplicar } from "@/lib/schemas";
+import { explicarDocumento } from "@/lib/pipeline/explicarDocumento";
+import { CamposConfirmados, ConfirmacaoDocumento, type RespostaExplicar } from "@/lib/schemas";
 import { LimitePorIp, ipDoCliente, lerCorpoLimitado, origemPermitida } from "@/lib/seguranca/http";
 
 export const runtime = "nodejs";
@@ -38,6 +39,20 @@ export async function POST(req: Request) {
     corpo = JSON.parse(new TextDecoder().decode(bruto));
   } catch {
     return json(400, { ok: false, motivo: "entrada_invalida", mensagem: "Dados inválidos." });
+  }
+  // plugins de documento (boleto, guia): explicação determinística a partir dos campos confirmados
+  if (corpo && typeof corpo === "object" && "plugin" in corpo) {
+    const d = ConfirmacaoDocumento.safeParse(corpo);
+    if (!d.success) return json(400, { ok: false, motivo: "entrada_invalida", mensagem: "Alguns dados confirmados estão em formato inválido. Revise e tente de novo." });
+    try {
+      const r = explicarDocumento(d.data, hojeBrasil());
+      if (!r) return json(400, { ok: false, motivo: "entrada_invalida", mensagem: "Tipo de documento desconhecido." });
+      logEvento("api", "explicar_fim", { ok: true, ms: Date.now() - t0 });
+      return json(200, r);
+    } catch {
+      logEvento("api", "explicar_excecao", { ms: Date.now() - t0 });
+      return json(500, { ok: false, motivo: "erro_interno", mensagem: "Algo deu errado do nosso lado. Tente de novo." });
+    }
   }
   const p = CamposConfirmados.safeParse(corpo);
   if (!p.success) {

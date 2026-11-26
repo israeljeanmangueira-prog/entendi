@@ -31,10 +31,17 @@ const entradaNova = (extra: Record<string, string> = {}) =>
 
 describe("base: arquivos do repositório", () => {
   const base = carregarBase();
-  it("carrega knowledge/<dominio>/*.yaml com 29 entradas, 20 verificadas na fonte e nenhuma aprovada por profissional", () => {
-    expect(base.entradas).toHaveLength(29);
-    expect(base.entradas.filter((e) => e.status === "verificado_fonte")).toHaveLength(20);
+  it("carrega knowledge/<dominio>/*.yaml com 38 entradas (9 de pagamentos), 29 verificadas na fonte e nenhuma aprovada por profissional", () => {
+    expect(base.entradas).toHaveLength(38);
+    expect(base.entradas.filter((e) => e.dominio === "pagamentos")).toHaveLength(9);
+    expect(base.entradas.filter((e) => e.status === "verificado_fonte")).toHaveLength(29);
     expect(base.entradas.filter((e) => e.revisao_humana === "aprovada")).toHaveLength(0);
+  });
+  it("fonte técnica verificada exige URL https e citação", () => {
+    for (const e of base.entradas.filter((x) => x.natureza === "tecnica" && x.status === "verificado_fonte")) {
+      expect(e.fonte.url).toMatch(/^https:\/\//);
+      expect(e.fonte.citacao).toBeTruthy();
+    }
   });
   it("ids com namespace pelo domínio e ids antigos resolvem como alias", () => {
     for (const e of base.entradas) expect(e.id.startsWith(`${e.dominio}.`)).toBe(true);

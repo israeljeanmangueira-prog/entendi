@@ -57,3 +57,47 @@ export function AvisoModoSimples({ texto }: { texto: string | null | undefined }
     </p>
   );
 }
+
+const SELO: Record<string, { nome: string; classe: string }> = {
+  verde: { nome: "Verde: conferido por cálculo", classe: "border-emerald-800 bg-emerald-50 text-emerald-950" },
+  amarelo: { nome: "Amarelo: explicado com regras e fontes", classe: "border-amber-700 bg-amber-50 text-amber-950" },
+  vermelho: { nome: "Vermelho: documento técnico", classe: "border-red-800 bg-red-50 text-red-950" },
+  cinza: { nome: "Cinza: baixa confiabilidade", classe: "border-slate-700 bg-slate-100 text-slate-950" },
+};
+
+/** Selo do nível de risco do plugin (seção 6), com explicação curta. A cor nunca é a única pista. */
+export function SeloRisco({ risco, texto }: { risco: string; texto: string }) {
+  const s = SELO[risco] ?? SELO.cinza;
+  return (
+    <p className={`mt-3 rounded-lg border-2 p-3 ${s.classe}`}>
+      <span className="font-semibold">Nível de confiabilidade — {s.nome}. </span>
+      {texto}
+    </p>
+  );
+}
+
+const ESTILO_ACHADO: Record<string, { rotulo: string; classe: string }> = {
+  alerta: { rotulo: "Alerta", classe: "border-red-700 bg-red-50 text-red-950" },
+  atencao: { rotulo: "Atenção", classe: "border-amber-700 bg-amber-50 text-amber-950" },
+  info: { rotulo: "Informação", classe: "border-sky-800 bg-sky-50 text-sky-950" },
+};
+
+/** Achados verificáveis (fatos), do mais grave ao menos grave. */
+export function ListaAchados({ achados }: { achados: { codigo: string; severidade: string; mensagem: string }[] }) {
+  if (achados.length === 0) return null;
+  const ordem = ["alerta", "atencao", "info"];
+  const lista = [...achados].sort((a, b) => ordem.indexOf(a.severidade) - ordem.indexOf(b.severidade));
+  return (
+    <ul className="space-y-2">
+      {lista.map((a, i) => {
+        const e = ESTILO_ACHADO[a.severidade] ?? ESTILO_ACHADO.info;
+        return (
+          <li key={`${a.codigo}-${i}`} className={`rounded-lg border-2 p-3 ${e.classe}`} role={a.severidade === "alerta" ? "alert" : undefined}>
+            <span className="font-semibold">{e.rotulo}: </span>
+            {a.mensagem}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

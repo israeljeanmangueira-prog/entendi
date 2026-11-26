@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { formatarBR } from "@/lib/calendar/datas";
 import { formatarReais } from "@/lib/pipeline/validadores";
-import type { Afirmacao, FonteUsada, RespostaExplicar } from "@/lib/schemas";
+import type { Afirmacao, FonteUsada, RespostaExplicar, ResultadoDocumento } from "@/lib/schemas";
 import { AlertaGolpe, AvisoModoSimples, Botao, Secao } from "./comum";
 
-type Ok = Extract<RespostaExplicar, { ok: true }>;
+type Ok = Exclude<Extract<RespostaExplicar, { ok: true }>, ResultadoDocumento>;
 
 export function montarResumo(r: Ok): string {
   const n = numeracao(r.fontes);
@@ -97,7 +97,7 @@ function ListaAfirmacoes({ itens, num, fontes }: { itens: Afirmacao[]; num: Map<
 }
 
 /** Junto de cada afirmação cuja fonte ainda não teve revisão profissional aprovada (seção 8). */
-function NaoRevisado({ fontes }: { fontes: FonteUsada[] }) {
+export function NaoRevisado({ fontes }: { fontes: FonteUsada[] }) {
   const pendentes = fontes.filter((f) => f.revisao_humana !== "aprovada");
   if (pendentes.length === 0) return null;
   return (
@@ -134,7 +134,7 @@ export function Resultado({ r, onReiniciar }: { r: Ok; onReiniciar: () => void }
           Imprimir
         </Botao>
         <Botao type="button" variante="secundario" onClick={onReiniciar}>
-          Analisar outro documento
+          Refazer com outra foto
         </Botao>
       </div>
       <p role="status" className="mt-2 text-sm">
@@ -248,9 +248,10 @@ export function Resultado({ r, onReiniciar }: { r: Ok; onReiniciar: () => void }
             <li key={f.id} id={`fonte-${f.id}`}>
               <strong>{f.titulo}</strong>
               {f.referencia && <>, {f.referencia}</>}.{" "}
-              {f.natureza === "legal" ? (
+              {f.natureza !== "orientacao" ? (
                 <a href={f.fonte} target="_blank" rel="noopener noreferrer" className="break-all text-blue-800 underline">
-                  Texto oficial<span className="sr-only"> (abre em nova aba)</span>
+                  {f.natureza === "legal" ? "Texto oficial" : "Especificação técnica"}
+                  <span className="sr-only"> (abre em nova aba)</span>
                 </a>
               ) : (
                 <span className="italic">Orientação do Entendi (não é texto de lei).</span>

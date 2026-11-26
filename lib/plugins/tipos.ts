@@ -6,9 +6,10 @@
 import type { z } from "zod";
 import type { Base } from "@/lib/knowledge/base";
 import type { ClienteLLM, MotivoFallback } from "@/lib/llm/tipos";
+import type { CodigoEncontrado } from "@/lib/pipeline/barcode";
 import type { ResultadoOCR } from "@/lib/pipeline/ocr";
 import type { ResultadoRedacao } from "@/lib/pipeline/redact";
-import type { Alerta } from "@/lib/schemas";
+import type { AfirmacaoDocumento, Alerta } from "@/lib/schemas";
 
 /**
  * VERDE: dados verificáveis por código. AMARELO: regras com base curada. VERMELHO: interpretação
@@ -42,10 +43,14 @@ export interface Finding {
   base_ids?: string[];
 }
 
-/** Sinal determinístico de reconhecimento (sobre o texto mascarado e normalizado: sem acento, minúsculo). */
+/**
+ * Sinal determinístico de reconhecimento: padrão sobre o texto mascarado e normalizado (sem acento,
+ * minúsculo) e/ou presença de um código (boleto ou arrecadação) com tamanho certo, lido antes da redação.
+ */
 export interface SignalRule {
   id: string;
-  padrao: RegExp;
+  padrao?: RegExp;
+  codigo?: "boleto" | "arrecadacao";
   peso: number;
 }
 
@@ -58,6 +63,10 @@ export interface ParsedDocument {
   prazoFinal?: number;
   /** classificar e extrair numa chamada só, quando o LLM for usado para as duas coisas */
   combinado: boolean;
+  /** códigos de barras/linhas digitáveis encontrados (imagem, texto ou digitados), já validados */
+  codigos: CodigoEncontrado[];
+  /** há QR Code no padrão Pix na imagem (só a presença) */
+  temPix: boolean;
 }
 
 /** Serviços que o pipeline entrega ao plugin. Nenhum plugin importa SDK de provedor. */
@@ -110,6 +119,15 @@ export interface DocumentPlugin<TExtract, TConfirmado> {
   renderTemplate(data: TConfirmado, kb: Base): { secao: string; texto: string; base_ids: string[] }[];
   /** pasta com os casos sintéticos de avaliação deste plugin */
   evalFixtures: string;
+  /**
+   * Plugins de documento: achados e explicação a partir dos campos CONFIRMADOS (recalcula o que vem do
+   * código). Determinístico nos VERDES. Formato da seção 11: afirmacoes[{ texto, tipo, ref }].
+   */
+  explicarDocumento?(
+    tipo: string,
+    confirmados: Record<string, string | null>,
+    info: { hoje: string; base: Base },
+  ): { campos: Record<string, import("@/lib/schemas").CampoDocumento>; achados: Finding[]; afirmacoes: AfirmacaoDocumento[] };
 }
 
 export interface AnaliseDoPlugin {

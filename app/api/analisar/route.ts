@@ -3,7 +3,7 @@ import { hojeBrasil } from "@/lib/calendar/datas";
 import { config } from "@/lib/config";
 import { obterClienteLLM } from "@/lib/llm";
 import { logEvento } from "@/lib/log";
-import { analisarDocumento } from "@/lib/pipeline/analisar";
+import { analisarDocumento, analisarLinhaDigitavel } from "@/lib/pipeline/analisar";
 import { DECLARACAO_TESTE, type RespostaAnalisar } from "@/lib/schemas";
 import { LimitePorIp, ipDoCliente, lerCorpoLimitado, origemPermitida } from "@/lib/seguranca/http";
 
@@ -48,6 +48,14 @@ export async function POST(req: Request) {
         motivo: "declaracao_obrigatoria",
         mensagem: "Este site está em modo de teste. Marque a caixa confirmando que o documento é fictício ou que você tem autorização para usá-lo.",
       });
+    }
+    // linha digitável colada/digitada pelo usuário (sem arquivo)
+    const linha = form.get("linha");
+    if (typeof linha === "string" && !form.get("arquivo")) {
+      if (linha.length > 200) return resposta(400, { ok: false, motivo: "linha_invalida", mensagem: "A linha digitada é longa demais." });
+      const { resposta: r } = await analisarLinhaDigitavel(linha, obterClienteLLM(t0 + cfg.DOC_TIME_BUDGET_MS), hojeBrasil());
+      logEvento("api", "analisar_linha_fim", { ok: r.ok, ms: Date.now() - t0 });
+      return resposta(r.ok ? 200 : 422, r);
     }
     const arquivo = form.get("arquivo");
     if (!(arquivo instanceof File)) {

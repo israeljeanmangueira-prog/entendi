@@ -5,6 +5,7 @@
  */
 type Etapa =
   | "ingest"
+  | "barcode"
   | "ocr"
   | "redact"
   | "classify"

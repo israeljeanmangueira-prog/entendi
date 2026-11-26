@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Pacotes nativos / com workers: rodam com require do Node, fora do bundle.
-  serverExternalPackages: ["tesseract.js", "sharp", "unpdf", "@napi-rs/canvas", "@tesseract.js-data/por"],
+  serverExternalPackages: ["tesseract.js", "sharp", "unpdf", "@napi-rs/canvas", "@tesseract.js-data/por", "zxing-wasm"],
   poweredByHeader: false,
   async headers() {
     return [

@@ -22,7 +22,7 @@ export interface ResultadoOCR {
   texto: string;
   /** confiança média 0..1 (PDF com camada de texto = 1) */
   confianca: number;
-  metodo: "tesseract" | "pdf_texto" | "pdf_tesseract";
+  metodo: "tesseract" | "pdf_texto" | "pdf_tesseract" | "nenhum";
   linhas: LinhaOCR[];
   /** Variante de pré-processamento que venceu (ex.: "padrao", "binarizada", "rot180"). */
   variante?: string;

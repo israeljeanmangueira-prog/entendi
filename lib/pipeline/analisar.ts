@@ -1,10 +1,13 @@
 import { config } from "@/lib/config";
+import { validarCodigo } from "@/lib/documentos/febraban";
 import { carregarBase, type Base } from "@/lib/knowledge/base";
 import { avisoDeFallback, ErroLLM, type ClienteLLM, type MotivoFallback } from "@/lib/llm";
 import { logEvento } from "@/lib/log";
+import type { DadosDocumento } from "@/lib/plugins/documento";
 import { classificarPorSinais, pluginsHabilitados, type PluginQualquer } from "@/lib/plugins/registro";
-import type { ParsedDocument, ResultadoExtracao } from "@/lib/plugins/tipos";
-import type { CamposNormalizados, RespostaAnalisar } from "@/lib/schemas";
+import { DESCRICAO_RISCO, type Finding, type ParsedDocument, type ResultadoExtracao } from "@/lib/plugins/tipos";
+import type { Achado, CamposNormalizados, RespostaAnalisar } from "@/lib/schemas";
+import { codigosNoTexto, lerCodigosDaImagem, type CodigoEncontrado } from "./barcode";
 import { ingerir } from "./ingest";
 import { ErroOCRIlegivel, ErroOCRTempo, extrairTexto, type ResultadoOCR } from "./ocr";
 import { redigir, type ResultadoRedacao } from "./redact";
@@ -17,6 +20,8 @@ export interface OpcoesAnalise {
   prazoFinal?: number;
   /** Redator de PII (padrão: redigir). Injetável para testar o caminho fail-closed. */
   redator?: (texto: string) => ResultadoRedacao;
+  /** Ler código de barras da imagem (padrão: sim). */
+  lerCodigos?: boolean;
 }
 
 /** Diagnóstico para o eval. NUNCA vai para log nem para o cliente. */
@@ -32,17 +37,20 @@ export interface Diagnostico {
   origemCampos?: Record<string, "regras" | "llm">;
   /** se o substituto determinístico entrou no lugar do LLM, e por quê */
   fallback?: MotivoFallback | null;
+  /** códigos de barras/linhas encontrados (por fonte) */
+  codigos?: { fonte: CodigoEncontrado["fonte"]; valido: boolean }[];
   etapaFinal: string;
 }
 
 const LETRAS_MINIMAS = 40;
 const CONFIANCA_OCR_MINIMA = 0.3;
+const OCR_VAZIO = (metodo: ResultadoOCR["metodo"]): ResultadoOCR => ({ texto: "", confianca: 0, metodo, linhas: [] });
 
 /**
  * Pipeline até a tela de confirmação (seção 9):
- * ingest → OCR local → redação de PII → classificação por SINAIS (regras) → plugin.extract (regras
- * primeiro; LLM só para o que falta) → plugin.validate. Se nenhum sinal casar, cada plugin pode tentar
- * reconhecer o documento com o LLM. Só texto JÁ mascarado vai ao LLM; nada é gravado.
+ * ingest → código de barras da imagem (local) → OCR local → linhas digitáveis no texto → redação de PII →
+ * classificação por SINAIS (texto e códigos) → plugin.extract (regras primeiro; LLM só para o que falta) →
+ * plugin.validate. Só texto JÁ mascarado vai ao LLM; nada é gravado.
  */
 export async function analisarDocumento(
   bytes: Uint8Array,
@@ -60,29 +68,37 @@ export async function analisarDocumento(
     return { resposta: { ok: false, motivo: "arquivo_invalido", mensagem: ing.mensagem }, diag };
   }
 
-  // 2. OCR local
+  // 2. código de barras na imagem (antes do OCR: um boleto com OCR ruim ainda pode ter código legível)
+  diag.etapaFinal = "barcode";
+  const restante = opcoes.prazoFinal ? opcoes.prazoFinal - Date.now() : 30_000;
+  const leitura =
+    opcoes.lerCodigos === false ? { codigos: [], temPix: false } : await lerCodigosDaImagem(ing.tipo, ing.bytes, hoje, Math.max(500, Math.min(4000, restante / 4)));
+  const codigoValidoNaImagem = leitura.codigos.some((c) => c.resultado.valido);
+  logEvento("barcode", "concluido", { ms: Date.now() - t0, codigos: leitura.codigos.length, validos: leitura.codigos.filter((c) => c.resultado.valido).length });
+
+  // 3. OCR local
   diag.etapaFinal = "ocr";
   let ocr: ResultadoOCR;
   try {
     ocr = await extrairTexto(ing.tipo, ing.bytes, opcoes.prazoFinal);
   } catch (e) {
-    if (e instanceof ErroOCRIlegivel) {
-      logEvento("ocr", "ilegivel_sondagem", { ms: Date.now() - t0 });
-      diag.erroOCR = "ilegivel";
-      diag.classificacao = { tipo: "ilegivel", motivo: "sondagem do OCR" };
+    const motivo = e instanceof ErroOCRIlegivel ? "ilegivel" : e instanceof ErroOCRTempo ? "tempo" : "falha";
+    logEvento("ocr", motivo === "ilegivel" ? "ilegivel_sondagem" : motivo === "tempo" ? "tempo_esgotado" : "falha", { ms: Date.now() - t0 });
+    diag.erroOCR = motivo;
+    if (!codigoValidoNaImagem) {
+      diag.classificacao = { tipo: "ilegivel", motivo: motivo === "ilegivel" ? "sondagem do OCR" : "falha no OCR" };
       return { resposta: respostaIlegivel(), diag };
     }
-    // tempo esgotado ou arquivo corrompido: trata como ilegível (sem registrar a mensagem do erro)
-    logEvento("ocr", e instanceof ErroOCRTempo ? "tempo_esgotado" : "falha", { ms: Date.now() - t0 });
-    diag.erroOCR = e instanceof ErroOCRTempo ? "tempo" : "falha";
-    diag.classificacao = { tipo: "ilegivel", motivo: "falha no OCR" };
-    return { resposta: respostaIlegivel(), diag };
+    // texto ilegível, mas o código de barras foi lido e confere: segue só com o código
+    ocr = OCR_VAZIO("nenhum");
   }
   diag.ocr = { confianca: ocr.confianca, metodo: ocr.metodo, variante: ocr.variante };
   diag.textoOCR = ocr.texto;
   logEvento("ocr", "concluido", { ms: Date.now() - t0, confianca: Math.round(ocr.confianca * 100), linhas: ocr.linhas.length });
 
-  // 3. redação de PII (antes de qualquer chamada externa)
+  const codigos = [...leitura.codigos, ...codigosNoTexto(ocr.texto, hoje)];
+
+  // 4. redação de PII (antes de qualquer chamada externa)
   diag.etapaFinal = "redact";
   const red = (opcoes.redator ?? redigir)(ocr.texto);
   const total = Object.values(red.contagem).reduce((a, b) => a + (b ?? 0), 0);
@@ -92,22 +108,57 @@ export async function analisarDocumento(
     // FAIL-CLOSED: redação com erro, texto grande demais ou dado pessoal residual => só regras locais
     logEvento("redact", `inseguro_${red.motivo}`, { residuos: red.residuos.length });
   }
-  const motivoFallback = () => (red.seguro ? (llm.fallback?.() ?? null) : "privacidade");
 
-  // 4. pré-checagem determinística de legibilidade (sem gastar cota)
+  // 5. pré-checagem determinística de legibilidade (sem gastar cota); um código válido dispensa o texto
   diag.etapaFinal = "classify";
   const letras = red.texto.replace(/[^A-Za-zÀ-ú]/g, "").length;
-  if (letras < LETRAS_MINIMAS || ocr.confianca < CONFIANCA_OCR_MINIMA) {
+  const temCodigoValido = codigos.some((c) => c.resultado.valido);
+  if (!temCodigoValido && (letras < LETRAS_MINIMAS || ocr.confianca < CONFIANCA_OCR_MINIMA)) {
     diag.classificacao = { tipo: "ilegivel", motivo: "pré-checagem" };
     logEvento("classify", "ilegivel_pre_checagem", { letras });
     return { resposta: respostaIlegivel(), diag };
   }
+  return concluir({ red, ocr, codigos, temPix: leitura.temPix }, llm, hoje, opcoes, diag, t0);
+}
 
+/** Linha digitável (ou código de barras) DIGITADA pelo usuário: não há imagem, OCR nem texto. */
+export async function analisarLinhaDigitavel(
+  entrada: string,
+  llm: ClienteLLM,
+  hoje: string,
+  opcoes: OpcoesAnalise = {},
+): Promise<{ resposta: RespostaAnalisar; diag: Diagnostico }> {
+  const diag: Diagnostico = { etapaFinal: "linha" };
+  const digitos = entrada.replace(/\D/g, "");
+  if (![44, 47, 48].includes(digitos.length)) {
+    return {
+      resposta: {
+        ok: false,
+        motivo: "linha_invalida",
+        mensagem: `A linha tem ${digitos.length} números. Boletos têm 47 números e guias de arrecadação têm 48. Confira e digite de novo.`,
+      },
+      diag,
+    };
+  }
+  const codigos: CodigoEncontrado[] = [{ fonte: "usuario", digitos, resultado: validarCodigo(digitos, hoje) }];
+  return concluir({ red: redigir(""), ocr: { ...OCR_VAZIO("nenhum"), confianca: 1 }, codigos, temPix: false }, llm, hoje, opcoes, diag, Date.now());
+}
+
+async function concluir(
+  doc: Pick<ParsedDocument, "red" | "ocr" | "codigos" | "temPix">,
+  llm: ClienteLLM,
+  hoje: string,
+  opcoes: OpcoesAnalise,
+  diag: Diagnostico,
+  t0: number,
+): Promise<{ resposta: RespostaAnalisar; diag: Diagnostico }> {
+  const { red } = doc;
+  const motivoFallback = () => (red.seguro ? (llm.fallback?.() ?? null) : "privacidade");
+  diag.codigos = doc.codigos.map((c) => ({ fonte: c.fonte, valido: c.resultado.valido }));
   const cfg = config();
   const base = opcoes.base ?? carregarBase();
   const ctx: ParsedDocument = {
-    red,
-    ocr,
+    ...doc,
     hoje,
     base,
     prazoFinal: opcoes.prazoFinal,
@@ -117,11 +168,11 @@ export async function analisarDocumento(
   const servicos = { llm, temProvedor: red.seguro && llm.nome !== "heuristico" };
   const plugins = pluginsHabilitados(cfg);
 
-  // 5. classificação por SINAIS (regras) e extração pelo plugin
+  // classificação por SINAIS (texto e códigos) e extração pelo plugin
   let escolhido: PluginQualquer | null = null;
   let res: ResultadoExtracao<unknown> | null = null;
   try {
-    for (const c of classificarPorSinais(red.texto, plugins)) {
+    for (const c of classificarPorSinais(red.texto, plugins, doc.codigos)) {
       diag.etapaFinal = "extract";
       res = await c.plugin.extract(ctx, servicos);
       if (res.reconhecido) {
@@ -162,28 +213,54 @@ export async function analisarDocumento(
   }
   diag.plugin = escolhido.id;
 
-  // 6. validate (achados verificáveis, como fatos)
+  // validate (achados verificáveis, como fatos)
   diag.etapaFinal = "validate";
-  const achados = escolhido.validate(res.dados, ctx);
-  const alertas = achados.filter((f) => f.base_ids).map((f) => ({ codigo: f.code, mensagem: f.message, base_ids: f.base_ids ?? [] }));
-  const dados = res.dados as { tipo: "notificacao_autuacao" | "notificacao_penalidade"; campos: CamposNormalizados };
-  const pendentes = Object.values(dados.campos).filter((c) => c.status !== "ok").length;
-  logEvento("validate", "concluido", { pendentes, alertas: alertas.length, ms: Date.now() - t0 });
+  const achados: Finding[] = escolhido.validate(res.dados, ctx);
   diag.etapaFinal = "ok";
   diag.fallback = motivoFallback();
+
+  if (escolhido.id === "multa_transito") {
+    const alertas = achados.filter((f) => f.base_ids).map((f) => ({ codigo: f.code, mensagem: f.message, base_ids: f.base_ids ?? [] }));
+    const dados = res.dados as { tipo: "notificacao_autuacao" | "notificacao_penalidade"; campos: CamposNormalizados };
+    const pendentes = Object.values(dados.campos).filter((c) => c.status !== "ok").length;
+    logEvento("validate", "concluido", { pendentes, alertas: alertas.length, ms: Date.now() - t0 });
+    return {
+      resposta: {
+        ok: true,
+        fluxo: "multa",
+        plugin: escolhido.id,
+        risco: escolhido.risk,
+        campos: dados.campos,
+        alertas,
+        tipo: dados.tipo,
+        aviso_llm: avisoDeFallback(diag.fallback),
+      },
+      diag,
+    };
+  }
+
+  const dados = res.dados as DadosDocumento;
+  logEvento("validate", "concluido", { achados: achados.length, ms: Date.now() - t0 });
+  const usouLLM = Object.values(res.origemCampos).includes("llm");
   return {
     resposta: {
       ok: true,
+      fluxo: "documento",
       plugin: escolhido.id,
       risco: escolhido.risk,
-      campos: dados.campos,
-      alertas,
+      selo: DESCRICAO_RISCO[escolhido.risk],
       tipo: dados.tipo,
-      aviso_llm: avisoDeFallback(diag.fallback),
+      descricao_tipo: dados.descricao_tipo,
+      campos: dados.campos,
+      achados: achados.map(paraAchado),
+      tem_pix: dados.tem_pix ?? false,
+      aviso_llm: usouLLM ? avisoDeFallback(diag.fallback) : null,
     },
     diag,
   };
 }
+
+export const paraAchado = (f: Finding): Achado => ({ codigo: f.code, severidade: f.severity, mensagem: f.message, campos: f.fieldRefs, base_ids: f.base_ids ?? [] });
 
 function respostaIlegivel(): RespostaAnalisar {
   return {
