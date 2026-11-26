@@ -115,20 +115,22 @@
   natureza: legal
   uso:
     - regra
-  titulo: Prazo para expedir a notificação de autuação
-  texto: A lei diz que o auto de infração é arquivado se a notificação da autuação não for expedida (enviada) no
-    prazo máximo de 30 dias.
+  titulo: Prazo para o órgão expedir a notificação de autuação
+  texto: O órgão de trânsito tem até 30 dias, contados da data da infração, para expedir (enviar) a notificação
+    de autuação. Se não expedir nesse prazo, o auto de infração é arquivado.
   condicoes:
     tipo_documento:
       - autuacao
     codigos_infracao: []
   fonte:
-    titulo: Código de Trânsito Brasileiro (Lei 9.503/1997), texto compilado — Planalto
-    url: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
-    trecho_referencia: CTB, art. 281, § 1º, II
-    citacao: '"O auto de infração será arquivado e seu registro julgado insubsistente:" [...] "II - se, no prazo
+    titulo: Resolução CONTRAN nº 918/2022 (compilada, gov.br) e CTB (Planalto)
+    url: https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/resolucoes2/Resoluo918.compilada.pdf/@@display-file/file
+    trecho_referencia: Res. CONTRAN 918/2022, art. 4º, caput e § 1º; CTB, art. 281, § 1º, II
+    citacao: 'Res. 918, art. 4º: "o órgão autuador expedirá, no prazo máximo de 30 (trinta) dias contados da data
+      do cometimento da infração, a NA dirigida ao proprietário do veículo" [...] "§ 1º A não expedição da NA
+      no prazo previsto no caput ensejará o arquivamento do AIT." CTB, art. 281, § 1º, II: "se, no prazo
       máximo de trinta dias, não for expedida a notificação da autuação."'
-  data_verificacao: 2026-11-13
+  data_verificacao: 2026-11-26
   vigencia_inicio: null
   vigencia_fim: null
   status: a_verificar
@@ -137,9 +139,13 @@
   data_revisao: null
   dados:
     dias_maximos: 30
-  notas: "Rebaixado de verificado para a_verificar em 2026-11-25 (auditoria): dúvida sobre a contagem do prazo.
-    O trecho lido não diz de quando os 30 dias são contados nem se são dias corridos. O app só usa esta
-    entrada para MOSTRAR um ponto de atenção, nunca para concluir que o auto é inválido."
+  notas: "[Pesquisa 2026-11-26] Fonte: versão COMPILADA da Res. 918/2022 no gov.br (não o DOU); a lista do
+    gov.br indica alteração pela Res. 991/2023, não conferida. A Res. 931/2022, art. 5º, considera expedida a
+    notificação pelo SNE na sua efetiva disponibilização no sistema. Dúvida que continua: a data de EMISSÃO
+    impressa na notificação nem sempre é a data de EXPEDIÇÃO. | Antes: Rebaixado de verificado para
+    a_verificar em 2026-11-25 (auditoria): dúvida sobre a contagem do prazo. O trecho lido não diz de quando
+    os 30 dias são contados nem se são dias corridos. O app só usa esta entrada para MOSTRAR um ponto de
+    atenção, nunca para concluir que o auto é inválido."
 
 - id: transito.indicacao_condutor.prazo
   id_antigo: ctb-257-indicacao-condutor
@@ -425,29 +431,32 @@
   natureza: legal
   uso:
     - explicacao
-  titulo: Se o primeiro recurso for negado
-  texto: O recurso é julgado pela JARI, a junta que analisa os recursos de multas. Se a JARI decidir contra,
-    ainda cabe um novo recurso, no prazo de 30 dias.
+  titulo: Recurso contra a decisão da JARI (segunda instância)
+  texto: Se a JARI decidir o recurso, ainda cabe um novo recurso, em segunda instância. O prazo é de 30 dias,
+    contados da publicação ou da notificação da decisão da JARI.
   condicoes:
     tipo_documento:
       - penalidade
     codigos_infracao: []
   fonte:
-    titulo: Código de Trânsito Brasileiro (Lei 9.503/1997), texto compilado — Planalto
+    titulo: CTB (Planalto) e Resolução CONTRAN nº 918/2022 (compilada, gov.br)
     url: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
-    trecho_referencia: CTB, art. 288, caput
-    citacao: '"Das decisões da JARI cabe recurso a ser interposto, na forma do artigo seguinte, no prazo de trinta
-      dias" [...]'
-  data_verificacao: 2026-11-13
+    trecho_referencia: CTB, art. 288, caput; Res. CONTRAN 918/2022, art. 16
+    citacao: 'CTB, art. 288: "Das decisões da JARI cabe recurso a ser interposto, na forma do artigo seguinte, no
+      prazo de trinta dias" [...] "contado da publicação ou da notificação da decisão". Res. 918, art. 16:
+      "Das decisões da JARI caberá recurso em segunda instância na forma dos arts. 288 e 289 do CTB."'
+  data_verificacao: 2026-11-26
   vigencia_inicio: null
   vigencia_fim: null
   status: a_verificar
   revisao_humana: pendente
   revisado_por: null
   data_revisao: null
-  notas: 'Rebaixado de verificado para a_verificar em 2026-11-25 (auditoria): dúvida sobre a contagem do prazo.
-    O trecho de onde os 30 dias são contados ("contado da publicação ou da notificação da decisão") veio
-    parafraseado na leitura automatizada. Conferir na página antes de usar em cálculo.'
+  notas: '[Pesquisa 2026-11-26] Citação do CTB lida em dois trechos (limite da ferramenta de leitura); conferir
+    a frase inteira no Planalto. | Antes: Rebaixado de verificado para a_verificar em 2026-11-25 (auditoria):
+    dúvida sobre a contagem do prazo. O trecho de onde os 30 dias são contados ("contado da publicação ou da
+    notificação da decisão") veio parafraseado na leitura automatizada. Conferir na página antes de usar em
+    cálculo.'
 
 - id: transito.processo.prazos_contran
   id_antigo: contran-918-prazos-processo
@@ -457,27 +466,34 @@
   uso:
     - explicacao
     - regra
-  titulo: Prazos do processo administrativo (Resolução CONTRAN 918/2022)
-  texto: TODO
+  titulo: Prazo da defesa da autuação na regulamentação do CONTRAN
+  texto: A notificação de autuação deve trazer a data final para a defesa da autuação. Esse prazo não pode ser
+    menor que 30 dias, contados da data em que a notificação foi expedida ou publicada em edital.
   condicoes:
     tipo_documento:
       - autuacao
       - penalidade
     codigos_infracao: []
   fonte:
-    titulo: Resoluções do CONTRAN — gov.br
-    url: https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao9182022.pdf
-    trecho_referencia: Resolução CONTRAN nº 918/2022
-    citacao: null
-  data_verificacao: null
+    titulo: Resolução CONTRAN nº 918/2022 (compilada, gov.br)
+    url: https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/resolucoes2/Resoluo918.compilada.pdf/@@display-file/file
+    trecho_referencia: Res. CONTRAN 918/2022, art. 4º, § 2º
+    citacao: '"§ 2º Na NA constará a data do término do prazo para a apresentação da defesa da autuação pelo
+      proprietário do veículo, principal condutor ou pelo condutor infrator devidamente identificado, que não
+      será inferior a 30 (trinta) dias, contados da data de expedição da NA ou publicação por edital,
+      observado o disposto no art. 14."'
+  data_verificacao: 2026-11-26
   vigencia_inicio: null
   vigencia_fim: null
   status: a_verificar
   revisao_humana: pendente
   revisado_por: null
   data_revisao: null
-  notas: "A leitura automatizada só obteve a página de embrulho do gov.br, não o texto da resolução. Conferir:
-    prazos de defesa prévia e de indicação do condutor, e se a resolução ainda está vigente."
+  notas: "[Pesquisa 2026-11-26] Fonte: versão COMPILADA da Res. 918/2022 no gov.br (não o DOU); a lista do
+    gov.br indica alteração pela Res. 991/2023, não conferida. Coincide com o CTB, art. 281-A (entrada
+    transito.defesa_autuacao.prazo_minimo). | Antes: A leitura automatizada só obteve a página de embrulho do
+    gov.br, não o texto da resolução. Conferir: prazos de defesa prévia e de indicação do condutor, e se a
+    resolução ainda está vigente."
 
 - id: transito.prazos.prorrogacao_dia_util
   id_antigo: prazo-prorrogacao-dia-util
@@ -486,27 +502,36 @@
   natureza: legal
   uso:
     - regra
-  titulo: Prazo que termina em fim de semana ou feriado
-  texto: TODO
+  titulo: Prazo que termina em feriado ou fim de semana
+  texto: Se o último dia do prazo cair em feriado, sábado, domingo ou dia sem expediente (ou com expediente
+    encerrado mais cedo), o prazo passa para o primeiro dia útil seguinte.
   condicoes:
     tipo_documento:
       - autuacao
       - penalidade
     codigos_infracao: []
   fonte:
-    titulo: null
-    url: null
-    trecho_referencia: null
-    citacao: null
-  data_verificacao: null
+    titulo: Resolução CONTRAN nº 918/2022 (compilada, gov.br)
+    url: https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/resolucoes2/Resoluo918.compilada.pdf/@@display-file/file
+    trecho_referencia: Res. CONTRAN 918/2022, art. 29, parágrafo único
+    citacao: '"Parágrafo único. Considera-se prorrogado o prazo até o 1º (primeiro) dia útil se o vencimento cair
+      em feriado, sábado, domingo, em dia que não houver expediente ou este for encerrado antes da hora
+      normal."'
+  data_verificacao: 2026-11-26
   vigencia_inicio: null
   vigencia_fim: null
   status: a_verificar
   revisao_humana: pendente
   revisado_por: null
   data_revisao: null
-  notas: Verificar se, no processo de multas de trânsito, um prazo que termina em dia sem expediente passa para
-    o próximo dia útil, e qual norma diz isso. Até lá o app só AVISA que a data cai em dia não útil.
+  notas: '[Pesquisa 2026-11-26] Fonte: versão COMPILADA da Res. 918/2022 no gov.br (não o DOU); a lista do
+    gov.br indica alteração pela Res. 991/2023, não conferida. O CTB não usa a expressão "dias úteis" nem
+    trata de prorrogação desses prazos (busca no texto compilado do Planalto em 2026-11-26). A Lei 9.784/1999,
+    art. 66, § 1º, tem regra parecida, mas só se aplica subsidiariamente (art. 69) e é lei federal. Dúvida
+    para o profissional: feriados estaduais/municipais e "dia sem expediente" do órgão autuador, que o app não
+    tem como saber. | Antes: Verificar se, no processo de multas de trânsito, um prazo que termina em dia sem
+    expediente passa para o próximo dia útil, e qual norma diz isso. Até lá o app só AVISA que a data cai em
+    dia não útil.'
 
 - id: transito.prazos.contagem_dias
   id_antigo: contagem-dias-corridos-ou-uteis
@@ -515,27 +540,34 @@
   natureza: legal
   uso:
     - regra
-  titulo: Os prazos são em dias corridos ou úteis?
-  texto: TODO
+  titulo: Como se contam os prazos (dias corridos)
+  texto: Os prazos para indicar o condutor, apresentar a defesa da autuação e recorrer são contados em dias
+    seguidos (corridos). Não se conta o dia da notificação ou da publicação em edital; conta-se o último dia.
   condicoes:
     tipo_documento:
       - autuacao
       - penalidade
     codigos_infracao: []
   fonte:
-    titulo: null
-    url: null
-    trecho_referencia: null
-    citacao: null
-  data_verificacao: null
+    titulo: Resolução CONTRAN nº 918/2022 (compilada, gov.br)
+    url: https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/resolucoes2/Resoluo918.compilada.pdf/@@display-file/file
+    trecho_referencia: Res. CONTRAN 918/2022, art. 29, caput
+    citacao: '"Art. 29. A contagem dos prazos para apresentação de condutor e interposição da defesa da autuação e
+      dos recursos de que trata esta Resolução será em dias consecutivos, excluindo-se o dia da notificação ou
+      publicação por meio de edital, e incluindo-se o dia do vencimento."'
+  data_verificacao: 2026-11-26
   vigencia_inicio: null
   vigencia_fim: null
   status: a_verificar
   revisao_humana: pendente
   revisado_por: null
   data_revisao: null
-  notas: Verificar a forma de contagem dos prazos do CTB. O app mostra as duas contagens e usa a data impressa
-    no documento como referência principal.
+  notas: "[Pesquisa 2026-11-26] Fonte: versão COMPILADA da Res. 918/2022 no gov.br (não o DOU); a lista do
+    gov.br indica alteração pela Res. 991/2023, não conferida. Se promovida, o app pode deixar de mostrar a
+    contagem em dias úteis como alternativa. A Res. 918, art. 4º, § 6º, diz que, na notificação eletrônica, a
+    pessoa é considerada notificada 30 dias após a inclusão no sistema: ponto a confirmar. | Antes: Verificar
+    a forma de contagem dos prazos do CTB. O app mostra as duas contagens e usa a data impressa no documento
+    como referência principal."
 
 - id: transito.pagamento.desconto_sne
   id_antigo: ctb-284-sne-60
@@ -545,29 +577,36 @@
   uso:
     - explicacao
     - regra
-  titulo: Pagamento por 60% pelo sistema de notificação eletrônica
-  texto: TODO
+  titulo: Desconto de 40% pelo sistema de notificação eletrônica (SNE)
+  texto: Quem recebe a notificação pelo sistema de notificação eletrônica (SNE) pode pagar a multa com 40% de
+    desconto (60% do valor) se, pelo sistema, reconhecer a infração e abrir mão da defesa e do recurso, e
+    pagar antes do vencimento.
   condicoes:
     tipo_documento:
       - autuacao
       - penalidade
     codigos_infracao: []
   fonte:
-    titulo: Código de Trânsito Brasileiro (Lei 9.503/1997), texto compilado — Planalto
+    titulo: CTB (Planalto) e Resolução CONTRAN nº 931/2022 (DOU)
     url: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
-    trecho_referencia: CTB, art. 284, § 1º (redação da Lei 14.599/2023)
-    citacao: '"Caso o infrator declare pelo sistema de notificação eletrônica de que trata o art. 282-A deste
-      Código" [...] "a opção por não apresentar defesa prévia nem recurso, reconhecendo o cometimento da
-      infração" [...] "o pagamento da multa poderá ser efetuado por 60% (sessenta por cento) do seu valor"'
-  data_verificacao: null
+    trecho_referencia: CTB, art. 284, § 1º (redação da Lei 14.599/2023); Res. CONTRAN 931/2022, art. 9º, § 1º, I
+    citacao: 'CTB, art. 284, § 1º: [...] "por 60% (sessenta por cento) do seu valor" [...]. Res. 931/2022, art.
+      9º, § 1º: "Os documentos de arrecadação de multas de trânsito serão gerados pelos órgãos autuadores, e
+      disponibilizados pelo SNE, na seguinte forma: I - com desconto de quarenta por cento nas condições
+      estabelecidas pelo § 1º do art. 284 do CTB;"'
+  data_verificacao: 2026-11-26
   vigencia_inicio: null
   vigencia_fim: null
   status: a_verificar
   revisao_humana: pendente
   revisado_por: null
   data_revisao: null
-  notas: A leitura omitiu partes do parágrafo ([...]) que podem conter condições (adesão do órgão ao sistema,
-    momento da declaração). Conferir o texto integral antes de liberar.
+  notas: "[Pesquisa 2026-11-26] As CONDIÇÕES do § 1º (declarar que não vai apresentar defesa ou recurso, adesão
+    ao sistema antes do envio da notificação de autuação, pagamento antes do vencimento) foram lidas só em
+    paráfrase: conferir o texto integral no Planalto. A Res. 931 consultada é a publicação original no DOU
+    (01/04/2022); alterações posteriores não conferidas. | Antes: A leitura omitiu partes do parágrafo ([...])
+    que podem conter condições (adesão do órgão ao sistema, momento da declaração). Conferir o texto integral
+    antes de liberar."
 
 - id: transito.infracoes.tabela_codigos
   id_antigo: tabela-codigos-enquadramento
@@ -576,7 +615,7 @@
   natureza: legal
   uso:
     - regra
-  titulo: Tabela oficial de códigos de infração (enquadramento)
+  titulo: Tabela oficial de códigos de infração
   texto: TODO
   condicoes:
     tipo_documento:
@@ -584,9 +623,9 @@
       - penalidade
     codigos_infracao: []
   fonte:
-    titulo: null
-    url: null
-    trecho_referencia: null
+    titulo: Manual Brasileiro de Fiscalização de Trânsito (MBFT), Resolução CONTRAN nº 985/2022 — gov.br
+    url: https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao9852022.pdf/@@display-file/file
+    trecho_referencia: Res. CONTRAN 985/2022 (MBFT) e alterações
     citacao: null
   data_verificacao: null
   vigencia_inicio: null
@@ -595,8 +634,13 @@
   revisao_humana: pendente
   revisado_por: null
   data_revisao: null
-  notas: Localizar a tabela oficial vigente de códigos de enquadramento (com descrição, gravidade e
-    multiplicador) e importá-la como entradas por código. Hoje o app só confere o FORMATO do código.
+  notas: "[Pesquisa 2026-11-26] Fonte identificada em 2026-11-26 na lista de resoluções do gov.br: MBFT aprovado
+    pela Res. CONTRAN 985/2022 (revogou a 925/2022), alterado pelas Res. 1003/2023, 1009/2024, 1012/2024,
+    1013/2024 e 1031/2026. Os anexos do MBFT são arquivos ZIP e NÃO foram lidos; as colunas (código,
+    desdobramento, descrição, amparo legal, gravidade, multiplicador) não foram confirmadas. Próximo passo:
+    baixar os anexos e importar a tabela como dados com teste. | Antes: Localizar a tabela oficial vigente de
+    códigos de enquadramento (com descrição, gravidade e multiplicador) e importá-la como entradas por código.
+    Hoje o app só confere o FORMATO do código."
 
 - id: transito.multa.multiplicadores
   id_antigo: multiplicadores-multa
@@ -605,27 +649,34 @@
   natureza: legal
   uso:
     - regra
-  titulo: Infrações com multa multiplicada
-  texto: TODO
+  titulo: Multas com valor multiplicado
+  texto: 'Algumas infrações têm a multa agravada. Nesses casos, o próprio Código de Trânsito diz o fator: por
+    exemplo, multa "três vezes", "cinco vezes" ou "dez vezes" o valor da gravidade.'
   condicoes:
     tipo_documento:
       - autuacao
       - penalidade
     codigos_infracao: []
   fonte:
-    titulo: null
-    url: null
-    trecho_referencia: null
-    citacao: null
-  data_verificacao: null
+    titulo: Código de Trânsito Brasileiro (Lei 9.503/1997), texto compilado — Planalto
+    url: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+    trecho_referencia: "CTB, art. 258, § 2º; exemplos: arts. 165, 193 e 202"
+    citacao: 'Art. 258, § 2º: "Quando se tratar de multa agravada, o fator multiplicador ou índice adicional
+      específico é o previsto neste Código." Art. 165: "Penalidade - multa (dez vezes) e suspensão do direito
+      de dirigir por 12 (doze) meses." Art. 193: "Penalidade - multa (três vezes)." Art. 202: "Penalidade -
+      multa (cinco vezes)."'
+  data_verificacao: 2026-11-26
   vigencia_inicio: null
   vigencia_fim: null
   status: a_verificar
   revisao_humana: pendente
   revisado_por: null
   data_revisao: null
-  notas: Algumas infrações têm o valor multiplicado. Sem a tabela verificada, o app só diz que o valor "não é um
-    dos quatro valores básicos" e pede para conferir.
+  notas: '[Pesquisa 2026-11-26] Para o app usar multiplicadores no cálculo, é preciso a tabela por código (ver
+    transito.infracoes.tabela_codigos). O art. 319-A permite ao CONTRAN corrigir os valores: não foi
+    verificado se houve correção dos valores do art. 258. | Antes: Algumas infrações têm o valor multiplicado.
+    Sem a tabela verificada, o app só diz que o valor "não é um dos quatro valores básicos" e pede para
+    conferir.'
 
 - id: transito.pagamento.desconto_na_autuacao
   id_antigo: desconto-na-fase-de-autuacao
@@ -635,23 +686,29 @@
   uso:
     - explicacao
     - regra
-  titulo: Desconto de pagamento na fase de autuação
-  texto: TODO
+  titulo: Desconto de 20% até o vencimento
+  texto: A multa pode ser paga com 20% de desconto até o vencimento informado na notificação, sem perder o
+    direito de apresentar defesa ou recurso.
   condicoes:
     tipo_documento:
       - autuacao
     codigos_infracao: []
   fonte:
-    titulo: null
-    url: null
-    trecho_referencia: null
-    citacao: null
-  data_verificacao: null
+    titulo: Resolução CONTRAN nº 931/2022 (DOU) e CTB (Planalto)
+    url: https://www.in.gov.br/web/dou/-/resolucao-contran-n-931-de-28-de-marco-de-2022-390300632
+    trecho_referencia: Res. CONTRAN 931/2022, art. 9º, § 1º, II; CTB, art. 284, caput
+    citacao: 'Res. 931, art. 9º, § 1º: "II - com desconto de vinte por cento, até o vencimento, nos termos do
+      caput do art. 284 do CTB, facultada ao infrator a possibilidade de apresentar defesa ou recurso;". CTB,
+      art. 284: [...] "até a data do vencimento expressa na notificação, por oitenta por cento do seu valor".'
+  data_verificacao: 2026-11-26
   vigencia_inicio: null
   vigencia_fim: null
   status: a_verificar
   revisao_humana: pendente
   revisado_por: null
   data_revisao: null
-  notas: Verificar se e como é possível pagar com desconto já na fase de autuação (antes da penalidade). Hoje o
-    app só calcula o valor com 80% para notificações de penalidade.
+  notas: '[Pesquisa 2026-11-26] Dúvida que dá nome a esta entrada: o desconto de 20% vale já na NOTIFICAÇÃO DE
+    AUTUAÇÃO ou só na NOTIFICAÇÃO DE PENALIDADE? O CTB diz "vencimento expresso na notificação" sem dizer
+    qual. Na fase de autuação, o desconto que a lei menciona claramente é o de 40% pelo SNE (ver
+    transito.pagamento.desconto_sne). | Antes: Verificar se e como é possível pagar com desconto já na fase de
+    autuação (antes da penalidade). Hoje o app só calcula o valor com 80% para notificações de penalidade.'
