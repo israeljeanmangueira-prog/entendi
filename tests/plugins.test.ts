@@ -90,3 +90,16 @@ describe("orquestrador com plugins", () => {
     }
   });
 });
+
+describe("stubs documentados (seção 12.5)", () => {
+  it("os 8 stubs têm contrato preenchido e NÃO estão registrados", async () => {
+    const { PLUGINS_FUTUROS } = await import("@/lib/plugins/stubs");
+    expect(PLUGINS_FUTUROS.map((p) => p.id).sort()).toEqual(
+      ["darf", "das", "demonstracao_contabil_descritiva", "fgts", "gps", "nfe_danfe", "nfse", "orgao_publico_oficio"],
+    );
+    for (const p of PLUGINS_FUTUROS) {
+      expect(p.campos.length && p.validacoes.length && p.limites.length).toBeTruthy();
+      expect(PLUGINS.map((x) => x.id)).not.toContain(p.id);
+    }
+  });
+});
